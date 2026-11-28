@@ -50,12 +50,6 @@ Collection of all of my kubernetes resources created for my k3s cluster, hosted 
 
 - [x] [CrowdSec](https://github.com/crowdsecurity/crowdsec)
 
-### Games
-
-- [x] [Valheim](https://artifacthub.io/packages/helm/geek-cookbook/valheim)
-- [x] [Minecraft](https://artifacthub.io/packages/helm/minecraft-server-charts/minecraft)
-- [x] [V-Rising](https://truecharts.org/charts/stable/v-rising/)
-
 ### Media
 
 _In Installation Order_

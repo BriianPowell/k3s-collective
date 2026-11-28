@@ -30,8 +30,6 @@ Ingress-focused policies aligned with the [K3s CIS hardening guide](https://docs
 | `renovate-ingress`, `renovate-egress` | `renovate` — no ingress at all; egress to DNS and public HTTPS :443 only, private ranges blocked (`manifests/renovate-network.yaml`) |
 | `atuin-base-egress`, `atuin-pgcluster-egress` | `atuin` — DNS + same namespace; Postgres pod also reaches the API server only; nothing to LAN or internet (`manifests/atuin-egress.yaml`) |
 | `adguard-home-ingress`, `adguard-exporter-ingress` | `adguard` — UI from Traefik :80, exporter from AdGuard, DNS :53 from RFC1918 sources only (DoT, DoQ and DNSCrypt are off); exporter :9618 from `monitoring` (`manifests/adguard-ingress.yaml`) |
-| `minecraft-ingress`, `valheim-ingress`, `v-rising-ingress` | game namespaces — Traefik pods only, on each game's ports (`manifests/games-ingress.yaml`; games suspended, untested live) |
-| `allow-all-egress` | `minecraft`, `valheim`, `v-rising` |
 | `ntfy-egress` | `kube-system` ntfy — egress to DNS and public HTTPS :443 only, private ranges blocked (`manifests/ntfy-egress.yaml`) |
 | `kube-system` bundle | `kube-system` (intra-ns, DNS :53, CoreDNS metrics :9153, ntfy :8080, Traefik, metrics-server) |
 
@@ -48,7 +46,7 @@ lists the pods that would break.
 | Level | Namespaces |
 | ----- | ---------- |
 | `restricted` | `atuin`, `renovate`, `obsidian-sync`, `cert-manager`, `cnpg-system`, `onepassword`, `wiki`, `flux-system`, `adguard`, `reflector`, `reloader` |
-| `baseline` | `nextcloud` (Apache and cron start as root), `keycloak`, `minecraft`, `valheim`, `v-rising` (suspended) |
+| `baseline` | `nextcloud` (Apache and cron start as root), `keycloak` |
 | `privileged` | `media` (Deluge: NET_ADMIN, hostPath, sysctls), `monitoring` (node-exporter host namespaces, smartctl), `kube-system` (k3s system pods), `homeassistant` (`hostNetwork` for HomeKit), `crowdsec` (agent mounts the node's container logs) |
 
 A `privileged` namespace needs a stated reason. Splitting the one or two pods that need it into their
@@ -72,7 +70,6 @@ See `nix-config/hosts/sheol/kubernetes.nix`: `secrets-encryption`, `protect-kern
 | --- | ------ | -------- |
 | 1 | Revision caps (`revisionHistoryLimit` / `maxHistory: 3`) | done |
 | 2 | CrowdSec bouncer `updateMaxFailure: -1` | done |
-| 3 | Idle games: `games` Kustomization + HelmRelease `suspend` | done |
 | 4 | CronJob: prune succeeded Jobs cluster-wide | done |
 | 5 | `LimitRange` in `media` (and optionally `monitoring`) | done |
 | 6 | PDBs for Traefik, Prometheus, Grafana, CrowdSec LAPI | done |

@@ -12,12 +12,6 @@
 | Obsidian Sync | ✅              | CouchDB metrics port, no credentials |
 | Wiki.JS       | ❌              | Not currently supported  |
 
-| Game      | Service Monitor | Supported               |
-| --------- | --------------- | ----------------------- |
-| Minecraft | ❌              | Not currently supported |
-| Valheim   | ❌              | Not currently supported |
-| V-Rising  | ❌              | Not currently supported |
-
 | Flux                      | Service Monitor | Supported                                                                                  |
 | ------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
 | Helm Controller           | ✅              | Supported through PodMonitor API spec                                                      |

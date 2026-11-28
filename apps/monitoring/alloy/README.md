@@ -35,7 +35,6 @@ Config: `config.yaml` (ConfigMap `alloy`).
 ## Not collected (debug-only trim)
 
 - `monitoring` (Alloy, Loki, Prometheus, Grafana, … — avoids noise and loops)
-- `minecraft`, `valheim`, `v-rising` (idle / games suspended)
 - `reflector`, `reloader`, `kube-system` bulk (local-path-provisioner, metrics-server, …)
 - NVIDIA device plugin
 

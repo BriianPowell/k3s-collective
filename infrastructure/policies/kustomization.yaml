@@ -13,7 +13,6 @@ resources:
   - manifests/cnpg-system-network.yaml
   - manifests/crowdsec-egress.yaml
   - manifests/flaresolverr-egress.yaml
-  - manifests/games-ingress.yaml
   - manifests/kube-system.yaml
   - manifests/media-egress.yaml
   - manifests/media-ingress.yaml
@@ -22,7 +21,6 @@ resources:
   - manifests/monitoring-egress.yaml
   - manifests/obsidian-sync-network.yaml
   - manifests/onepassword-network.yaml
-  - manifests/open-egress.yaml
   - manifests/permissive-egress.yaml
   - manifests/plex-egress.yaml
   - manifests/renovate-network.yaml

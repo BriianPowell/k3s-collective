@@ -31,8 +31,6 @@ The operator is deployed by Flux (`infrastructure/controllers/onepassword.yaml`)
 | Prometheus (HA token) | `apps/monitoring/prometheus/onepassword-item.yaml` | `monitoring` | `monitoring` |
 | Arr stack (exportarr + Recyclarr) | `apps/media/arr-stack/onepassword-item.yaml` | `media` | `media` |
 | Deluge | `apps/media/deluge/onepassword-item.yaml` | `media` | `media` |
-| Valheim | `apps/games/valheim/onepassword-item.yaml` | `valheim` | `games` |
-| V Rising | `apps/games/v-rising/onepassword-item.yaml` | `v-rising` | `games` |
 
 Cloudflare DNS-01 setup is documented in [infrastructure/configs/README.md](../configs/README.md).
 
@@ -196,12 +194,6 @@ for d in $(kubectl -n media get deploy -o name | grep exportarr); do kubectl -n 
 | `VPN_USER` | Deluge deployment (PIA WireGuard) |
 | `VPN_PASS` | Deluge deployment |
 | `APP_PASS` | deluge-exporter (Web UI password) |
-
-### Valheim / V Rising
-
-| Label | Used by |
-|-------|---------|
-| `password` | Server password (`SERVER_PASS` / `VR_PASSWORD`; min 5 chars for Valheim) |
 
 ## Local migration files (gitignored)
 

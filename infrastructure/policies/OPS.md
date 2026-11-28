@@ -17,7 +17,6 @@ Common targets:
 | `infra-policies` | `./infrastructure/policies` |
 | `infra-controllers` | `./infrastructure/controllers` |
 | `infra-configs` | `./infrastructure/configs` |
-| `games` | `./apps/games` |
 
 Check status:
 
@@ -71,42 +70,6 @@ done
 
 Zero lines read, or an error about `/var/log/containers`, means the agent has lost its hostPath
 mounts (`infrastructure/controllers/crowdsec.yaml`) and only the community blocklist is working.
-
-## Resume idle games
-
-The Flux `games` kustomization is active (so the HelmRepositories, volumes and routes stay in sync with git), but each game `HelmRelease` is suspended with `replicaCount` / `replicas: 0`, so nothing runs.
-
-### Start one game (example: Minecraft)
-
-1. In git, for that game’s `helm-release.yaml`:
-   - Set `spec.suspend: false` (or remove it).
-   - Set `replicaCount` / `controller.replicas` to `1`.
-2. Commit and push, then reconcile:
-
-```bash
-flux reconcile kustomization games -n flux-system --with-source
-```
-
-### Park games again
-
-Set `replicaCount` / `replicas` back to `0` and `spec.suspend: true` on the game's `HelmRelease`, then push.
-Leave the `games` kustomization active.
-
-| Game | Namespace | Replicas field |
-|------|-----------|----------------|
-| Minecraft | `minecraft` | `values.replicaCount` |
-| Valheim | `valheim` | `values.controller.replicas` |
-| V-Rising | `v-rising` | `values.workload.main.replicas` |
-
-**Game networking (Traefik LB `10.0.2.10`):** no per-game LoadBalancer or NodePort. Port-forward to Traefik:
-
-| Game | Protocol | Ports |
-|------|----------|-------|
-| Minecraft | TCP | `25565` |
-| Valheim | UDP | `2456`, `2457`, `2458` |
-| V-Rising | UDP | `9876` (game), `9877` (query) |
-
-After resume: `kubectl get svc,ingressroutetcp,ingressrouteudp -n <namespace>`.
 
 ## Periodic ops (not in git)
 

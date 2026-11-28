@@ -17,7 +17,7 @@ The nodes run NixOS; their configuration is in the separate `nix-config` repo
 ## Layout
 
 - `clusters/k3s/`: Flux entrypoint and Kustomizations (`base`, `infrastructure`,
-  `media`, `monitoring`, `games`, `utilities`).
+  `media`, `monitoring`, `utilities`).
 - `infrastructure/`: controllers, configs, namespaces, policies, secrets.
 - `apps/<group>/<app>/`: one folder per app, usually a `HelmRelease` plus its
   `HelmRepository`.

@@ -11,8 +11,8 @@ spec:
     - name: Deployment Groups
       rules:
         - alert: Deployment at 0 Replicas
-          # Only deployments that are meant to run: apps scaled to 0 on purpose (Lidarr, the
-          # suspended games) have spec replicas 0 and must not alert.
+          # Only deployments that are meant to run: apps scaled to 0 on purpose (anything
+          # parked) have spec replicas 0 and must not alert.
           expr: sum(kube_deployment_status_replicas_available) by (deployment,namespace) < 1 and sum(kube_deployment_spec_replicas) by (deployment,namespace) > 0
           for: 1m
           labels:
@@ -25,7 +25,7 @@ spec:
         # limit as active file cache and drops again (0 OOM kills, process memory stays under 250Mi
         # over 3 days). Its own process-memory alert follows.
         - alert: High Pod Memory
-          expr: sum(container_memory_working_set_bytes{image!="",container!="POD",container!="arch-delugevpn", namespace!~"valheim|minecraft|v-rising"}) by (namespace,container,pod) > 2000000000
+          expr: sum(container_memory_working_set_bytes{image!="",container!="POD",container!="arch-delugevpn"}) by (namespace,container,pod) > 2000000000
           for: 1m
           labels:
             severity: critical
@@ -45,13 +45,6 @@ spec:
         #     severity: critical
         #   annotations:
         #     summary: Pod {{$labels.pod}} is currently utilizing high memory (> 2G)
-        - alert: High Game Pod Memory
-          expr: sum(container_memory_working_set_bytes{image!="",container=~"valheim-server|minecraft-server-minecraft|v-rising-server", namespace=~"valheim|minecraft|v-rising"}) by (namespace,container,pod) > 7000000000
-          for: 1m
-          labels:
-            severity: critical
-          annotations:
-            summary: Pod {{$labels.pod}} is currently utilizing high memory (> 5G)
         - alert: Container Restarted
           expr: sum(increase(kube_pod_container_status_restarts_total{namespace!="kube-system",pod_template_hash=""}[1m])) by (pod,namespace,container) > 0
           for: 0m

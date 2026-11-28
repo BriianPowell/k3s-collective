@@ -12,7 +12,6 @@ resources:
   - keycloak.yaml
   - kube-system.yaml
   - media.yaml
-  - minecraft.yaml
   - monitoring.yaml
   - nextcloud.yaml
   - obsidian-sync.yaml
@@ -20,8 +19,6 @@ resources:
   - reflector.yaml
   - reloader.yaml
   - renovate.yaml
-  - valheim.yaml
-  - v-rising.yaml
   - wiki-js.yaml
 
 # enforce is set per Namespace manifest (privileged vs baseline). A global enforce label
