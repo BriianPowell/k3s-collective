@@ -58,7 +58,7 @@ spec:
         kubernetes.io/hostname: abaddon
       containers:
         - name: seerr-exporter
-          image: ghcr.io/willfantom/overseerr-exporter:1.2.1
+          image: ghcr.io/willfantom/overseerr-exporter:1.2.1@sha256:b5cbff0fcd04a118190849b1ed92f51669109f766171106fc0b87f7a8562273b
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false

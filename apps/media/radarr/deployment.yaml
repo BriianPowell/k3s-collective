@@ -55,7 +55,7 @@ spec:
         kubernetes.io/hostname: sheol
       containers:
         - name: radarr
-          image: ghcr.io/linuxserver/radarr:7.0.3
+          image: ghcr.io/linuxserver/radarr:7.0.3@sha256:044788f5508b7f67a3e0368cdd142c77c4d4cd5aec2efaba53e1a68b6b6231e7
           imagePullPolicy: Always
           # s6 starts as root, chowns /config and drops the app to PUID/PGID, so it keeps only the
           # capabilities that needs: CHOWN/DAC_OVERRIDE/FOWNER (ownership), SETUID/SETGID (the drop),

@@ -54,7 +54,7 @@ spec:
         kubernetes.io/hostname: abaddon
       containers:
         - name: tautulli
-          image: ghcr.io/tautulli/tautulli:v2.19.1
+          image: ghcr.io/tautulli/tautulli:v2.19.1@sha256:239cd6dbc429a0eb441bdf88a7a015871e2d4d6e02b6e6039af30c0487528a8e
           imagePullPolicy: Always
           # The image's start.sh (TAUTULLI_DOCKER=True) remaps the `tautulli` user to
           # PUID/PGID, chowns /config, then runs the app via gosu. So the container starts as

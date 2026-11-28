@@ -59,7 +59,7 @@ spec:
           # Was ":latest" with imagePullPolicy Always, so any restart pulled whatever was newest.
           # Now an explicit version, bumped by Renovate (a v2 major arrives as a PR). v1.3.1 was the
           # running version on 2026-10-17.
-          image: docker.io/mrcas/kapowarr:v1.3.2
+          image: docker.io/mrcas/kapowarr:v1.3.2@sha256:cd3f004caff59636dde73b06df5b2f8068b485b47ff5fe82f6129562c0f2ac3b
           imagePullPolicy: IfNotPresent
           # The image's entrypoint starts as root, chowns /app/db, /app/logs and
           # /app/temp_downloads, then drops to PUID:PGID with gosu. 1500:1500 is the shared

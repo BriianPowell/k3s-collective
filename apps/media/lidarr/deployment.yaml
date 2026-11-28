@@ -56,7 +56,7 @@ spec:
         kubernetes.io/hostname: sheol
       containers:
         - name: lidarr
-          image: ghcr.io/linuxserver/lidarr:3.1.6
+          image: ghcr.io/linuxserver/lidarr:3.1.6@sha256:c4285344c994b34e1ae7db8d57c1702dcfe88b8e10c98a0cdf0f74aba8b58b9c
           imagePullPolicy: Always
           # 1500:1500 is the shared `media` owner of /data and of this app's config (see
           # docs/uids.md). The image fixes /config ownership itself on first start.
