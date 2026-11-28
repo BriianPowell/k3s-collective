@@ -48,7 +48,7 @@
   "packageRules": [
     {
       "description": "Standard policy for everything Renovate manages: minor, patch, digest and pin updates are pushed straight to main (branch automerge). prCreation waits for the checks so a PR only appears when they fail. Needs the Renovate GitHub App to be allowed to push to main. Rules further down can hold an update back.",
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "automerge": true,
       "automergeType": "branch",
       "platformAutomerge": false,
