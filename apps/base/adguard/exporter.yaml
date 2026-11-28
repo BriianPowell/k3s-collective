@@ -51,7 +51,7 @@ spec:
         kubernetes.io/hostname: abaddon
       containers:
         - name: adguard-exporter
-          image: ghcr.io/henrywhitaker3/adguard-exporter:v1.2.3
+          image: ghcr.io/henrywhitaker3/adguard-exporter:v1.2.3@sha256:27244b698034a190d657417fe1231db02cf2d22931d238495fd1a32bd0957185
           imagePullPolicy: Always
           # A static Go binary that only makes HTTP calls to AdGuard's API.
           securityContext:

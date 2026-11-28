@@ -93,7 +93,7 @@ spec:
         kubernetes.io/hostname: abaddon
       initContainers:
         - name: init-config
-          image: docker.io/library/eclipse-mosquitto:2.0.23
+          image: docker.io/library/eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -143,7 +143,7 @@ spec:
               mountPath: /mosquitto/config
       containers:
         - name: mosquitto
-          image: docker.io/library/eclipse-mosquitto:2.0.23
+          image: docker.io/library/eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false

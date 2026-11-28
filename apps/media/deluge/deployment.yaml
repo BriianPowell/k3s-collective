@@ -138,7 +138,7 @@ spec:
               subPath: config
       containers:
         - name: arch-delugevpn
-          image: ghcr.io/binhex/arch-delugevpn:2.2.0-9-01-libtorrentv1
+          image: ghcr.io/binhex/arch-delugevpn:2.2.0-9-01-libtorrentv1@sha256:ccb1b5642084cb50ff5ad188b9c5d6bc29963db6d522aa543a17962ec8d6fe11
           imagePullPolicy: Always
           env:
             - name: VPN_ENABLED
