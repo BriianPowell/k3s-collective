@@ -74,7 +74,7 @@
       "prCreation": "immediate"
     },
     {
-      "description": "Flux itself. A new version regenerates clusters/k3s/flux-system/gotk-components.yaml with `flux install --export` and the Components header, so the extra image controllers stay. Always a PR: run `flux migrate` and read the release notes first.",
+      "description": "Flux itself. A new version regenerates clusters/k3s/flux-system/gotk-components.yaml with `flux install --export` and the Components header (the four core controllers; image automation was removed). Always a PR: run `flux migrate` and read the release notes first.",
       "matchPackageNames": ["fluxcd/flux2"],
       "automerge": false,
       "prCreation": "immediate",

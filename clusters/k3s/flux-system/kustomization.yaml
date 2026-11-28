@@ -4,9 +4,9 @@ resources:
 - gotk-components.yaml
 - gotk-sync.yaml
 patches:
-# Authenticate to Git as the k3s-collective-flux GitHub App (Contents: read/write on this repo only)
-# instead of the SSH deploy key. Image automation pushes with the same credentials, and the App can
-# be a bypass actor on a branch ruleset (deploy keys cannot). Kept as a patch so `flux bootstrap`
+# Authenticate to Git as the k3s-collective-flux GitHub App instead of the SSH deploy key. Flux only
+# reads the repo now (image automation is gone), so the App needs Contents: read-only and no ruleset
+# bypass. Kept as a patch so `flux bootstrap`
 # regenerating gotk-sync.yaml does not undo it. The old `flux-system` SSH secret is left in the
 # cluster as the rollback path: remove this patch to go back.
 # https://fluxcd.io/flux/components/source/gitrepositories/#github

@@ -73,14 +73,10 @@ This repo is public. Never commit secrets, tokens, or notes about which services
   additive, so a pod covered by an allow-all policy must be excluded from it
   (`matchExpressions NotIn`) for a restriction to take effect.
 - **Updates:** everything Renovate manages (`renovate.json`, including all `apps/media` images)
-  gets minor, patch and digest updates pushed straight to `main`; majors open a PR. Images:
-  pin by tag;
-  pin by digest only where Flux image automation (a
-  `# {"$imagepolicy": ...}` marker) is not managing the line, because automation rewrites it and
-  drops the digest. The cluster's Flux is v2.9 and the image APIs are already `v1`, so
-  `ImagePolicy.spec.digestReflectionPolicy` exists (default `Never`). Setting it to `Always` makes
-  automation write `tag@digest` into the marked line; that has not been rolled out, so
-  automation-managed lines are tag-only today (see `.memories/` if present).
+  gets minor, patch, digest and pin updates pushed straight to `main`; majors open a PR (Home
+  Assistant, AdGuard and Flux are always PRs). Pin images by tag and digest. Flux image automation
+  is gone, so nothing else rewrites image lines. Where the tag sits in HelmRelease values with no
+  digest field (AdGuard, smartctl-exporter), `pinDigests` is off, or the whole pin branch fails.
 - **Verify before handing back:** render with `kustomize build`, run `kubeconform`, run
   `kubectl apply --dry-run=server`, and confirm any policy selector matches the live pod's
   labels (a dry-run cannot detect a no-op policy). After rollout, test the behaviour, not just
