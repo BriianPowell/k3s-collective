@@ -67,8 +67,9 @@
       "prCreation": "immediate"
     },
     {
-      "description": "AdGuard Home migrates its config schema on start and old binaries cannot read the newer file (see the comment in helm-release.yaml), and it is the cluster's DNS. Every update is a PR.",
+      "description": "AdGuard Home migrates its config schema on start and old binaries cannot read the newer file (see the comment in helm-release.yaml), and it is the cluster's DNS. Every update is a PR. The tag lives in chart values with no digest field, so the pin-dependencies PR cannot rewrite it (\"update failure\"); do not pin it.",
       "matchPackageNames": ["docker.io/adguard/adguardhome"],
+      "pinDigests": false,
       "automerge": false,
       "prCreation": "immediate"
     },
