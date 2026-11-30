@@ -159,9 +159,26 @@ spec:
             limits:
               cpu: 1500m
               memory: 2Gi
+          volumeMounts:
+            - name: theme-powell
+              mountPath: /opt/keycloak/themes/powell
+              readOnly: true
           readinessProbe:
             initialDelaySeconds: 90
             timeoutSeconds: 30
             httpGet:
               path: /health/ready
               port: management
+      volumes:
+        - name: theme-powell
+          configMap:
+            name: keycloak-theme-powell
+            items:
+              - key: theme.properties
+                path: login/theme.properties
+              - key: powell.css
+                path: login/resources/css/powell.css
+              - key: w-95-sans-serif.woff2
+                path: login/resources/fonts/w-95-sans-serif.woff2
+              - key: wallpaper.webp
+                path: login/resources/img/wallpaper.webp
