@@ -71,6 +71,44 @@ data:
       forward_to = [loki.write.local.receiver]
     }
 
+    // Renovate runs as a CronJob and its pod ends up Succeeded, which the "apps" block above drops.
+    // Discover it separately and keep finished pods so the whole run is tailed. Only the renovate
+    // container (the init container only writes the app token).
+    discovery.kubernetes "renovate" {
+      role = "pod"
+
+      namespaces {
+        names = ["renovate"]
+      }
+    }
+
+    discovery.relabel "renovate" {
+      targets = discovery.kubernetes.renovate.targets
+
+      rule {
+        source_labels = ["__meta_kubernetes_pod_container_name"]
+        regex         = "renovate"
+        action        = "keep"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_namespace"]
+        target_label  = "namespace"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_name"]
+        target_label  = "pod"
+      }
+      rule {
+        source_labels = ["__meta_kubernetes_pod_container_name"]
+        target_label  = "container"
+      }
+    }
+
+    loki.source.kubernetes "renovate" {
+      targets    = discovery.relabel.renovate.output
+      forward_to = [loki.write.local.receiver]
+    }
+
     // kube-system: ingress + DNS + ntfy only (not every system pod).
     discovery.kubernetes "traefik" {
       role = "pod"

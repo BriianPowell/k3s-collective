@@ -32,6 +32,12 @@ Config: `config.yaml` (ConfigMap `alloy`).
 | ntfy | `app.kubernetes.io/name=ntfy` |
 | CoreDNS | `k8s-app=kube-dns` |
 
+### `renovate` (`loki.source.kubernetes.renovate`)
+
+The nightly CronJob pod ends `Succeeded`, which the `apps` block drops, so it has its own block that
+keeps finished pods. Only the `renovate` container is tailed (the init container just writes the app
+token). The Renovate log dashboard in grafana-dashboards reads `{namespace="renovate"}`.
+
 ## Not collected (debug-only trim)
 
 - `monitoring` (Alloy, Loki, Prometheus, Grafana, … — avoids noise and loops)
