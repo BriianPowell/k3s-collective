@@ -12,11 +12,17 @@ resources:
   - onepassword-item.yaml
   - ingress.yaml
   - pgcluster.yaml
+  - config-cli-onepassword-item.yaml
+  - config-cli-job.yaml
 
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
 # maps each key to its path under the theme directory.
 configMapGenerator:
+  # Realm settings for keycloak-config-cli (config-cli-job.yaml).
+  - name: keycloak-realm-config
+    files:
+      - realm/inferno.yaml
   - name: keycloak-theme-powell
     files:
       - theme.properties=theme/theme.properties
