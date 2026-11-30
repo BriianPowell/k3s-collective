@@ -2,6 +2,7 @@
 # Reference:
 # https://github.com/keycloak/keycloak/discussions/12594
 # https://www.keycloak.org/docs/latest/upgrading/
+# Stay on 26.7.x for now: the keycloak-operator chart planned next (1.35.0) supports 26.4 to 26.7.
 # https://www.keycloak.org/server/all-config
 #
 
@@ -64,6 +65,10 @@ metadata:
 spec:
   revisionHistoryLimit: 3
   replicas: 1
+  # The new version migrates the database schema on startup. Recreate stops the
+  # old pod first so two versions never run against the same database.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/component: app
@@ -76,7 +81,7 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:25.0.6@sha256:82c5b7a110456dbd42b86ea572e728878549954cc8bd03cd65410d75328095d2
+          image: quay.io/keycloak/keycloak:26.7.5@sha256:37dbaf6f0722c9ec246335f36e1ef8b2e6cb960f7c27e0d8c615121a3d475a85
           imagePullPolicy: IfNotPresent
           args: ['start']
           env:
