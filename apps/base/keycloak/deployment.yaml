@@ -79,10 +79,22 @@ spec:
         app.kubernetes.io/component: app
         app.kubernetes.io/name: keycloak
     spec:
+      # Keycloak clusters over DNS (the jgroups headless Service), not the Kubernetes API.
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: keycloak
           image: quay.io/keycloak/keycloak:26.7.5@sha256:37dbaf6f0722c9ec246335f36e1ef8b2e6cb960f7c27e0d8c615121a3d475a85
           imagePullPolicy: IfNotPresent
+          # The image's own user is uid 1000 (no host volumes, so it cannot touch the nodes'
+          # admin files). Tested as a throwaway pod: starts with all capabilities dropped.
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
           args: ['start']
           env:
             # First Time Setup, use generic user

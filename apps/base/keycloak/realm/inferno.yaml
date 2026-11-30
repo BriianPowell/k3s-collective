@@ -22,9 +22,17 @@ eventsEnabled: true
 adminEventsEnabled: true
 eventsListeners:
   - jboss-logging
+# Keep 90 days of events in the database (the default is 6 hours) as an audit trail.
+eventsExpiration: 7776000
+
+# Refresh tokens are single-use, so a stolen one stops working once the real client refreshes.
+# No reuse window: a client that races two refreshes just signs in again.
+revokeRefreshToken: true
+refreshTokenMaxReuse: 0
 
 # Login page theme: the Win98 theme in theme/ (mounted by deployment.yaml).
 loginTheme: powell
 
 editUsernameAllowed: false
-passwordPolicy: length(12) and notUsername
+# Applies when a password is set or changed; existing passwords keep working.
+passwordPolicy: length(12) and notUsername and notEmail and passwordHistory(5)

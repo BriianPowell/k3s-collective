@@ -4,8 +4,7 @@
 # Behaviour (which files, which packages) is in /renovate.json at the repo root. It also runs on
 # grafana-dashboards and hass-config (GitHub Actions and pre-commit pins), each with its own
 # renovate.json; the GitHub App must be installed on every repo listed below. It also runs on
-# grafana-dashboards and hass-config (GitHub Actions and pre-commit pins), each with its own
-# renovate.json; the GitHub App must be installed on every repo listed below.
+# powell-place (npm and GitHub Actions), which has its own renovate.json too.
 #
 # Auth is a GitHub App. Renovate needs an installation token, which expires after an hour, so an
 # init container mints a fresh one for each run from the App's private key (openssl + curl, no
@@ -70,7 +69,7 @@ spec:
                   resp=$(curl -fsS -X POST \
                     -H "Authorization: Bearer ${header}.${payload}.${sig}" \
                     -H "Accept: application/vnd.github+json" \
-                    -d '{"repositories":["k3s-collective","grafana-dashboards","hass-config"]}' \
+                    -d '{"repositories":["k3s-collective","grafana-dashboards","hass-config","powell-place"]}' \
                     "https://api.github.com/app/installations/${INSTALLATION_ID}/access_tokens")
                   token=$(printf '%s' "$resp" | sed -n 's/.*"token": *"\([^"]*\)".*/\1/p')
                   [ -n "$token" ] || { echo "no installation token in the response" >&2; exit 1; }
@@ -121,7 +120,7 @@ spec:
                 - name: RENOVATE_PLATFORM
                   value: github
                 - name: RENOVATE_REPOSITORIES
-                  value: BriianPowell/k3s-collective,BriianPowell/grafana-dashboards,BriianPowell/hass-config
+                  value: BriianPowell/k3s-collective,BriianPowell/grafana-dashboards,BriianPowell/hass-config,BriianPowell/powell-place
                 # Each repo carries its own renovate.json; do not open onboarding PRs.
                 - name: RENOVATE_ONBOARDING
                   value: 'false'
