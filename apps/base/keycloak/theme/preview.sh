@@ -8,9 +8,13 @@
 #
 #   ./preview.sh            then open http://localhost:8080/realms/master/account
 #   PORT=8081 ./preview.sh  if 8080 is already in use
-#   (create or open any realm, set Realm settings > Themes > Login theme = powell)
 #
-# Needs podman or docker. The admin login below is for this disposable container only.
+# Once Keycloak is up the script sets the master realm to use the theme and switches on every
+# login-page feature (Remember me, Forgot password, registration, GitHub and Google buttons with
+# dummy credentials), so each page renders. The container keeps no data, so this runs again on
+# every start. Set CONFIGURE=0 to skip it.
+#
+# Needs podman or docker, curl and jq. The admin login below is for this disposable container only.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -19,7 +23,12 @@ runtime="$(command -v podman || command -v docker)" || { echo 'need podman or do
 
 # Same paths as the volumes block in deployment.yaml.
 stage="$(mktemp -d)"
-trap 'rm -rf "$stage"' EXIT
+cfg_pid=''
+cleanup() {
+  [ -n "$cfg_pid" ] && kill "$cfg_pid" 2>/dev/null || true
+  rm -rf "$stage"
+}
+trap cleanup EXIT
 mkdir -p "$stage/login/resources/css" "$stage/login/resources/fonts" "$stage/login/resources/img"
 cp "$here/theme.properties" "$stage/login/theme.properties"
 cp "$here/powell.css" "$stage/login/resources/css/powell.css"
@@ -28,7 +37,33 @@ cp "$here/wallpaper.webp" "$stage/login/resources/img/wallpaper.webp"
 chmod -R a+rX "$stage"
 
 port="${PORT:-8080}"
-echo "Keycloak preview on http://localhost:${port} (admin / admin). Ctrl-C to stop."
+base="http://localhost:${port}"
+
+configure() {
+  local token auth p
+  for _ in $(seq 1 60); do
+    [ "$(curl -s -o /dev/null -m 3 -w '%{http_code}' "$base/realms/master" || true)" = 200 ] && break
+    sleep 3
+  done
+  token="$(curl -s -d client_id=admin-cli -d username=admin -d password=admin -d grant_type=password \
+    "$base/realms/master/protocol/openid-connect/token" | jq -r .access_token)"
+  auth="Authorization: Bearer $token"
+  curl -s -o /dev/null -X PUT -H "$auth" -H 'Content-Type: application/json' \
+    -d '{"loginTheme":"powell","rememberMe":true,"resetPasswordAllowed":true,"registrationAllowed":true,"loginWithEmailAllowed":true}' \
+    "$base/admin/realms/master"
+  for p in github google; do
+    curl -s -o /dev/null -X POST -H "$auth" -H 'Content-Type: application/json' \
+      -d "{\"alias\":\"$p\",\"providerId\":\"$p\",\"enabled\":true,\"config\":{\"clientId\":\"x\",\"clientSecret\":\"x\"}}" \
+      "$base/admin/realms/master/identity-provider/instances"
+  done
+  echo "Preview ready: $base/realms/master/account"
+}
+
+echo "Keycloak preview on ${base} (admin / admin). Ctrl-C to stop."
+if [ "${CONFIGURE:-1}" = 1 ]; then
+  configure &
+  cfg_pid=$!
+fi
 "$runtime" run --rm -p "${port}:8080" \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -v "$stage:/opt/keycloak/themes/powell:ro" \

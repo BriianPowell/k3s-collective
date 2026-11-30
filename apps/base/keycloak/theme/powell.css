@@ -462,16 +462,13 @@ label.pf-v5-c-check {
   cursor: default;
 }
 
-.pf-v5-c-check__input:checked::after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 0;
-  width: 3px;
-  height: 8px;
-  border: solid var(--chrome-dark);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+/* The Win98 check mark is a 7x7 pixel glyph. A rotated border looked lopsided and blurred at
+   fractional zoom, so draw the pixels as an inline SVG (no network request). */
+.pf-v5-c-check__input:checked {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'><rect x='6' y='0' width='1' height='1'/><rect x='5' y='1' width='1' height='1'/><rect x='6' y='1' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='6' y='2' width='1' height='1'/><rect x='0' y='3' width='1' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='5' y='3' width='1' height='1'/><rect x='0' y='4' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='2' y='4' width='1' height='1'/><rect x='3' y='4' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/><rect x='1' y='5' width='1' height='1'/><rect x='2' y='5' width='1' height='1'/><rect x='3' y='5' width='1' height='1'/><rect x='2' y='6' width='1' height='1'/></svg>");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 7px 7px;
 }
 
 /* The focus rectangle goes around the label text, not the box. */
