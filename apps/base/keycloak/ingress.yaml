@@ -28,9 +28,12 @@ spec:
     - match: Host(`keycloak.powell.place`) && (PathPrefix(`/admin`) || PathPrefix(`/realms/master`))
       kind: Rule
       priority: 100
+      # TEMPORARY: the oauth2-proxy-cluster SSO gate is removed until an inferno user holds the
+      # cluster-admin role again (or a gate for the master realm exists). The admin login's own
+      # credentials are the only protection meanwhile. Re-add the middleware below.
+      #  - name: oauth2-proxy-cluster
+      #    namespace: kube-system
       middlewares:
-        - name: oauth2-proxy-cluster
-          namespace: kube-system
         - name: security-no-frame-deny
           namespace: kube-system
       services:

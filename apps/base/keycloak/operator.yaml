@@ -1,0 +1,83 @@
+#
+# EPAM (KubeRocketCI) Keycloak operator. Manages realms, clients, roles and groups from custom
+# resources, and writes each client's Keycloak-generated secret to a Kubernetes Secret
+# ("keycloak-client-<name>-secret", key "clientSecret") for apps to mount.
+# Config-cli (config-cli-job.yaml) still owns the inferno realm's settings; the operator must not
+# be pointed at the same realm settings until that is decided (see operator-config.yaml).
+# https://github.com/epam/edp-keycloak-operator
+# https://epam.github.io/edp-helm-charts/stable
+#
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: epamedp
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: helm-repository
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  interval: 24h
+  url: https://epam.github.io/edp-helm-charts/stable
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: keycloak-operator
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: helm-release
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  interval: 1h0m0s
+  maxHistory: 3
+  chart:
+    spec:
+      chart: keycloak-operator
+      version: 1.36.0
+      sourceRef:
+        kind: HelmRepository
+        name: epamedp
+        namespace: keycloak
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+  values:
+    # Webhooks need cert-manager; this cluster has none. Without them the operator does not
+    # default webOrigins, so set every field explicitly in the CRs.
+    enableWebhooks: false
+    # Only credentials for our own Keycloak Service may be resolved from Secrets.
+    allowedDestinationHosts:
+      - keycloak.keycloak.svc
+    enforceDestinationAllowlist: true
+    securityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+---
+#
+# Syncs 1Password item "Keycloak - Operator" → Secret "keycloak-operator" in keycloak namespace.
+# Field label read by the Keycloak resource (operator-config.yaml): password. The user lives in the master realm.
+# https://developer.1password.com/docs/k8s/operator
+#
+apiVersion: onepassword.com/v1
+kind: OnePasswordItem
+metadata:
+  name: keycloak-operator
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: secrets
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  itemPath: vaults/Collective/items/Keycloak - Operator
