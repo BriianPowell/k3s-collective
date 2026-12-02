@@ -18,6 +18,8 @@ resources:
   # step 2 adds migrate-master-job.yaml after the backup, and is removed again once it has run.
   - database-master.yaml
   - bootstrap-admin-onepassword-item.yaml
+  # ONE-SHOT. Remove this line (and delete the file) after the Deployment is switched over.
+  - migrate-master-job.yaml
 
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
