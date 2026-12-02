@@ -1,0 +1,67 @@
+#
+# Keycloak operator resources (operator.yaml installs the operator and its CRDs first).
+# Keycloak tells the operator how to log in. The "trial" realm and client below are a throwaway
+# to confirm the operator creates a realm and client and writes the generated client secret to
+# Secret "keycloak-client-trial-client-secret" (key "clientSecret"). Delete them once confirmed.
+# https://github.com/epam/edp-keycloak-operator
+#
+# The operator logs in to the master realm over the in-cluster Service (no ingress, no SSO gate).
+apiVersion: v1.edp.epam.com/v1
+kind: Keycloak
+metadata:
+  name: keycloak
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-config
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  url: http://keycloak.keycloak.svc:8080
+  auth:
+    passwordGrant:
+      username:
+        secretKeyRef:
+          name: keycloak-operator
+          key: username
+      passwordRef:
+        name: keycloak-operator
+        key: password
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealm
+metadata:
+  name: trial
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-trial
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  realmName: trial
+  keycloakRef:
+    kind: Keycloak
+    name: keycloak
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: trial-client
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-trial
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  clientId: trial-client
+  realmRef:
+    kind: KeycloakRealm
+    name: trial
+  # No "secret" field: Keycloak generates it and the operator stores it in a Kubernetes Secret.
+  public: false
+  directAccess: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  serviceAccount:
+    enabled: false
+  webUrl: https://trial.invalid
+  redirectUris:
+    - https://trial.invalid/*
+  webOrigins:
+    - https://trial.invalid
