@@ -117,8 +117,6 @@ spec:
                 secretKeyRef:
                   name: keycloak
                   key: trusted_domains
-            - name: KC_SPI_ADMIN_REALM
-              value: inferno
             - name: KC_DB
               value: postgres
             - name: KC_DB_URL_HOST
@@ -126,11 +124,11 @@ spec:
                 secretKeyRef:
                   name: keycloak-pgcluster-app
                   key: host
+            # Moved from the "keycloak" database (admin realm inferno) to one with a real master
+            # admin realm. Rollback: set this back to the dbname key of keycloak-pgcluster-app and
+            # add KC_SPI_ADMIN_REALM=inferno again (the old database is kept untouched).
             - name: KC_DB_URL_DATABASE
-              valueFrom:
-                secretKeyRef:
-                  name: keycloak-pgcluster-app
-                  key: dbname
+              value: keycloak_master
             - name: KC_DB_URL_PORT
               valueFrom:
                 secretKeyRef:
