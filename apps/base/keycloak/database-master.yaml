@@ -1,0 +1,22 @@
+#
+# Second database in the keycloak-pgcluster, for the move to a real "master" admin realm
+# (see migrate-master-job.yaml). The old "keycloak" database is left untouched as the rollback.
+#
+# Reference:
+# https://cloudnative-pg.io/documentation/current/declarative_database_management/
+#
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: keycloak-master
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: database
+    app.kubernetes.io/name: keycloak-master
+spec:
+  name: keycloak_master
+  owner: keycloak
+  cluster:
+    name: keycloak-pgcluster
+  # Never drop the database when this resource is deleted from git.
+  databaseReclaimPolicy: retain

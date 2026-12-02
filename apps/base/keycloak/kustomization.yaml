@@ -14,6 +14,10 @@ resources:
   - pgcluster.yaml
   - config-cli-onepassword-item.yaml
   - config-cli-job.yaml
+  # Move to a real master admin realm. Step 1 (database + temporary admin secret) is wired in;
+  # step 2 adds migrate-master-job.yaml after the backup, and is removed again once it has run.
+  - database-master.yaml
+  - bootstrap-admin-onepassword-item.yaml
 
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
