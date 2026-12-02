@@ -1,3 +1,18 @@
+#
+# Public routes: everything except the admin console and the master (admin) realm, so apps and
+# users can sign in to the inferno realm.
+# Admin route: /admin (console and admin REST API) and /realms/master (the admin realm's own
+# login) sit behind the cluster SSO gate (realm role cluster-admin in inferno), so reaching the
+# admin login needs a second, separate login. The gate cookie is shared across *.powell.place.
+# An IP allow-list is deliberately not used: Traefik trusts forwarded and PROXY headers from any
+# client here, so a source address cannot be relied on.
+# In-cluster callers (keycloak-config-cli) use the Service directly and are not affected.
+# If the SSO gate is down, reach the console with:
+#   kubectl -n keycloak port-forward svc/keycloak 8080:8080   -> http://localhost:8080/admin/master/console/
+#
+# Reference:
+# https://doc.traefik.io/traefik/routing/routers/#priority
+#
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -10,6 +25,17 @@ spec:
   entryPoints:
     - websecure
   routes:
+    - match: Host(`keycloak.powell.place`) && (PathPrefix(`/admin`) || PathPrefix(`/realms/master`))
+      kind: Rule
+      priority: 100
+      middlewares:
+        - name: oauth2-proxy-cluster
+          namespace: kube-system
+        - name: security-no-frame-deny
+          namespace: kube-system
+      services:
+        - name: keycloak
+          port: http
     - match: Host(`keycloak.powell.place`)
       kind: Rule
       middlewares:
