@@ -6,8 +6,9 @@
 # which reruns the import. An unchanged config leaves the finished Job alone.
 #
 # Safety: every resource type is set to no-delete, so a file that omits something cannot remove
-# it from Keycloak. The tool signs in as a service-account client in the inferno realm (this
-# instance has no master realm, and the admin realm is set with KC_SPI_ADMIN_REALM).
+# it from Keycloak. The tool signs in as a service-account client in the master (admin) realm,
+# with only the view-* roles and manage-realm on the inferno-realm client, and edits inferno.
+# Tokens from inferno are not accepted by the admin API.
 #
 # Reference:
 # https://github.com/adorsys/keycloak-config-cli
@@ -51,8 +52,9 @@ spec:
             # In-cluster Service, so the import does not depend on Traefik or DNS.
             - name: KEYCLOAK_URL
               value: http://keycloak.keycloak.svc:8080
+            # The admin realm. The realm being configured is the one named in realm/inferno.yaml.
             - name: KEYCLOAK_LOGINREALM
-              value: inferno
+              value: master
             - name: KEYCLOAK_GRANTTYPE
               value: client_credentials
             - name: KEYCLOAK_CLIENTID

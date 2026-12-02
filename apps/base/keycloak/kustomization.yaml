@@ -17,9 +17,6 @@ resources:
   # The "keycloak_master" database (admin realm master) that the Deployment now uses. The old
   # "keycloak" database is kept untouched as the rollback. The one-shot migration Job is gone.
   - database-master.yaml
-  # Temporary admin; remove this line and the 1Password item once it has been deleted in Keycloak.
-  - bootstrap-admin-onepassword-item.yaml
-
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
 # maps each key to its path under the theme directory.
