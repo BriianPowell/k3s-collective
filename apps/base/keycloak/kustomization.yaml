@@ -14,12 +14,11 @@ resources:
   - pgcluster.yaml
   - config-cli-onepassword-item.yaml
   - config-cli-job.yaml
-  # Move to a real master admin realm. Step 1 (database + temporary admin secret) is wired in;
-  # step 2 adds migrate-master-job.yaml after the backup, and is removed again once it has run.
+  # The "keycloak_master" database (admin realm master) that the Deployment now uses. The old
+  # "keycloak" database is kept untouched as the rollback. The one-shot migration Job is gone.
   - database-master.yaml
+  # Temporary admin; remove this line and the 1Password item once it has been deleted in Keycloak.
   - bootstrap-admin-onepassword-item.yaml
-  # ONE-SHOT. Remove this line (and delete the file) after the Deployment is switched over.
-  - migrate-master-job.yaml
 
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment

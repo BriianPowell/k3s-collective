@@ -1,6 +1,6 @@
 #
-# Second database in the keycloak-pgcluster, for the move to a real "master" admin realm
-# (see migrate-master-job.yaml). The old "keycloak" database is left untouched as the rollback.
+# Second database in the keycloak-pgcluster, for the move to a real "master" admin realm (the
+# Deployment uses it). The old "keycloak" database is left untouched as the rollback.
 #
 # Reference:
 # https://cloudnative-pg.io/documentation/current/declarative_database_management/
