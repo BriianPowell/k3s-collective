@@ -49,9 +49,9 @@ spec:
   webUrl: https://grafana.powell.place
   adminUrl: https://grafana.powell.place
   redirectUris:
-    - /login/generic_oauth
+    - https://grafana.powell.place/login/generic_oauth
   webOrigins:
-    - "+"
+    - https://grafana.powell.place
   attributes:
     backchannel.logout.session.required: "true"
     backchannel.logout.revoke.offline.tokens: "false"
@@ -60,7 +60,7 @@ spec:
     login_theme: ""
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
-    post.logout.redirect.uris: /login
+    post.logout.redirect.uris: https://grafana.powell.place/login
     realm_client: "false"
     use.jwks.url: "false"
   defaultClientScopes:

@@ -247,7 +247,6 @@ spec:
         disable_login_form: true
         disable_signout_menu: false
         auto_login: true
-        # signout_redirect_url: https://keycloak.powell.place/realms/inferno/protocol/openid-connect/logout
       auth.generic_oauth:
         enabled: true
         name: Keycloak
@@ -259,10 +258,14 @@ spec:
         email_attribute_path: email
         login_attribute_path: username
         name_attribute_path: full_name
-        auth_url: $__env{auth_url}
-        token_url: $__env{token_url}
-        api_url: $__env{user_info_url}
-        signout_redirect_url: $__env{logout_url}
+        # Public endpoints from https://keycloak.powell.place/realms/inferno/.well-known/openid-configuration
+        auth_url: https://keycloak.powell.place/realms/inferno/protocol/openid-connect/auth
+        token_url: https://keycloak.powell.place/realms/inferno/protocol/openid-connect/token
+        api_url: https://keycloak.powell.place/realms/inferno/protocol/openid-connect/userinfo
+        # Ends the Keycloak session too, then returns to Grafana. Keycloak accepts the return address
+        # only if it is a post-logout redirect URI on the client (operator/clients/grafana.yaml);
+        # client_id lets it identify the client, and Grafana adds id_token_hint itself.
+        signout_redirect_url: https://keycloak.powell.place/realms/inferno/protocol/openid-connect/logout?client_id=grafana&post_logout_redirect_uri=https%3A%2F%2Fgrafana.powell.place%2Flogin
         # Access needs an explicit Keycloak group: `admin` -> Admin, `dev` -> Editor, `grafana-viewer`
         # -> Viewer. With role_attribute_strict a realm account in none of them is denied instead of
         # getting a Viewer account, so a realm login alone is not enough.
