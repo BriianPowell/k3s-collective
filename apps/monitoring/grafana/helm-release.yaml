@@ -252,7 +252,8 @@ spec:
         enabled: true
         name: Keycloak
         allow_sign_up: true
-        client_id: $__env{client_id}
+        # Not a secret: the client's name, see apps/base/keycloak/operator/clients/grafana.yaml.
+        client_id: grafana
         client_secret: $__env{clientSecret}
         scopes: openid
         email_attribute_path: email

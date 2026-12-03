@@ -56,7 +56,8 @@ spec:
     backchannel.logout.session.required: "true"
     backchannel.logout.revoke.offline.tokens: "false"
     display.on.consent.screen: "false"
-    login_theme: keycloak
+    # Empty clears the client's own theme, so the realm's login theme (powell) applies.
+    login_theme: ""
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
     post.logout.redirect.uris: /login
