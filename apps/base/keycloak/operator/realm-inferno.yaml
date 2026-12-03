@@ -18,6 +18,9 @@ metadata:
     edp.epam.com/preserve-resources-on-deletion: "true"
 spec:
   realmName: inferno
+  # The realm's Frontend URL overrides the server host name (KC_HOSTNAME) in tokens and discovery,
+  # so it must follow it; left at the old host, the issuer stays on the old address.
+  frontendUrl: https://auth.powell.place
   keycloakRef:
     kind: Keycloak
     name: keycloak
