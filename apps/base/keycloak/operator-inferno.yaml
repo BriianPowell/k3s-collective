@@ -1,0 +1,130 @@
+#
+# The inferno realm and its clients, managed by the Keycloak operator (operator-config.yaml has
+# the login). One KeycloakClient per app; the operator writes each client's generated secret to
+# Secret "keycloak-client-<name>-secret" (key "clientSecret") in this namespace.
+# To share it with the app's namespace, annotate that Secret once (the operator cannot):
+#   kubectl -n keycloak annotate secret keycloak-client-<name>-secret \
+#     reflector.v1.k8s.emberstack.com/reflection-allowed=true \
+#     reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces=<namespace> \
+#     reflector.v1.k8s.emberstack.com/reflection-auto-enabled=true \
+#     reflector.v1.k8s.emberstack.com/reflection-auto-namespaces=<namespace>
+# Realm-level settings stay with keycloak-config-cli (realm/inferno.yaml). This KeycloakRealm sets
+# none of them, so the operator leaves them alone: only fields present in the resource are applied.
+# Every boolean flag on a client is written explicitly: the operator writes an omitted flag as false.
+# https://github.com/epam/edp-keycloak-operator
+#
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealm
+metadata:
+  name: inferno
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-realm
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    # Removing this resource from git must never delete the live realm.
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  realmName: inferno
+  keycloakRef:
+    kind: Keycloak
+    name: keycloak
+---
+# Grafana. Adopts the existing client. Keycloak issues a new secret at adoption, so Grafana's
+# sign-in breaks until it reads the new one (see the Grafana HelmRelease envFromSecrets).
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: grafana
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-client
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  clientId: grafana
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  # addOnly: never delete client roles, mappers or scopes that exist in Keycloak but not here.
+  reconciliationStrategy: addOnly
+  name: Grafana
+  description: Grafana Dashboarding tool hosted on K3s
+  protocol: openid-connect
+  enabled: true
+  public: false
+  bearerOnly: false
+  consentRequired: false
+  surrogateAuthRequired: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  serviceAccount:
+    enabled: false
+  frontChannelLogout: true
+  fullScopeAllowed: true
+  clientAuthenticatorType: client-secret
+  webUrl: https://grafana.powell.place
+  adminUrl: https://grafana.powell.place
+  redirectUris:
+    - /login/generic_oauth
+  webOrigins:
+    - "+"
+  attributes:
+    backchannel.logout.session.required: "true"
+    backchannel.logout.revoke.offline.tokens: "false"
+    display.on.consent.screen: "false"
+    login_theme: keycloak
+    oauth2.device.authorization.grant.enabled: "false"
+    oidc.ciba.grant.enabled: "false"
+    post.logout.redirect.uris: /login
+    realm_client: "false"
+    use.jwks.url: "false"
+  defaultClientScopes:
+    - web-origins
+    - acr
+    - profile
+    - roles
+    - basic
+    - email
+    - grafanaRoles
+  optionalClientScopes:
+    - address
+    - phone
+    - offline_access
+    - microprofile-jwt
+  protocolMappers:
+    - name: Client IP Address
+      protocol: openid-connect
+      protocolMapper: oidc-usersessionmodel-note-mapper
+      config:
+        user.session.note: clientAddress
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        claim.name: clientAddress
+        jsonType.label: String
+    - name: Client Host
+      protocol: openid-connect
+      protocolMapper: oidc-usersessionmodel-note-mapper
+      config:
+        user.session.note: clientHost
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        claim.name: clientHost
+        jsonType.label: String
+    - name: Client ID
+      protocol: openid-connect
+      protocolMapper: oidc-usersessionmodel-note-mapper
+      config:
+        user.session.note: client_id
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        claim.name: client_id
+        jsonType.label: String
