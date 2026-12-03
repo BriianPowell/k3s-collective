@@ -43,7 +43,6 @@ have the old hostname hardcoded somewhere *other* than their own
 | Infra | ntfy | `ntfy` | `notify` | `apps/utilities/ntfy/ingress.yaml` |
 | Infra | Nextcloud | `nextcloud` | `cloud` | `apps/base/nextcloud/ingress.yaml` |
 | Infra | Home Assistant | `hass` | `home` | `apps/base/homeassistant/ingress.yaml` |
-| Infra | Wiki.js | `wiki` | *(already functional, no change)* | `apps/base/wiki-js/ingress.yaml` |
 | Infra | oauth2-proxy | `oauth-media`, `oauth-cluster` | *(callback hosts; do not rename, see below)* | `apps/base/oauth2-proxy/ingress.yaml` |
 
 **Note on FlareSolverr:** it's a CAPTCHA-solving proxy consumed internally by
@@ -102,7 +101,7 @@ as its ingress, or the app will break even though DNS/TLS still resolve.
 
 **Tier 1 — Low risk, no external references found.** Safe to batch together:
 Radarr, Sonarr (TV + Anime), Lidarr, LazyLibrarian, Kapowarr, Bazarr (+ anime),
-Prowlarr, Kavita, Deluge, Home Assistant, Wiki.js *(no-op)*.
+Prowlarr, Kavita, Deluge, Home Assistant.
 
 **Tier 2 — Low-medium risk, one extra file to update, no live/manual config:**
 Plex → `watch` (check Tautulli's `PLEX_URL`-style env if any point at

@@ -10,7 +10,6 @@
 | NextCloud     | ✅              | Created through API spec |
 | Ntfy          | ✅              | Created through API spec |
 | Obsidian Sync | ✅              | CouchDB metrics port, no credentials |
-| Wiki.JS       | ❌              | Not currently supported  |
 
 | Flux                      | Service Monitor | Supported                                                                                  |
 | ------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
@@ -52,7 +51,6 @@
 | HomeAssistant Postgres | ✅          | Supported through CPNG API |
 | Keycloak Postgres      | ✅          | Supported through CNPG API |
 | Nextcloud Postgres     | ✅          | Supported through CNPG API |
-| Wiki.Js Postgres       | ✅          | Supported through CNPG API (hibernated, so no target while Wiki.js is deprecated) |
 
 | Media        | Service Monitor | Supported                                                                                            |
 | ------------ | --------------- | ---------------------------------------------------------------------------------------------------- |

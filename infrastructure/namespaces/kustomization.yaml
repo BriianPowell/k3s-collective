@@ -19,7 +19,6 @@ resources:
   - reflector.yaml
   - reloader.yaml
   - renovate.yaml
-  - wiki-js.yaml
 
 # enforce is set per Namespace manifest (privileged vs baseline). A global enforce label
 # here overwrites Namespace CR labels because cluster-scoped objects ignore namespaceSelectors.

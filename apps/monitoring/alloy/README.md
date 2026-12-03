@@ -20,7 +20,6 @@ Config: `config.yaml` (ConfigMap `alloy`).
 | `keycloak` | app + Postgres |
 | `media` | *arr, Deluge, Plex, Seerr, etc. (not exporter sidecars) |
 | `nextcloud` | app, cron, redis, Postgres |
-| `wiki` | app + Postgres |
 
 **Relabel drops (all namespaces):** `Succeeded` / `Failed` pods; containers matching `*exporter*`, `*metrics*`, `*memcached*`.
 

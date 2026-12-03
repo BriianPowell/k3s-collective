@@ -22,8 +22,8 @@ Ingress-focused policies aligned with the [K3s CIS hardening guide](https://docs
 | `bazarr-ingress`, `kapowarr-ingress` | `media` Bazarr (both) and Kapowarr — ingress only from Traefik (and Bazarr's own exporters); excluded from `standard-ingress` (`manifests/media-ingress.yaml`) |
 | `flaresolverr-ingress` | `media` FlareSolverr — ingress only from Prowlarr (:8191) and monitoring (:8192); no Traefik route; excluded from `standard-ingress` (`manifests/media-ingress.yaml`) |
 | `media-container-limits` | `media` — per-container/pod/PVC min/max and defaults |
-| `standard-ingress` + CNPG | `homeassistant`, `nextcloud`, `keycloak`, `wiki`, `atuin` — as above plus the CloudNativePG operator pod |
-| `standard-egress` + CNPG | `homeassistant`, `nextcloud`, `keycloak`, `wiki` — adds `cnpg-system` to egress |
+| `standard-ingress` + CNPG | `homeassistant`, `nextcloud`, `keycloak`, `atuin` — as above plus the CloudNativePG operator pod |
+| `standard-egress` + CNPG | `homeassistant`, `nextcloud`, `keycloak` — adds `cnpg-system` to egress |
 | `obsidian-sync-ingress`, `obsidian-sync-egress` | `obsidian-sync` — CouchDB :5984 from Traefik pods, metrics :17986 from Prometheus; egress to DNS only (`manifests/obsidian-sync-network.yaml`) |
 | `onepassword-*` (default-deny ingress, `connect-ingress`, `base-egress`, `connect-egress`, `operator-egress`) | `onepassword` — only the operator reaches Connect :8080; Connect egress to public :443 only; operator egress to Connect and the API server (`manifests/onepassword-network.yaml`) |
 | `cnpg-operator-ingress`, `cnpg-operator-egress` | `cnpg-system` operator — webhooks :9443 from the API server (node and flannel addresses), metrics :8080 from Prometheus; egress to DNS, the API server and instance pods :8000/:5432 (`manifests/cnpg-system-network.yaml`) |
@@ -32,8 +32,6 @@ Ingress-focused policies aligned with the [K3s CIS hardening guide](https://docs
 | `adguard-home-ingress`, `adguard-exporter-ingress` | `adguard` — UI from Traefik :80, exporter from AdGuard, DNS :53 from RFC1918 sources only (DoT, DoQ and DNSCrypt are off); exporter :9618 from `monitoring` (`manifests/adguard-ingress.yaml`) |
 | `ntfy-egress` | `kube-system` ntfy — egress to DNS and public HTTPS :443 only, private ranges blocked (`manifests/ntfy-egress.yaml`) |
 | `kube-system` bundle | `kube-system` (intra-ns, DNS :53, CoreDNS metrics :9153, ntfy :8080, Traefik, metrics-server) |
-
-**Deprecated:** the `wiki` namespace (Wiki.js) has no running pods; its database is hibernated and the policies stay so it can be brought back.
 
 **No policies:** `flux-system` only (the Flux controllers have their own gotk policies).
 
@@ -45,7 +43,7 @@ lists the pods that would break.
 
 | Level | Namespaces |
 | ----- | ---------- |
-| `restricted` | `atuin`, `renovate`, `obsidian-sync`, `cert-manager`, `cnpg-system`, `onepassword`, `wiki`, `flux-system`, `adguard`, `reflector`, `reloader` |
+| `restricted` | `atuin`, `renovate`, `obsidian-sync`, `cert-manager`, `cnpg-system`, `onepassword`, `flux-system`, `adguard`, `reflector`, `reloader` |
 | `baseline` | `nextcloud` (Apache and cron start as root), `keycloak` |
 | `privileged` | `media` (Deluge: NET_ADMIN, hostPath, sysctls), `monitoring` (node-exporter host namespaces, smartctl), `kube-system` (k3s system pods), `homeassistant` (`hostNetwork` for HomeKit), `crowdsec` (agent mounts the node's container logs) |
 

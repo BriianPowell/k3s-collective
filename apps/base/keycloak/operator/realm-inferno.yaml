@@ -1,9 +1,13 @@
 #
 # The inferno realm, managed by the Keycloak operator (keycloak.yaml has the login; clients/ has
-# one file per app). Realm-level settings stay with keycloak-config-cli (../realm/inferno.yaml)
-# for now. This KeycloakRealm sets none of them, so the operator leaves them alone: only fields
-# present in the resource are applied.
+# one file per app). This resource owns the realm settings: login options, brute-force protection,
+# token and session lifetimes, events, password policy and the login theme.
 # https://github.com/epam/edp-keycloak-operator
+#
+# Only fields present here are applied, and the login, tokenSettings, sessions, bruteForceDetection and
+# themes blocks write every field they define, so each block lists all of its fields (an omitted one
+# would be reset to 0 or false). Anything not listed (flows, OTP and WebAuthn policy, headers, users,
+# roles, groups) stays as set in the admin console.
 #
 apiVersion: v1.edp.epam.com/v1
 kind: KeycloakRealm
@@ -18,9 +22,115 @@ metadata:
     edp.epam.com/preserve-resources-on-deletion: "true"
 spec:
   realmName: inferno
-  # The realm's Frontend URL overrides the server host name (KC_HOSTNAME) in tokens and discovery,
-  # so it must follow it; left at the old host, the issuer stays on the old address.
-  frontendUrl: https://auth.powell.place
   keycloakRef:
     kind: Keycloak
     name: keycloak
+  displayName: Auth for Powell's Place
+  displayHtmlName: <div class="kc-logo-text"><span>Keycloak</span></div>
+  # The realm's Frontend URL overrides the server host name (KC_HOSTNAME) in tokens and discovery,
+  # so it must follow it; left at the old host, the issuer stays on the old address.
+  frontendUrl: https://auth.powell.place
+
+  # Login page theme: the Win98 theme in theme/ (mounted by deployment.yaml). The account, admin and
+  # email themes are the Keycloak defaults.
+  themes:
+    loginTheme: powell
+    accountTheme: keycloak.v3
+    adminConsoleTheme: keycloak.v2
+    emailTheme: keycloak
+    internationalizationEnabled: true
+
+  login:
+    userRegistration: false
+    forgotPassword: true
+    rememberMe: true
+    emailAsUsername: false
+    loginWithEmail: true
+    duplicateEmails: false
+    verifyEmail: false
+    # Usernames are fixed once created.
+    editUsername: false
+
+  # Applies when a password is set or changed; existing passwords keep working.
+  passwordPolicy:
+    - type: length
+      value: "12"
+    - type: notUsername
+      value: undefined
+    - type: notContainsUsername
+      value: undefined
+    - type: notEmail
+      value: undefined
+    - type: passwordHistory
+      value: "5"
+
+  # Brute-force protection: temporary lockout only, so an attacker cannot lock a user out for good.
+  bruteForceDetection:
+    bruteForceProtected: true
+    permanentLockout: false
+    bruteForceStrategy: MULTIPLE
+    failureFactor: 5
+    waitIncrementSeconds: 60
+    maxFailureWaitSeconds: 900
+    maxDeltaTimeSeconds: 43200
+    maxTemporaryLockouts: 0
+    minimumQuickLoginWaitSeconds: 60
+    quickLoginCheckMilliSeconds: 1000
+
+  # Refresh tokens are single-use, so a stolen one stops working once the real client refreshes.
+  # No reuse window: a client that races two refreshes just signs in again.
+  tokenSettings:
+    accessTokenLifespan: 60
+    # Despite the name, this is the access token lifespan for the implicit flow.
+    accessToken: 900
+    accessCodeLifespan: 60
+    actionTokenGeneratedByAdminLifespan: 43200
+    actionTokenGeneratedByUserLifespan: 300
+    defaultSignatureAlgorithm: RS256
+    revokeRefreshToken: true
+    refreshTokenMaxReuse: 0
+
+  sessions:
+    ssoSessionSettings:
+      idleTimeout: 1800
+      maxLifespan: 36000
+      idleTimeoutRememberMe: 0
+      maxLifespanRememberMe: 0
+    ssoOfflineSessionSettings:
+      idleTimeout: 2592000
+      maxLifespan: 5184000
+      maxLifespanEnabled: false
+    ssoLoginSettings:
+      accessCodeLifespanLogin: 1800
+      accessCodeLifespanUserAction: 300
+
+  # Login and admin events go to the pod log (and from there to Loki), plus the database as an
+  # audit trail.
+  realmEventConfig:
+    eventsEnabled: true
+    adminEventsEnabled: true
+    adminEventsDetailsEnabled: true
+    eventsListeners:
+      - jboss-logging
+    # Only security-relevant event types, so the log stays readable.
+    enabledEventTypes:
+      - LOGIN
+      - LOGIN_ERROR
+      - LOGOUT
+      - LOGOUT_ERROR
+      - UPDATE_CREDENTIAL
+      - UPDATE_CREDENTIAL_ERROR
+      - REMOVE_CREDENTIAL
+      - REMOVE_CREDENTIAL_ERROR
+      - UPDATE_PASSWORD
+      - UPDATE_PASSWORD_ERROR
+      - RESET_PASSWORD
+      - RESET_PASSWORD_ERROR
+      - IMPERSONATE
+      - IMPERSONATE_ERROR
+      - CODE_TO_TOKEN_ERROR
+      - REFRESH_TOKEN_ERROR
+      - CLIENT_LOGIN_ERROR
+      - USER_DISABLED_BY_TEMPORARY_LOCKOUT
+    # 90 days of events (the Keycloak default is 6 hours).
+    eventsExpiration: 7776000
