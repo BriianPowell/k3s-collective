@@ -1,0 +1,81 @@
+#
+# One Keycloak client per file, managed by the Keycloak operator (../realm-inferno.yaml is the realm).
+# Every boolean flag is written explicitly: the operator writes an omitted flag as false.
+# https://github.com/epam/edp-keycloak-operator
+#
+# Home Assistant, signing in through the hass-oidc-auth integration (hass-config/includes/auth_oidc.yaml).
+# A public client with PKCE, so there is no client secret to hand over. Access follows the Keycloak
+# groups claim (messiah = administrator, diwis = user), which the "groups" mapper below provides.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: home-assistant
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-client
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  clientId: home-assistant
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  # addOnly: never delete client roles, mappers or scopes that exist in Keycloak but not here.
+  reconciliationStrategy: addOnly
+  name: Home Assistant
+  description: ""
+  protocol: openid-connect
+  enabled: true
+  public: true
+  bearerOnly: false
+  consentRequired: false
+  surrogateAuthRequired: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  serviceAccount:
+    enabled: false
+  frontChannelLogout: true
+  fullScopeAllowed: true
+  clientAuthenticatorType: client-secret
+  webUrl: https://hass.powell.place
+  adminUrl: https://hass.powell.place
+  redirectUris:
+    - https://hass.powell.place/auth/oidc/callback
+  webOrigins:
+    - https://hass.powell.place
+  attributes:
+    backchannel.logout.session.required: "true"
+    backchannel.logout.revoke.offline.tokens: "false"
+    display.on.consent.screen: "false"
+    oauth2.device.authorization.grant.enabled: "false"
+    oidc.ciba.grant.enabled: "false"
+    pkce.code.challenge.method: S256
+    post.logout.redirect.uris: "+"
+    realm_client: "false"
+    use.refresh.tokens: "true"
+  defaultClientScopes:
+    - web-origins
+    - acr
+    - profile
+    - roles
+    - basic
+    - email
+  optionalClientScopes:
+    - address
+    - phone
+    - offline_access
+    - microprofile-jwt
+  protocolMappers:
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-group-membership-mapper
+      config:
+        full.path: "false"
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        lightweight.claim: "false"
+        access.token.claim: "true"
+        claim.name: groups
