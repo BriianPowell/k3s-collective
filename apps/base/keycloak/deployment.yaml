@@ -102,7 +102,7 @@ spec:
             - name: KC_HTTP_ENABLED
               value: 'true'
             - name: KC_HOSTNAME
-              value: keycloak.powell.place
+              value: auth.powell.place
             - name: KC_DB
               value: postgres
             - name: KC_DB_URL_HOST

@@ -96,7 +96,7 @@ spec:
           image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048
           args:
             - --provider=keycloak-oidc
-            - --oidc-issuer-url=https://keycloak.powell.place/realms/inferno
+            - --oidc-issuer-url=https://auth.powell.place/realms/inferno
             - --redirect-url=https://oauth-media.powell.place/oauth2/callback
             - --code-challenge-method=S256
             # Authorisation: realm role in Keycloak. Email domain is not used for access.

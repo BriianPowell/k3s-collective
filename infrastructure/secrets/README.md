@@ -152,7 +152,7 @@ Item **SMTP** (Login) in vault **Collective** → `Secret/alertmanager-smtp`. Us
 
 The Keycloak OAuth client id and endpoint URLs are set in the HelmRelease; the client secret comes from the
 Keycloak operator (`Secret/keycloak-client-grafana-secret`, copied by Reflector).
-Keycloak realm **inferno** well-known: `https://keycloak.powell.place/realms/inferno/.well-known/openid-configuration`.
+Keycloak realm **inferno** well-known: `https://auth.powell.place/realms/inferno/.well-known/openid-configuration`.
 
 ### Arr stack (exportarr + Recyclarr)
 
