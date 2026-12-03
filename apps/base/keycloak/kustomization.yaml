@@ -9,7 +9,6 @@ labels:
 
 resources:
   - deployment.yaml
-  - onepassword-item.yaml
   - ingress.yaml
   - pgcluster.yaml
   - config-cli-onepassword-item.yaml

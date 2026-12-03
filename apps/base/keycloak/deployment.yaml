@@ -97,26 +97,12 @@ spec:
               drop: [ALL]
           args: ['start']
           env:
-            # First Time Setup, use generic user
-            # - name: KEYCLOAK_ADMIN
-            #   valueFrom:
-            #     secretKeyRef:
-            #       name: keycloak
-            #       key: username
-            # - name: KEYCLOAK_ADMIN_PASSWORD
-            #   valueFrom:
-            #     secretKeyRef:
-            #       name: keycloak
-            #       key: password
             - name: KC_PROXY_HEADERS
               value: xforwarded
             - name: KC_HTTP_ENABLED
               value: 'true'
             - name: KC_HOSTNAME
-              valueFrom:
-                secretKeyRef:
-                  name: keycloak
-                  key: trusted_domains
+              value: keycloak.powell.place
             - name: KC_DB
               value: postgres
             - name: KC_DB_URL_HOST
