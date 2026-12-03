@@ -23,6 +23,7 @@ resources:
   - operator/keycloak.yaml
   - operator/realm-inferno.yaml
   - operator/clients/grafana.yaml
+  - operator/clients/oauth2-proxy.yaml
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
 # maps each key to its path under the theme directory.

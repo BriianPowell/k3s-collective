@@ -1,0 +1,120 @@
+#
+# One Keycloak client per file, managed by the Keycloak operator (../realm-inferno.yaml is the realm).
+# oauth2-proxy: the SSO gate for the media and cluster ForwardAuth middlewares (apps/base/oauth2-proxy).
+# Both instances share this one client, so it lists both callback URLs. Access itself is decided by
+# the realm roles media-admin and cluster-admin, not by this client.
+# The operator writes the client's generated secret to Secret "keycloak-client-oauth2-proxy-secret"
+# (key "clientSecret") in this namespace; Reflector copies it to kube-system, where the proxies run.
+# Annotate that Secret once (the operator cannot):
+#   kubectl -n keycloak annotate secret keycloak-client-oauth2-proxy-secret \
+#     reflector.v1.k8s.emberstack.com/reflection-allowed=true \
+#     reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces=kube-system \
+#     reflector.v1.k8s.emberstack.com/reflection-auto-enabled=true \
+#     reflector.v1.k8s.emberstack.com/reflection-auto-namespaces=kube-system
+# Every boolean flag is written explicitly: the operator writes an omitted flag as false.
+# https://github.com/epam/edp-keycloak-operator
+#
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: oauth2-proxy
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-client
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  clientId: oauth2-proxy
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  # addOnly: never delete client roles, mappers or scopes that exist in Keycloak but not here.
+  reconciliationStrategy: addOnly
+  name: Oauth2-Proxy
+  description: Will replace traefik-forward-auth, works the same as traefik-forward-auth
+  protocol: openid-connect
+  enabled: true
+  public: false
+  bearerOnly: false
+  consentRequired: false
+  surrogateAuthRequired: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  serviceAccount:
+    enabled: false
+  frontChannelLogout: true
+  fullScopeAllowed: true
+  clientAuthenticatorType: client-secret
+  redirectUris:
+    - https://oauth-media.powell.place/oauth2/callback
+    - https://oauth-cluster.powell.place/oauth2/callback
+  webOrigins: []
+  attributes:
+    backchannel.logout.session.required: "true"
+    backchannel.logout.revoke.offline.tokens: "false"
+    display.on.consent.screen: "false"
+    oauth2.device.authorization.grant.enabled: "false"
+    oidc.ciba.grant.enabled: "false"
+    post.logout.redirect.uris: "+"
+    realm_client: "false"
+    use.jwks.url: "false"
+  defaultClientScopes:
+    - web-origins
+    - acr
+    - profile
+    - roles
+    - basic
+    - email
+  optionalClientScopes:
+    - address
+    - phone
+    - offline_access
+    - nextcloudRoles
+    - microprofile-jwt
+    - grafanaRoles
+  protocolMappers:
+    - name: Client ID
+      protocol: openid-connect
+      protocolMapper: oidc-usersessionmodel-note-mapper
+      config:
+        user.session.note: client_id
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        claim.name: client_id
+        jsonType.label: String
+    - name: Client IP Address
+      protocol: openid-connect
+      protocolMapper: oidc-usersessionmodel-note-mapper
+      config:
+        user.session.note: clientAddress
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        claim.name: clientAddress
+        jsonType.label: String
+    - name: aud-mapper-oauth2-proxy
+      protocol: openid-connect
+      protocolMapper: oidc-audience-mapper
+      config:
+        included.client.audience: oauth2-proxy
+        id.token.claim: "true"
+        lightweight.claim: "false"
+        introspection.token.claim: "true"
+        access.token.claim: "true"
+        userinfo.token.claim: "true"
+    - name: Client Host
+      protocol: openid-connect
+      protocolMapper: oidc-usersessionmodel-note-mapper
+      config:
+        user.session.note: clientHost
+        introspection.token.claim: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        claim.name: clientHost
+        jsonType.label: String
