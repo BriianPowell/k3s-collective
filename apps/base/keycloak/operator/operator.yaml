@@ -2,8 +2,8 @@
 # EPAM (KubeRocketCI) Keycloak operator. Manages realms, clients, roles and groups from custom
 # resources, and writes each client's Keycloak-generated secret to a Kubernetes Secret
 # ("keycloak-client-<name>-secret", key "clientSecret") for apps to mount.
-# Config-cli (config-cli-job.yaml) still owns the inferno realm's settings; the operator must not
-# be pointed at the same realm settings until that is decided (see keycloak.yaml).
+# It owns the inferno realm's settings (realm-inferno.yaml) and its clients (clients/). It logs in as
+# a user in the master realm (see keycloak.yaml).
 # https://github.com/epam/edp-keycloak-operator
 # https://epam.github.io/edp-helm-charts/stable
 #

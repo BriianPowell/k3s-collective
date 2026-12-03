@@ -6,7 +6,7 @@
 # admin login needs a second, separate login. The gate cookie is shared across *.powell.place.
 # An IP allow-list is deliberately not used: Traefik trusts forwarded and PROXY headers from any
 # client here, so a source address cannot be relied on.
-# In-cluster callers (keycloak-config-cli) use the Service directly and are not affected.
+# In-cluster callers (the Keycloak operator) use the Service directly and are not affected.
 # If the SSO gate is down, reach the console with:
 #   kubectl -n keycloak port-forward svc/keycloak 8080:8080   -> http://localhost:8080/admin/master/console/
 #

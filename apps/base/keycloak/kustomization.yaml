@@ -11,13 +11,11 @@ resources:
   - deployment.yaml
   - ingress.yaml
   - pgcluster.yaml
-  - config-cli-onepassword-item.yaml
-  - config-cli-job.yaml
   # The "keycloak_master" database (admin realm master) that the Deployment now uses. The old
   # "keycloak" database is kept untouched as the rollback. The one-shot migration Job is gone.
   - database-master.yaml
-  # Keycloak operator: chart, CRDs and its login secret. The Keycloak/realm/client resources come
-  # in a later file, because the CRDs only exist once this HelmRelease has installed.
+  # Keycloak operator: chart, CRDs and its login secret, then the Keycloak, realm and client resources
+  # it manages (the realm settings and one file per client).
   - operator/operator.yaml
   - operator/keycloak.yaml
   - operator/realm-inferno.yaml
@@ -30,10 +28,6 @@ resources:
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
 # maps each key to its path under the theme directory.
 configMapGenerator:
-  # Realm settings for keycloak-config-cli (config-cli-job.yaml).
-  - name: keycloak-realm-config
-    files:
-      - realm/inferno.yaml
   - name: keycloak-theme-powell
     files:
       - theme.properties=theme/theme.properties

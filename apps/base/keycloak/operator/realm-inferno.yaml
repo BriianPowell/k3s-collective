@@ -51,16 +51,17 @@ spec:
     # Usernames are fixed once created.
     editUsername: false
 
-  # Applies when a password is set or changed; existing passwords keep working.
+  # Applies when a password is set or changed; existing passwords keep working. The not* rules take no
+  # value; an empty one stores them without arguments (any other text is written as notUsername(text)).
   passwordPolicy:
     - type: length
       value: "12"
     - type: notUsername
-      value: undefined
+      value: ""
     - type: notContainsUsername
-      value: undefined
+      value: ""
     - type: notEmail
-      value: undefined
+      value: ""
     - type: passwordHistory
       value: "5"
 
