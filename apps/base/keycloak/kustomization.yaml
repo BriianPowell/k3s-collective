@@ -25,6 +25,7 @@ resources:
   - operator/clients/oauth2-proxy.yaml
   - operator/clients/home-assistant.yaml
   - operator/clients/kavita.yaml
+  - operator/clients/nextcloud.yaml
 # Custom login theme "powell". The name hash changes with the content, so editing a
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
 # maps each key to its path under the theme directory.

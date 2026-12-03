@@ -1,0 +1,76 @@
+#
+# One Keycloak client per file, managed by the Keycloak operator (../realm-inferno.yaml is the realm).
+# Every boolean flag is written explicitly: the operator writes an omitted flag as false.
+# https://github.com/epam/edp-keycloak-operator
+# https://github.com/pulsejet/nextcloud-oidc-login
+#
+# Nextcloud (oidc_login app). Adopts the existing client. Keycloak issues a new secret at adoption, and
+# Nextcloud keeps its secret in config/config.php on its volume, so copy it over once. The pipe keeps
+# the value out of your terminal output; Nextcloud rereads config.php on each request (no restart):
+#   kubectl -n keycloak get secret keycloak-client-nextcloud-secret -o jsonpath='{.data.clientSecret}' \
+#     | base64 -d \
+#     | kubectl -n nextcloud exec -i deploy/nextcloud -- sh -c \
+#       'S=$(cat); sed -i "s|\(oidc_login_client_secret. => .\)[^'"'"']*|\1$S|" /var/www/html/config/config.php'
+# The provider URL (https://auth.powell.place/realms/inferno) lives in the same file. Access is by the
+# groups claim (oidc_login_filter_allowed_values), which the nextcloudRoles scope provides.
+# Redirect URIs were relative in the old client; they are written out in full here.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: nextcloud
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-client
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  clientId: nextcloud
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  # addOnly: never delete client roles, mappers or scopes that exist in Keycloak but not here.
+  reconciliationStrategy: addOnly
+  name: Nextcloud
+  description: Self-hosted "Cloud" storage on K3s
+  protocol: openid-connect
+  enabled: true
+  public: false
+  bearerOnly: false
+  consentRequired: false
+  surrogateAuthRequired: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  serviceAccount:
+    enabled: false
+  frontChannelLogout: true
+  fullScopeAllowed: true
+  clientAuthenticatorType: client-secret
+  webUrl: https://nextcloud.powell.place
+  adminUrl: https://nextcloud.powell.place
+  redirectUris:
+    - https://nextcloud.powell.place/apps/oidc_login/oidc
+  webOrigins: []
+  attributes:
+    backchannel.logout.session.required: "true"
+    backchannel.logout.revoke.offline.tokens: "false"
+    display.on.consent.screen: "false"
+    oauth2.device.authorization.grant.enabled: "false"
+    oidc.ciba.grant.enabled: "false"
+    post.logout.redirect.uris: https://nextcloud.powell.place/apps/oidc_login/oidc
+    realm_client: "false"
+  defaultClientScopes:
+    - web-origins
+    - acr
+    - profile
+    - roles
+    - nextcloudRoles
+    - basic
+    - email
+  optionalClientScopes:
+    - address
+    - phone
+    - offline_access
+    - microprofile-jwt
+    - grafanaRoles
