@@ -1,5 +1,5 @@
 #
-# Keycloak operator resources (operator.yaml installs the operator and its CRDs first).
+# Keycloak operator resources (operator.yaml in this folder installs the operator and its CRDs first).
 # Keycloak tells the operator how to log in. Clients, roles and groups are added below, one app
 # at a time. The operator writes each client's generated secret to Secret
 # "keycloak-client-<name>-secret" (key "clientSecret") in this namespace; Reflector copies it to

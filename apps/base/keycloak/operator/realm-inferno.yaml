@@ -1,0 +1,23 @@
+#
+# The inferno realm, managed by the Keycloak operator (keycloak.yaml has the login; clients/ has
+# one file per app). Realm-level settings stay with keycloak-config-cli (../realm/inferno.yaml)
+# for now. This KeycloakRealm sets none of them, so the operator leaves them alone: only fields
+# present in the resource are applied.
+# https://github.com/epam/edp-keycloak-operator
+#
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealm
+metadata:
+  name: inferno
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-realm
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    # Removing this resource from git must never delete the live realm.
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  realmName: inferno
+  keycloakRef:
+    kind: Keycloak
+    name: keycloak

@@ -3,7 +3,7 @@
 # resources, and writes each client's Keycloak-generated secret to a Kubernetes Secret
 # ("keycloak-client-<name>-secret", key "clientSecret") for apps to mount.
 # Config-cli (config-cli-job.yaml) still owns the inferno realm's settings; the operator must not
-# be pointed at the same realm settings until that is decided (see operator-config.yaml).
+# be pointed at the same realm settings until that is decided (see keycloak.yaml).
 # https://github.com/epam/edp-keycloak-operator
 # https://epam.github.io/edp-helm-charts/stable
 #
@@ -68,7 +68,7 @@ spec:
 ---
 #
 # Syncs 1Password item "Keycloak - Operator" → Secret "keycloak-operator" in keycloak namespace.
-# Field label read by the Keycloak resource (operator-config.yaml): password. The user lives in the master realm.
+# Field label read by the Keycloak resource (keycloak.yaml): password. The user lives in the master realm.
 # https://developer.1password.com/docs/k8s/operator
 #
 apiVersion: onepassword.com/v1

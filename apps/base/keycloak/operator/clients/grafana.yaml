@@ -1,35 +1,16 @@
 #
-# The inferno realm and its clients, managed by the Keycloak operator (operator-config.yaml has
-# the login). One KeycloakClient per app; the operator writes each client's generated secret to
-# Secret "keycloak-client-<name>-secret" (key "clientSecret") in this namespace.
-# To share it with the app's namespace, annotate that Secret once (the operator cannot):
+# One Keycloak client per file, managed by the Keycloak operator (../realm-inferno.yaml is the realm).
+# The operator writes the client's generated secret to Secret "keycloak-client-<name>-secret" (key
+# "clientSecret") in this namespace. To share it with the app's namespace, annotate that Secret once
+# (the operator cannot):
 #   kubectl -n keycloak annotate secret keycloak-client-<name>-secret \
 #     reflector.v1.k8s.emberstack.com/reflection-allowed=true \
 #     reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces=<namespace> \
 #     reflector.v1.k8s.emberstack.com/reflection-auto-enabled=true \
 #     reflector.v1.k8s.emberstack.com/reflection-auto-namespaces=<namespace>
-# Realm-level settings stay with keycloak-config-cli (realm/inferno.yaml). This KeycloakRealm sets
-# none of them, so the operator leaves them alone: only fields present in the resource are applied.
-# Every boolean flag on a client is written explicitly: the operator writes an omitted flag as false.
+# Every boolean flag is written explicitly: the operator writes an omitted flag as false.
 # https://github.com/epam/edp-keycloak-operator
 #
-apiVersion: v1.edp.epam.com/v1
-kind: KeycloakRealm
-metadata:
-  name: inferno
-  namespace: keycloak
-  labels:
-    app.kubernetes.io/component: operator-realm
-    app.kubernetes.io/name: keycloak-operator
-  annotations:
-    # Removing this resource from git must never delete the live realm.
-    edp.epam.com/preserve-resources-on-deletion: "true"
-spec:
-  realmName: inferno
-  keycloakRef:
-    kind: Keycloak
-    name: keycloak
----
 # Grafana. Adopts the existing client. Keycloak issues a new secret at adoption, so Grafana's
 # sign-in breaks until it reads the new one (see the Grafana HelmRelease envFromSecrets).
 apiVersion: v1.edp.epam.com/v1
