@@ -1,0 +1,100 @@
+#
+# One Keycloak client per file, managed by the Keycloak operator (../realm-inferno.yaml is the realm).
+# Every boolean flag is written explicitly: the operator writes an omitted flag as false.
+# https://github.com/epam/edp-keycloak-operator
+#
+# Kavita. Adopts the existing client. Keycloak issues a new secret at adoption, and Kavita keeps its
+# secret in /config/appsettings.json on its volume (the UI locks those fields), so copy it over once,
+# then restart Kavita. The pipe keeps the value out of your terminal output:
+#   kubectl -n keycloak get secret keycloak-client-kavita-secret -o jsonpath='{.data.clientSecret}' \
+#     | base64 -d \
+#     | kubectl -n media exec -i deploy/kavita -- sh -c \
+#       'S=$(cat); sed -i "s|\"Secret\": *\"[^\"]*\"|\"Secret\": \"$S\"|" /config/appsettings.json'
+#   kubectl -n media rollout restart deploy/kavita
+# Kavita's authority is https://auth.powell.place/realms/inferno (same file). Kavita roles come from
+# client roles on this client, through the "Roles" mapper.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: kavita
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-client
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  clientId: kavita
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  # addOnly: never delete client roles, mappers or scopes that exist in Keycloak but not here.
+  reconciliationStrategy: addOnly
+  name: Kavita
+  description: ""
+  protocol: openid-connect
+  enabled: true
+  public: false
+  bearerOnly: false
+  consentRequired: false
+  surrogateAuthRequired: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  serviceAccount:
+    enabled: false
+  frontChannelLogout: true
+  fullScopeAllowed: true
+  clientAuthenticatorType: client-secret
+  webUrl: https://kavita.powell.place
+  adminUrl: https://kavita.powell.place
+  redirectUris:
+    - https://kavita.powell.place/signin-oidc
+  webOrigins:
+    - https://kavita.powell.place
+  attributes:
+    backchannel.logout.session.required: "true"
+    backchannel.logout.revoke.offline.tokens: "false"
+    display.on.consent.screen: "false"
+    oauth2.device.authorization.grant.enabled: "false"
+    oidc.ciba.grant.enabled: "false"
+    post.logout.redirect.uris: https://kavita.powell.place/signout-callback-oidc
+    realm_client: "false"
+  defaultClientScopes:
+    - web-origins
+    - acr
+    - profile
+    - roles
+    - basic
+    - email
+  optionalClientScopes:
+    - address
+    - phone
+    - offline_access
+    - nextcloudRoles
+    - microprofile-jwt
+    - grafanaRoles
+  protocolMappers:
+    - name: Audience
+      protocol: openid-connect
+      protocolMapper: oidc-audience-mapper
+      config:
+        included.client.audience: kavita
+        id.token.claim: "true"
+        lightweight.claim: "false"
+        introspection.token.claim: "true"
+        access.token.claim: "true"
+        userinfo.token.claim: "true"
+    - name: Roles
+      protocol: openid-connect
+      protocolMapper: oidc-usermodel-client-role-mapper
+      config:
+        introspection.token.claim: "true"
+        multivalued: "true"
+        userinfo.token.claim: "true"
+        id.token.claim: "true"
+        lightweight.claim: "false"
+        access.token.claim: "true"
+        claim.name: roles
+        jsonType.label: String
+        usermodel.clientRoleMapping.clientId: kavita
