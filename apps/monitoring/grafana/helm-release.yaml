@@ -154,28 +154,54 @@ spec:
       system-dashboards:
         adguard:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/adguard/dashboard.json'
+        alloy:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/alloy/dashboard.json'
+        apiserver:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/apiserver/dashboard.json'
         cert-manager:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/cert-manager/dashboard.json'
         cloudnative-pg:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/cloudnative-pg/dashboard.json'
+        coredns:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/coredns/dashboard.json'
         crowdsec:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/crowdsec/dashboard.json'
+        deluge:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/deluge/dashboard.json'
+        etcd:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/etcd/dashboard.json'
         exportarr:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/exportarr/dashboard.json'
         flux-cluster:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/flux/cluster.json'
         flux-control-plane:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/flux/control-plane.json'
+        grafana:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/grafana/dashboard.json'
+        home-assistant:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/home-assistant/dashboard.json'
         k3s:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/k3s/dashboard.json'
+        keycloak:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/keycloak/dashboard.json'
+        nextcloud:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/nextcloud/dashboard.json'
         node-exporter:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/node-exporter/dashboard.json'
         ntfy:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/ntfy/dashboard.json'
         oauth2-proxy:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/oauth2-proxy/dashboard.json'
+        plex:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/plex/dashboard.json'
+        prometheus:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/prometheus/dashboard.json'
+        seerr:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/seerr/dashboard.json'
         smartctl:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/smartctl/dashboard.json'
+        tautulli:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/tautulli/dashboard.json'
         traefik:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/traefik/dashboard.json'
         zfs:

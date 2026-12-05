@@ -25,8 +25,8 @@ spec:
   keycloakRef:
     kind: Keycloak
     name: keycloak
-  displayName: Auth for Powell's Place
-  displayHtmlName: <div class="kc-logo-text"><span>Keycloak</span></div>
+  displayName: Powell's Place
+  displayHtmlName: <div class="kc-logo-text"><span>Powell's Place</span></div>
   # The realm's Frontend URL overrides the server host name (KC_HOSTNAME) in tokens and discovery,
   # so it must follow it; left at the old host, the issuer stays on the old address.
   frontendUrl: https://auth.powell.place
@@ -39,6 +39,29 @@ spec:
     adminConsoleTheme: keycloak.v2
     emailTheme: keycloak
     internationalizationEnabled: true
+
+  # Outgoing mail for password reset and verification emails (iCloud SMTP, STARTTLS on 587). The
+  # login comes from Secret "keycloak-smtp" (operator.yaml). iCloud only accepts a "from" address
+  # that belongs to the signed-in account, so keep it to one of its aliases. The master realm has
+  # no SMTP on purpose: its recovery should not depend on a mailbox.
+  smtp:
+    connection:
+      host: smtp.mail.me.com
+      port: 587
+      enableStartTLS: true
+      enableSSL: false
+      authentication:
+        username:
+          secretKeyRef:
+            name: keycloak-smtp
+            key: username
+        password:
+          secretKeyRef:
+            name: keycloak-smtp
+            key: password
+    template:
+      from: nextcloud@powell.place
+      fromDisplayName: Powell's Place Auth
 
   login:
     userRegistration: false

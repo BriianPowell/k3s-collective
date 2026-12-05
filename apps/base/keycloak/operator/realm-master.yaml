@@ -1,0 +1,36 @@
+#
+# The built-in "master" realm, managed by the Keycloak operator, for one setting only: the login
+# theme. The operator itself signs in to this realm (keycloak.yaml), so this file lists nothing else:
+# only the fields present are applied, and the realm's login, tokens, sessions, flows, users and
+# the operator's own account stay as they are.
+# https://github.com/epam/edp-keycloak-operator
+#
+# The themes block writes every field it defines, so all of them are listed (an omitted one would
+# be reset). The other three are the Keycloak defaults. If a realm uses something else, put that
+# value here before applying.
+#
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealm
+metadata:
+  name: master
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-realm
+    app.kubernetes.io/name: keycloak-operator
+  annotations:
+    # Removing this resource from git must never delete the live realm.
+    edp.epam.com/preserve-resources-on-deletion: "true"
+spec:
+  realmName: master
+  keycloakRef:
+    kind: Keycloak
+    name: keycloak
+  # Name shown on the login page and in the realm list: this realm is only for administering Keycloak.
+  displayName: Keycloak Administration
+  displayHtmlName: <div class="kc-logo-text"><span>Keycloak Administration</span></div>
+  # Login page theme: "powell" with a violet title bar (theme/violet.*, mounted by deployment.yaml).
+  themes:
+    loginTheme: powell-violet
+    accountTheme: keycloak.v3
+    adminConsoleTheme: keycloak.v2
+    emailTheme: keycloak

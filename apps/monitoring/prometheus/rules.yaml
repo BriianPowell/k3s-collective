@@ -138,14 +138,19 @@ spec:
             description: Seen via the UPnP integration (binary_sensor.dmp_wan_online). If this arrived late, the outage has already ended; compare the start time.
     - name: SMART Storage
       rules:
+        # The two critical rules below fire on growth over the last 7d, not on the absolute count. A disk
+        # that is already failing but stable stays quiet (it keeps showing on the SMART and ZFS dashboards),
+        # while new damage on any disk still pages. This also survives device names changing after a reboot,
+        # which excluding one device letter would not. A brand-new disk that already has bad sectors when
+        # it first appears will not alert until they grow.
         - alert: SmartCTLDevicePendingSectors
-          expr: smartctl_device_attribute{attribute_name="Current_Pending_Sector", attribute_value_type="raw"} > 0
+          expr: (smartctl_device_attribute{attribute_name="Current_Pending_Sector", attribute_value_type="raw"} - min_over_time(smartctl_device_attribute{attribute_name="Current_Pending_Sector", attribute_value_type="raw"}[7d])) > 0
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: SMART pending sectors on {{ $labels.device }} at {{ $labels.instance }}
-            description: Device {{ $labels.device }} has {{ $value }} sectors waiting for remap. Treat this as an active disk failure risk.
+            summary: SMART pending sectors increased on {{ $labels.device }} at {{ $labels.instance }}
+            description: Device {{ $labels.device }} gained {{ $value }} sectors waiting for remap in the last 7d. Treat this as an active disk failure risk.
         - alert: SmartCTLDeviceOfflineUncorrectable
           expr: delta(smartctl_device_attribute{attribute_name="Offline_Uncorrectable", attribute_value_type="raw"}[7d]) > 0 unless smartctl_device_attribute{attribute_name="Offline_Uncorrectable", attribute_value_type="raw"} > 100
           for: 15m
@@ -155,13 +160,13 @@ spec:
             summary: SMART offline uncorrectable sectors increased on {{ $labels.device }} at {{ $labels.instance }}
             description: Device {{ $labels.device }} recorded {{ $value }} new offline-uncorrectable sectors over the last 7d. Run a long self-test when the pool is healthy and plan replacement if growth continues.
         - alert: SmartCTLDeviceOfflineUncorrectableHigh
-          expr: smartctl_device_attribute{attribute_name="Offline_Uncorrectable", attribute_value_type="raw"} > 100
+          expr: smartctl_device_attribute{attribute_name="Offline_Uncorrectable", attribute_value_type="raw"} > 100 and (smartctl_device_attribute{attribute_name="Offline_Uncorrectable", attribute_value_type="raw"} - min_over_time(smartctl_device_attribute{attribute_name="Offline_Uncorrectable", attribute_value_type="raw"}[7d])) > 0
           for: 5m
           labels:
             severity: critical
           annotations:
-            summary: High SMART offline uncorrectable sectors on {{ $labels.device }} at {{ $labels.instance }}
-            description: Device {{ $labels.device }} has {{ $value }} offline-uncorrectable sectors. Treat this as a likely disk failure and replace or offline it from redundant pools.
+            summary: High SMART offline uncorrectable sectors still growing on {{ $labels.device }} at {{ $labels.instance }}
+            description: Device {{ $labels.device }} is above 100 offline-uncorrectable sectors and gained more in the last 7d. Treat this as a likely disk failure and replace or offline it from redundant pools.
         - alert: SmartCTLDeviceReallocatedSectors
           expr: delta(smartctl_device_attribute{attribute_name="Reallocated_Sector_Ct", attribute_value_type="raw"}[7d]) > 0
           for: 15m

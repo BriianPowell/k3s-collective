@@ -19,6 +19,7 @@ resources:
   - operator/operator.yaml
   - operator/keycloak.yaml
   - operator/realm-inferno.yaml
+  - operator/realm-master.yaml
   - operator/roles.yaml
   - operator/scopes.yaml
   - operator/groups.yaml

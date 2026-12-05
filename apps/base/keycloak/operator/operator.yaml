@@ -81,3 +81,19 @@ metadata:
     app.kubernetes.io/name: keycloak-operator
 spec:
   itemPath: vaults/Collective/items/Keycloak - Operator
+---
+#
+# Syncs 1Password item "SMTP" → Secret "keycloak-smtp" in keycloak namespace.
+# Field labels read by the inferno realm (realm-inferno.yaml): username, password.
+# https://developer.1password.com/docs/k8s/operator
+#
+apiVersion: onepassword.com/v1
+kind: OnePasswordItem
+metadata:
+  name: keycloak-smtp
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: secrets
+    app.kubernetes.io/name: keycloak-smtp
+spec:
+  itemPath: vaults/Collective/items/SMTP

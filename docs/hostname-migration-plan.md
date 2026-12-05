@@ -142,7 +142,8 @@ Remove the old matches (and the old name in `ALLOWEDHOSTS`) in a follow-up.
 | Bazarr | `subtitles` | Live, old host still active |
 | Bazarr (Anime) | `subtitles-anime` | Live, old host still active |
 | Deluge | `downloads` | Live, old host still active |
-| Prowlarr | `indexers` | Edited, awaiting push |
+| Prowlarr | `indexers` | Live, old host still active |
+| Sonarr (Anime) | `anime` | Edited, awaiting push |
 
 ## Rollback safety net
 

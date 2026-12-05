@@ -21,6 +21,10 @@ flowchart LR
 | Groups and the roles each grants | `apps/base/keycloak/operator/groups.yaml` | operator |
 | Users, group membership, passwords and passkeys | Keycloak admin console | by hand |
 
+The operator's login (a master-realm user) needs the `inferno-realm` client roles `manage-users`,
+`query-groups` and `query-users` besides the client and realm ones, or group changes fail with
+`403 Forbidden`. Deleting a group's resource deletes the group in Keycloak, and its members with it.
+
 The operator keeps its resources in sync with Keycloak, so a change made in the console to something in
 the table above is overwritten. Edit the file instead. Each client's generated secret is a Kubernetes
 Secret (`keycloak-client-<name>-secret`); apps that keep their secret in their own config file (Kavita,
@@ -28,16 +32,22 @@ Nextcloud) need it copied over once, see the header of each client file.
 
 ## Groups and what they grant
 
-| Group | Realm roles | Client roles |
-| ----- | ----------- | ------------ |
-| `messiah` | `cluster-admin` | grafana `admin`, nextcloud `admin` |
-| `apostles` | `media-admin` | grafana `dev` |
-| `diwis` | none | nextcloud `diwis` |
-| `disciples` | none | nextcloud `disciples` |
+The groups form a ladder of trust, highest first. They are flat (not nested groups, where a child
+inherits its parent's roles), so the ladder is a convention:
 
-Roles are granted to groups, never to individual users, and groups stay top-level (a subgroup inherits
-its parent's roles). `diwis` and `disciples` are read by name in Nextcloud, and `messiah` and `diwis`
-by Home Assistant, so do not rename them.
+| Tier | Group | Purpose | Realm roles | Client roles |
+| ---- | ----- | ------- | ----------- | ------------ |
+| 1 | `messiah` | Administration only | `cluster-admin` | grafana `admin`, nextcloud `admin` |
+| 2 | `apostles` | Daily power use | `media-admin` | grafana `dev` |
+| 3 | `diwis` | The household | none | nextcloud `diwis` |
+| 4 | `disciples` | Friends and guests | none | nextcloud `disciples` |
+
+- A higher tier does not reach down by itself: someone in tier 2 is also added to tier 3 if they need
+  what it grants. The administrator account is the exception on purpose (see below).
+- No group below `messiah` grants `cluster-admin`, so nothing lower can reach the infrastructure tools.
+
+Roles are granted to groups, never to individual users. `diwis` and `disciples` are read by name in
+Nextcloud, and `messiah` and `diwis` by Home Assistant, so do not rename them.
 
 ## What reads what
 
