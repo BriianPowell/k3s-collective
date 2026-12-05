@@ -53,7 +53,12 @@ configMapGenerator:
       - welcome.css=theme/welcome.css
       # Stored as .bin: Flux's source controller skips *.png files by default, so a .png here is
       # missing from the build. The key (and so the mounted file name) stays favicon.png.
+      # The icon is the Windows 98 "keys and padlock" (conf_254) from
+      # https://windowsicons.alexmeub.com/ ; favicon.ico below holds it at 16 and 32 px.
       - favicon.png=theme/favicon-png.bin
+      # Tab icon for the login pages (the parent theme reads img/favicon.ico). A real .ico with
+      # 16 and 32 px images; Flux's default ignore list covers .png but not .ico.
+      - favicon.ico=theme/favicon.ico
     options:
       labels:
         app.kubernetes.io/name: keycloak-theme

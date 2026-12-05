@@ -16,7 +16,7 @@
   <body data-page-id="welcome">
     <main class="window">
       <header class="title-bar">
-        <img class="title-icon" src="${baseUrl}${resourcesPath}/img/favicon.png" alt="" width="18" height="18">
+        <img class="title-icon" src="${baseUrl}${resourcesPath}/img/favicon.png" alt="" width="16" height="16">
         <h1 class="title-text">Powell's Place</h1>
       </header>
       <div class="window-body">

@@ -36,6 +36,7 @@ cp "$here/theme.properties" "$stage/login/theme.properties"
 cp "$here/powell.css" "$stage/login/resources/css/powell.css"
 cp "$here/w-95-sans-serif.woff2" "$stage/login/resources/fonts/w-95-sans-serif.woff2"
 cp "$here/wallpaper.webp" "$stage/login/resources/img/wallpaper.webp"
+cp "$here/favicon.ico" "$stage/login/resources/img/favicon.ico"
 # Welcome page (server root), same paths as the welcome/ entries in deployment.yaml.
 mkdir -p "$stage/welcome/resources/css" "$stage/welcome/resources/fonts" "$stage/welcome/resources/img"
 cp "$here/welcome.properties" "$stage/welcome/theme.properties"

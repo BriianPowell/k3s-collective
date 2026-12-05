@@ -198,6 +198,8 @@ spec:
                 path: welcome/resources/img/wallpaper.webp
               - key: favicon.png
                 path: welcome/resources/img/favicon.png
+              - key: favicon.ico
+                path: login/resources/img/favicon.ico
         - name: theme-powell-violet
           configMap:
             name: keycloak-theme-powell-violet

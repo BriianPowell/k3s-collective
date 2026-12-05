@@ -150,7 +150,8 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | Alertmanager | `alerts` | Live, old host still active |
 | Alloy | `telemetry` | Live, old host still active |
 | Traefik dashboard | `proxy` | Live, old host still active |
-| AdGuard Home | `dns` | Edited, awaiting push (old host kept longer) |
+| AdGuard Home | `dns` | Live, old host still active (kept longer as an incident fallback) |
+| Grafana | `dashboards` | Step 1 edited, awaiting push (Keycloak client and route accept both hosts); step 2 changes `root_url` and the sign-out URL |
 
 ## Rollback safety net
 

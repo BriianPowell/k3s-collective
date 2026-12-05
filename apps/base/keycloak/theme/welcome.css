@@ -80,9 +80,10 @@ body::before {
   user-select: none;
 }
 
+/* The 32px icon is drawn at 16px here, so let the browser scale it smoothly; pixelated scaling
+   drops every other pixel and looks jagged. */
 .title-icon {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  image-rendering: auto;
 }
 
 .title-text {

@@ -49,9 +49,14 @@ spec:
   clientAuthenticatorType: client-secret
   webUrl: https://grafana.powell.place
   adminUrl: https://grafana.powell.place
+  # Rename grafana -> dashboards (docs/hostname-migration-plan.md): both hosts are listed until Grafana's
+  # root_url has moved and the old one is dropped. Keycloak rejects a login whose redirect address is
+  # not listed here, so this must be applied before Grafana's root_url changes.
   redirectUris:
+    - https://dashboards.powell.place/login/generic_oauth
     - https://grafana.powell.place/login/generic_oauth
   webOrigins:
+    - https://dashboards.powell.place
     - https://grafana.powell.place
   attributes:
     backchannel.logout.session.required: "true"
@@ -61,7 +66,8 @@ spec:
     login_theme: ""
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
-    post.logout.redirect.uris: https://grafana.powell.place/login
+    # Several URIs are separated by ## in this attribute.
+    post.logout.redirect.uris: https://dashboards.powell.place/login##https://grafana.powell.place/login
     realm_client: "false"
     use.jwks.url: "false"
   # Client roles that groups.yaml hands out. Grafana maps admin to Grafana Admin and dev to Editor.

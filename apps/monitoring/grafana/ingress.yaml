@@ -10,7 +10,9 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`grafana.powell.place`)
+    # `dashboards` is the new functional name (docs/hostname-migration-plan.md). The old host stays
+    # for a cool-down; remove it in a follow-up.
+    - match: Host(`dashboards.powell.place`) || Host(`grafana.powell.place`)
       kind: Rule
       middlewares:
         - name: security
