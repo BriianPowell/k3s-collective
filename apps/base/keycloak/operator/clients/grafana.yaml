@@ -63,6 +63,10 @@ spec:
     post.logout.redirect.uris: https://grafana.powell.place/login
     realm_client: "false"
     use.jwks.url: "false"
+  # Client roles that groups.yaml hands out. Grafana maps admin to Grafana Admin and dev to Editor.
+  clientRolesV2:
+    - name: admin
+    - name: dev
   defaultClientScopes:
     - web-origins
     - acr

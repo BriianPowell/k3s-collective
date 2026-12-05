@@ -60,6 +60,11 @@ spec:
     oidc.ciba.grant.enabled: "false"
     post.logout.redirect.uris: https://nextcloud.powell.place/apps/oidc_login/oidc
     realm_client: "false"
+  # Client roles that groups.yaml hands out; they reach Nextcloud in the "groups" claim.
+  clientRolesV2:
+    - name: admin
+    - name: diwis
+    - name: disciples
   defaultClientScopes:
     - web-origins
     - acr

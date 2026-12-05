@@ -1,0 +1,77 @@
+#
+# Client scopes that turn client roles into a "groups" claim for Grafana and Nextcloud.
+# Managed by the Keycloak operator, like the realm (realm-inferno.yaml) and the clients (clients/).
+# https://github.com/epam/edp-keycloak-operator
+#
+# grafanaRoles is a default scope on the grafana client and optional on the others; nextcloudRoles is
+# default on nextcloud and optional on the others (set on each client in clients/).
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClientScope
+metadata:
+  name: grafana-roles
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-scope
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: grafanaRoles
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  protocol: openid-connect
+  # none: not a realm-wide default. Each client attaches it itself (see clients/).
+  type: none
+  attributes:
+    display.on.consent.screen: "true"
+    include.in.token.scope: "true"
+  protocolMappers:
+    # Puts this client's roles into the "groups" claim.
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-usermodel-client-role-mapper
+      config:
+        usermodel.clientRoleMapping.clientId: grafana
+        claim.name: groups
+        jsonType.label: String
+        multivalued: "true"
+        access.token.claim: "true"
+        id.token.claim: "true"
+        userinfo.token.claim: "true"
+        introspection.token.claim: "true"
+        lightweight.claim: "false"
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClientScope
+metadata:
+  name: nextcloud-roles
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-scope
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: nextcloudRoles
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  protocol: openid-connect
+  # none: not a realm-wide default. Each client attaches it itself (see clients/).
+  type: none
+  attributes:
+    display.on.consent.screen: "true"
+    include.in.token.scope: "false"
+  protocolMappers:
+    # Puts this client's roles into the "groups" claim.
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-usermodel-client-role-mapper
+      config:
+        usermodel.clientRoleMapping.clientId: nextcloud
+        claim.name: groups
+        jsonType.label: String
+        multivalued: "true"
+        access.token.claim: "true"
+        id.token.claim: "true"
+        userinfo.token.claim: "true"
+        introspection.token.claim: "true"
+        lightweight.claim: "false"

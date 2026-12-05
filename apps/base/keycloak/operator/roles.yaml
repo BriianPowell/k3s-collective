@@ -1,0 +1,39 @@
+#
+# Realm roles of the inferno realm.
+# Managed by the Keycloak operator, like the realm (realm-inferno.yaml) and the clients (clients/).
+# https://github.com/epam/edp-keycloak-operator
+#
+# cluster-admin and media-admin are what the SSO gates check: oauth2-proxy-cluster (Traefik dashboard,
+# Keycloak /admin) needs cluster-admin, oauth2-proxy-media (the *arr apps) needs media-admin.
+# Other realm roles (admin, create-realm, offline_access, uma_authorization, default-roles-inferno)
+# are Keycloak's own or leftovers and stay as they are.
+# Who holds a role comes from group membership (groups.yaml); users are not managed here yet.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmRole
+metadata:
+  name: cluster-admin
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-role
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: cluster-admin
+  description: K3S Cluster Administration Access
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmRole
+metadata:
+  name: media-admin
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-role
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: media-admin
+  description: Arr application Administration
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno

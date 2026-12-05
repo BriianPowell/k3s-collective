@@ -19,6 +19,9 @@ resources:
   - operator/operator.yaml
   - operator/keycloak.yaml
   - operator/realm-inferno.yaml
+  - operator/roles.yaml
+  - operator/scopes.yaml
+  - operator/groups.yaml
   - operator/clients/grafana.yaml
   - operator/clients/oauth2-proxy.yaml
   - operator/clients/home-assistant.yaml

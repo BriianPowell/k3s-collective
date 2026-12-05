@@ -1,0 +1,114 @@
+#
+# Groups of the inferno realm and the roles each one grants. Membership is not managed here yet.
+# Managed by the Keycloak operator, like the realm (realm-inferno.yaml) and the clients (clients/).
+# https://github.com/epam/edp-keycloak-operator
+#
+# How the apps use them:
+#   - Home Assistant reads the group names themselves (messiah = administrator, diwis = user), through
+#     the "groups" mapper on its client (hass-config/includes/auth_oidc.yaml).
+#   - Nextcloud lets in whoever has the nextcloud client role admin, diwis or disciples (the
+#     nextcloudRoles scope puts those in the "groups" claim).
+#   - Grafana maps the grafana client role admin to Grafana admin (grafanaRoles scope).
+#   - The SSO gates check the realm roles cluster-admin and media-admin.
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: messiah
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-group
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: messiah
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  realmRoles:
+    - cluster-admin
+    - media-admin
+  clientRoles:
+    - clientId: grafana
+      roles:
+        - admin
+    - clientId: nextcloud
+      roles:
+        - admin
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: apostles
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-group
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: apostles
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  realmRoles:
+    - cluster-admin
+  clientRoles:
+    - clientId: grafana
+      roles:
+        - dev
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: prophets
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-group
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: prophets
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  realmRoles:
+    - media-admin
+  clientRoles:
+    - clientId: grafana
+      roles:
+        - dev
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: diwis
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-group
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: diwis
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  realmRoles: []
+  clientRoles:
+    - clientId: nextcloud
+      roles:
+        - diwis
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: disciples
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-group
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: disciples
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  realmRoles: []
+  clientRoles:
+    - clientId: nextcloud
+      roles:
+        - disciples
