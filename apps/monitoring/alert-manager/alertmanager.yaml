@@ -19,6 +19,13 @@ route:
       group_wait: 2m
       group_interval: 30m
       repeat_interval: 6h
+    # TODO: remove once the failing disk behind the degraded moriyya pool is replaced. Muted here, not
+    # with an Alertmanager silence, because this Alertmanager has no persistent storage and a pod
+    # restart drops silences. The alert still shows as active in the UI; it just sends nothing.
+    - receiver: 'null'
+      matchers:
+        - alertname="ZfsPoolNotOnline"
+        - zpool="moriyya"
     - receiver: 'null'
       matchers:
         - alertname=~"InfoInhibitor|Watchdog"
