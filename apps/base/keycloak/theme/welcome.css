@@ -1,0 +1,140 @@
+/*
+ * Reference:
+ * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, win98-controls.css)
+ * Welcome page for the server root; same palette, font and wallpaper as css/powell.css (login pages).
+ */
+
+@font-face {
+  font-family: 'Windows 95';
+  src: url('../fonts/w-95-sans-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --desktop-bg: #06191f;
+  --chrome-face: #c0c0c0;
+  --chrome-highlight: #ffffff;
+  --chrome-shadow: #808080;
+  --chrome-dark: #000000;
+  --chrome-title-start: #000080;
+  --chrome-title-end: #1084d0;
+  --content-text: #000000;
+  --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: var(--desktop-bg);
+  color: var(--content-text);
+  font-family: var(--font-win95);
+  font-size: 1rem;
+}
+
+/* Desktop: dimmed wallpaper behind the window */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 32, 0.34), rgba(0, 0, 32, 0.34)),
+    url('../img/wallpaper.webp') center / cover no-repeat;
+  filter: brightness(0.7) saturate(0.78);
+}
+
+/* Raised Win98 window */
+.window {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2px;
+  background: var(--chrome-face);
+  border: 2px solid;
+  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+  box-shadow: 1px 1px 0 var(--chrome-dark);
+}
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  background: linear-gradient(90deg, var(--chrome-title-start) 0%, #1a5fad 12%, var(--chrome-title-end) 100%);
+  color: #fff;
+  user-select: none;
+}
+
+.title-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.title-text {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.window-body {
+  padding: 1.5rem 1rem 1.25rem;
+}
+
+.window-body p {
+  margin: 0 0 1.25rem;
+  line-height: 1.4;
+}
+
+.window-body code {
+  font-family: inherit;
+  font-weight: 700;
+}
+
+/* Beveled button; the pressed state inverts the bevel */
+.button {
+  display: block;
+  padding: 0.5rem 1rem;
+  background: var(--chrome-face);
+  border: 2px solid;
+  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+  box-shadow:
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+  color: var(--content-text);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: default;
+}
+
+.button:hover {
+  background: #dfdfdf;
+}
+
+.button:active {
+  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-dark),
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.button:focus-visible {
+  outline: 1px dotted var(--chrome-dark);
+  outline-offset: -5px;
+}

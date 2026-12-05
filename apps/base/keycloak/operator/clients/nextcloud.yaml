@@ -45,7 +45,8 @@ spec:
   serviceAccount:
     enabled: false
   frontChannelLogout: true
-  fullScopeAllowed: true
+  # Tokens carry only the roles this client needs, not everything the user has.
+  fullScopeAllowed: false
   clientAuthenticatorType: client-secret
   webUrl: https://nextcloud.powell.place
   adminUrl: https://nextcloud.powell.place
@@ -76,6 +77,5 @@ spec:
   optionalClientScopes:
     - address
     - phone
-    - offline_access
     - microprofile-jwt
     - grafanaRoles

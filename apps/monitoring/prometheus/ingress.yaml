@@ -10,7 +10,9 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`prometheus.powell.place`)
+    # `metrics` is the new functional name (docs/hostname-migration-plan.md). The old host stays for
+    # a cool-down; remove it in a follow-up.
+    - match: Host(`metrics.powell.place`) || Host(`prometheus.powell.place`)
       kind: Rule
       middlewares:
         # Keycloak SSO, realm role cluster-admin only.

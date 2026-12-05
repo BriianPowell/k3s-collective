@@ -9,6 +9,7 @@
 #   ./preview.sh            then open http://localhost:8080/realms/master/account
 #   PORT=8081 ./preview.sh  if 8080 is already in use
 #   THEME=powell-violet ./preview.sh   preview the violet variant instead
+#   http://localhost:8080/              the welcome (landing) page
 #
 # Once Keycloak is up the script sets the master realm to use the theme and switches on every
 # login-page feature (Remember me, Forgot password, registration, GitHub and Google buttons with
@@ -35,6 +36,14 @@ cp "$here/theme.properties" "$stage/login/theme.properties"
 cp "$here/powell.css" "$stage/login/resources/css/powell.css"
 cp "$here/w-95-sans-serif.woff2" "$stage/login/resources/fonts/w-95-sans-serif.woff2"
 cp "$here/wallpaper.webp" "$stage/login/resources/img/wallpaper.webp"
+# Welcome page (server root), same paths as the welcome/ entries in deployment.yaml.
+mkdir -p "$stage/welcome/resources/css" "$stage/welcome/resources/fonts" "$stage/welcome/resources/img"
+cp "$here/welcome.properties" "$stage/welcome/theme.properties"
+cp "$here/welcome-index.ftl" "$stage/welcome/index.ftl"
+cp "$here/welcome.css" "$stage/welcome/resources/css/welcome.css"
+cp "$here/w-95-sans-serif.woff2" "$stage/welcome/resources/fonts/w-95-sans-serif.woff2"
+cp "$here/wallpaper.webp" "$stage/welcome/resources/img/wallpaper.webp"
+cp "$here/favicon.png" "$stage/welcome/resources/img/favicon.png"
 # The "powell-violet" variant (parent=powell), mounted beside it.
 stage2="$(mktemp -d)"
 mkdir -p "$stage2/login/resources/css"
@@ -72,6 +81,7 @@ if [ "${CONFIGURE:-1}" = 1 ]; then
 fi
 "$runtime" run --rm -p "${port}:8080" \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  -e KC_SPI_THEME__WELCOME_THEME=powell \
   -v "$stage:/opt/keycloak/themes/powell:ro" \
   -v "$stage2:/opt/keycloak/themes/powell-violet:ro" \
   "$image" start-dev \

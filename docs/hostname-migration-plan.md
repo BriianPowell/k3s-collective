@@ -146,6 +146,10 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | Lidarr | `music` | Done, old host removed |
 | Plex | `watch` | Edited, awaiting push (old host and `ADVERTISE_IP` entry kept) |
 | Tautulli | `watch-stats` | Edited, awaiting push (old host kept) |
+| Prometheus | `metrics` | Edited, awaiting push (old host kept) |
+| Alertmanager | `alerts` | Edited, awaiting push (old host kept) |
+| Alloy | `telemetry` | Edited, awaiting push (old host kept) |
+| Traefik dashboard | `proxy` | Edited, awaiting push (old host kept) |
 
 ## Rollback safety net
 

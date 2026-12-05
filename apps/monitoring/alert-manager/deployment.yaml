@@ -8,7 +8,7 @@ metadata:
     app.kubernetes.io/name: alertmanager
 spec:
   replicas: 1
-  externalUrl: 'https://alertmanager.powell.place'
+  externalUrl: 'https://alerts.powell.place'
   configSecret: alertmanager
   containers:
     - name: alertmanager

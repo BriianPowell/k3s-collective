@@ -45,7 +45,13 @@ spec:
   serviceAccount:
     enabled: false
   frontChannelLogout: true
-  fullScopeAllowed: true
+  # Tokens carry only the roles this client needs, not everything the user has.
+  fullScopeAllowed: false
+  # The two SSO gates check these realm roles in the token (--allowed-role), so they must be in scope.
+  scopeMappings:
+    realmRoles:
+      - cluster-admin
+      - media-admin
   clientAuthenticatorType: client-secret
   redirectUris:
     - https://oauth-media.powell.place/oauth2/callback
@@ -55,6 +61,8 @@ spec:
     backchannel.logout.session.required: "true"
     backchannel.logout.revoke.offline.tokens: "false"
     display.on.consent.screen: "false"
+    # Require PKCE: oauth2-proxy sends S256 (--code-challenge-method).
+    pkce.code.challenge.method: S256
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
     post.logout.redirect.uris: "+"
@@ -70,7 +78,6 @@ spec:
   optionalClientScopes:
     - address
     - phone
-    - offline_access
     - nextcloudRoles
     - microprofile-jwt
     - grafanaRoles

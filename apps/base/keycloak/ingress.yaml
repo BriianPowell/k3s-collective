@@ -47,26 +47,3 @@ spec:
       services:
         - name: keycloak
           port: http
-    # The old host name only redirects. Keycloak's issuer is auth.powell.place, so apps must use that
-    # address; this just carries browsers and bookmarks over. Temporary redirect (302) for now.
-    - match: Host(`keycloak.powell.place`)
-      kind: Rule
-      middlewares:
-        - name: keycloak-old-host-redirect
-      services:
-        - name: keycloak
-          port: http
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: keycloak-old-host-redirect
-  namespace: keycloak
-  labels:
-    app.kubernetes.io/component: middleware
-    app.kubernetes.io/name: keycloak-old-host-redirect
-spec:
-  redirectRegex:
-    regex: ^https://keycloak\.powell\.place/(.*)
-    replacement: https://auth.powell.place/${1}
-    permanent: false

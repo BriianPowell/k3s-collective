@@ -103,6 +103,9 @@ spec:
               value: 'true'
             - name: KC_HOSTNAME
               value: auth.powell.place
+            # Landing page at the server root (theme/welcome-index.ftl).
+            - name: KC_SPI_THEME__WELCOME_THEME
+              value: powell
             - name: KC_DB
               value: postgres
             - name: KC_DB_URL_HOST
@@ -181,6 +184,20 @@ spec:
                 path: login/resources/fonts/w-95-sans-serif.woff2
               - key: wallpaper.webp
                 path: login/resources/img/wallpaper.webp
+              # Welcome page (server root). The font and wallpaper are the same files as above, so
+              # each one is listed twice under its own resources directory.
+              - key: welcome.properties
+                path: welcome/theme.properties
+              - key: welcome-index.ftl
+                path: welcome/index.ftl
+              - key: welcome.css
+                path: welcome/resources/css/welcome.css
+              - key: w-95-sans-serif.woff2
+                path: welcome/resources/fonts/w-95-sans-serif.woff2
+              - key: wallpaper.webp
+                path: welcome/resources/img/wallpaper.webp
+              - key: favicon.png
+                path: welcome/resources/img/favicon.png
         - name: theme-powell-violet
           configMap:
             name: keycloak-theme-powell-violet

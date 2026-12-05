@@ -10,7 +10,9 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`alloy.powell.place`)
+    # `telemetry` is the new functional name (docs/hostname-migration-plan.md). The old host stays for
+    # a cool-down; remove it in a follow-up.
+    - match: Host(`telemetry.powell.place`) || Host(`alloy.powell.place`)
       kind: Rule
       middlewares:
         - name: oauth2-proxy-cluster
