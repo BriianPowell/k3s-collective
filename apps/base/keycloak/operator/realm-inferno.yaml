@@ -75,6 +75,17 @@ spec:
     # Usernames are fixed once created.
     editUsername: false
 
+  # Browser security headers, written out so they are visible and fixed in git. These are Keycloak's
+  # own defaults; change a value here to tighten it. Keys are the realm representation's names.
+  browserSecurityHeaders:
+    contentSecurityPolicy: "frame-src 'self'; frame-ancestors 'self'; object-src 'none';"
+    xContentTypeOptions: nosniff
+    xRobotsTag: none
+    xFrameOptions: SAMEORIGIN
+    xXSSProtection: 1; mode=block
+    strictTransportSecurity: max-age=31536000; includeSubDomains
+    referrerPolicy: no-referrer
+
   # Applies when a password is set or changed; existing passwords keep working. The not* rules take no
   # value; an empty one stores them without arguments (any other text is written as notUsername(text)).
   passwordPolicy:

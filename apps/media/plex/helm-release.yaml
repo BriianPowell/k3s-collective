@@ -103,7 +103,9 @@ spec:
       # to the customConnections preference on every start). It must carry :443, or Plex publishes
       # plex.powell.place:32400, which is LAN-only; remote clients then fail their direct
       # connection and fall back to the plex.tv Relay (about 2 Mbps, counted as a WAN stream).
-      ADVERTISE_IP: 'https://plex.powell.place:443'
+      # Comma separated; the old name stays during the rename cool-down so clients that cached it
+      # keep a direct connection.
+      ADVERTISE_IP: 'https://watch.powell.place:443,https://plex.powell.place:443'
       # ALLOWED_NETWORKS is deliberately unset: it makes Plex accept any client in that range
       # without a token. The image only writes the allowedNetworks preference when this is
       # non-empty, so it must also be cleared in Plex (Settings > Network) and stays cleared.

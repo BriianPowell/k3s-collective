@@ -1,8 +1,8 @@
 #
-# The built-in "master" realm, managed by the Keycloak operator, for one setting only: the login
-# theme. The operator itself signs in to this realm (keycloak.yaml), so this file lists nothing else:
-# only the fields present are applied, and the realm's login, tokens, sessions, flows, users and
-# the operator's own account stay as they are.
+# The built-in "master" realm, managed by the Keycloak operator for the theme, names, security
+# headers, password policy, brute-force protection and events. The operator itself signs in to this
+# realm (keycloak.yaml), so only the fields present are applied: the realm's login options, tokens,
+# sessions, flows, users and the operator's own account stay as they are.
 # https://github.com/epam/edp-keycloak-operator
 #
 # The themes block writes every field it defines, so all of them are listed (an omitted one would
@@ -34,3 +34,75 @@ spec:
     accountTheme: keycloak.v3
     adminConsoleTheme: keycloak.v2
     emailTheme: keycloak
+
+  # The settings below match the inferno realm: this realm administers the whole Keycloak. The
+  # passkey policy is set in the admin console (the operator has no field for it).
+
+  # Browser security headers, written out so they are visible and fixed in git. These are Keycloak's
+  # own defaults; change a value here to tighten it. Keys are the realm representation's names.
+  browserSecurityHeaders:
+    contentSecurityPolicy: "frame-src 'self'; frame-ancestors 'self'; object-src 'none';"
+    xContentTypeOptions: nosniff
+    xRobotsTag: none
+    xFrameOptions: SAMEORIGIN
+    xXSSProtection: 1; mode=block
+    strictTransportSecurity: max-age=31536000; includeSubDomains
+    referrerPolicy: no-referrer
+
+  # Applies when a password is set or changed; existing passwords keep working. The not* rules take no
+  # value; an empty one stores them without arguments (any other text is written as notUsername(text)).
+  passwordPolicy:
+    - type: length
+      value: "12"
+    - type: notUsername
+      value: ""
+    - type: notContainsUsername
+      value: ""
+    - type: notEmail
+      value: ""
+    - type: passwordHistory
+      value: "5"
+
+  # Brute-force protection: temporary lockout only, so an attacker cannot lock a user out for good.
+  bruteForceDetection:
+    bruteForceProtected: true
+    permanentLockout: false
+    bruteForceStrategy: MULTIPLE
+    failureFactor: 5
+    waitIncrementSeconds: 60
+    maxFailureWaitSeconds: 900
+    maxDeltaTimeSeconds: 43200
+    maxTemporaryLockouts: 0
+    minimumQuickLoginWaitSeconds: 60
+    quickLoginCheckMilliSeconds: 1000
+
+  # Login and admin events go to the pod log (and from there to Loki), plus the database as an
+  # audit trail.
+  realmEventConfig:
+    eventsEnabled: true
+    adminEventsEnabled: true
+    adminEventsDetailsEnabled: true
+    eventsListeners:
+      - jboss-logging
+    # Only security-relevant event types, so the log stays readable.
+    enabledEventTypes:
+      - LOGIN
+      - LOGIN_ERROR
+      - LOGOUT
+      - LOGOUT_ERROR
+      - UPDATE_CREDENTIAL
+      - UPDATE_CREDENTIAL_ERROR
+      - REMOVE_CREDENTIAL
+      - REMOVE_CREDENTIAL_ERROR
+      - UPDATE_PASSWORD
+      - UPDATE_PASSWORD_ERROR
+      - RESET_PASSWORD
+      - RESET_PASSWORD_ERROR
+      - IMPERSONATE
+      - IMPERSONATE_ERROR
+      - CODE_TO_TOKEN_ERROR
+      - REFRESH_TOKEN_ERROR
+      - CLIENT_LOGIN_ERROR
+      - USER_DISABLED_BY_TEMPORARY_LOCKOUT
+    # 90 days of events (the Keycloak default is 6 hours).
+    eventsExpiration: 7776000

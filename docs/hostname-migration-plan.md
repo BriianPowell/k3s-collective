@@ -26,29 +26,29 @@ have the old hostname hardcoded somewhere *other* than their own
 | Media | Bazarr | `bazarr` | `subtitles` | `apps/media/bazarr/ingress.yaml` |
 | Media | Bazarr (Anime) | `bazarr-anime` | `subtitles-anime` | `apps/media/bazarr-anime/ingress.yaml` |
 | Media | Prowlarr | `prowlarr` | `indexers` | `apps/media/prowlarr/ingress.yaml` |
-| Media | Plex | `plex` | `watch` | `apps/media/plex/ingress.yaml` |
+| Media | Plex | `plex` | `watch` (also `ADVERTISE_IP` in `apps/media/plex/helm-release.yaml`, which publishes the remote-access address to plex.tv) | `apps/media/plex/ingress.yaml` |
 | Media | Kavita | `kavita` | `books` | `apps/media/kavita/ingress.yaml` |
 | Media | Tautulli | `tautulli` | `watch-stats` | `apps/media/tautulli/ingress.yaml` |
 | Media | Deluge | `deluge` | `downloads` | `apps/media/deluge/ingress.yaml` |
-| Media | FlareSolverr | `flaresolverr` | *(no rename — internal only, see note)* | `apps/media/flaresolverr/ingress.yaml` |
+| Media | FlareSolverr | `flaresolverr` | *(no public route; nothing to rename)* | *(none: `apps/media/flaresolverr/` has no `ingress.yaml`)* |
 | Media | Seerr | `requests` | *(already renamed, no change)* | `apps/media/seerr/ingress.yaml` |
 | Infra | Grafana | `grafana` | `dashboards` | `apps/monitoring/grafana/ingress.yaml` |
 | Infra | Prometheus | `prometheus` | `metrics` | `apps/monitoring/prometheus/ingress.yaml` |
 | Infra | Alertmanager | `alertmanager` | `alerts` | `apps/monitoring/alert-manager/ingress.yaml` |
 | Infra | Traefik dashboard | `traefik` | `proxy` | `apps/base/traefik/ingress.yaml` |
 | Infra | AdGuard Home | `guard` | `dns` | `apps/base/adguard/ingress.yaml` |
-| Infra | Keycloak | `keycloak` | `identity` | `apps/base/keycloak/ingress.yaml` |
+| Infra | Keycloak | `auth` | *(already renamed to `auth`; keep, no further change)* | `apps/base/keycloak/ingress.yaml` |
 | Infra | Alloy | `alloy` | `telemetry` | `apps/monitoring/alloy/ingress.yaml` |
 | Infra | Atuin | `atuin` | `history` | `apps/utilities/atuin/ingress.yaml` |
-| Infra | ntfy | `ntfy` | `notify` | `apps/utilities/ntfy/ingress.yaml` |
-| Infra | Nextcloud | `nextcloud` | `cloud` | `apps/base/nextcloud/ingress.yaml` |
+| Infra | ntfy | `ntfy` | *(no rename; decided 2026-12-05)* | `apps/utilities/ntfy/ingress.yaml` |
+| Infra | Nextcloud | `nextcloud` | `storage` | `apps/base/nextcloud/ingress.yaml` |
 | Infra | Home Assistant | `hass` | *(no rename: `home` is reserved for a future homepage dashboard)* | `apps/base/homeassistant/ingress.yaml` |
 | Infra | oauth2-proxy | `oauth-media`, `oauth-cluster` | *(callback hosts; do not rename, see below)* | `apps/base/oauth2-proxy/ingress.yaml` |
 
 **Note on FlareSolverr:** it's a CAPTCHA-solving proxy consumed internally by
-Prowlarr, not something a human visits. Recommend dropping its public ingress
-entirely rather than renaming it — flag for a separate decision, not part of
-this migration.
+Prowlarr, not something a human visits. It has no authentication and fetches any
+URL it is given, so it deliberately has no `IngressRoute`; Prowlarr calls
+`http://flaresolverr.media.svc:8191/`. Decided 2026-12-05: nothing to do.
 
 ## Cross-file / cross-repo dependencies discovered
 
@@ -105,12 +105,11 @@ Radarr, Sonarr (TV + Anime), Lidarr, LazyLibrarian, Kapowarr, Bazarr (+ anime),
 Prowlarr, Kavita, Deluge. (Home Assistant is not renamed; Kavita has a Keycloak client in git, see below.)
 
 **Tier 2 — Low-medium risk, one extra file to update, no live/manual config:**
-Plex → `watch` (check Tautulli's `PLEX_URL`-style env if any point at
-`plex.powell.place` directly — verify before cutover), Tautulli → `watch-stats`,
-ntfy → `notify` (update `deployment.yaml`).
+Plex → `watch` (also update `ADVERTISE_IP`, keeping both names during the cool-down; remote clients
+use that address), Tautulli → `watch-stats`. ntfy stays `ntfy`.
 
 **Tier 3 — Medium risk, has a live out-of-band dependency:**
-Nextcloud → `cloud` (update `OVERWRITEHOST` **and** the `trusted_domains`
+Nextcloud → `storage` (update `OVERWRITEHOST` **and** the `trusted_domains`
 secret in the same window; warn household members their sync clients will
 need re-pointing).
 
@@ -126,10 +125,8 @@ Do these last, one at a time, with a rollback plan (see below):
   admin during an incident — keep the old host as a fallback longer here)
 - Atuin → `history` (update ingress **and** `nix-config`, then rebuild/switch
   every machine before removing the old host)
-- Keycloak → `identity` **and** oauth2-proxy → keep the `oauth-*` hosts as-is, but update
-  `--oidc-issuer-url` in both Deployments to the new Keycloak host. Do this last: if it's
-  wrong, you lose SSO login to every protected app simultaneously, including
-  Keycloak's own admin console if that's also gated.
+- Keycloak is already `auth` and stays, and oauth2-proxy keeps the `oauth-*` hosts. The
+  originally planned `identity` rename (with an `--oidc-issuer-url` change) is dropped.
 
 ## Progress
 
@@ -147,6 +144,8 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | Sonarr (TV) | `tv` | Done, old host removed |
 | Radarr | `movies` | Done, old host removed |
 | Lidarr | `music` | Done, old host removed |
+| Plex | `watch` | Edited, awaiting push (old host and `ADVERTISE_IP` entry kept) |
+| Tautulli | `watch-stats` | Edited, awaiting push (old host kept) |
 
 ## Rollback safety net
 
@@ -163,6 +162,6 @@ host for the old hostname before removing).
 2. ~~Confirm whether Tautulli has Plex's URL hardcoded~~ — checked
    `apps/media/tautulli/*.yaml`, no `plex.powell.place` reference found (it
    talks to Plex over the internal service address). No extra change needed.
-3. Decide on FlareSolverr: drop public ingress vs. rename.
+3. ~~Decide on FlareSolverr~~ — it has no public ingress; nothing to do.
 4. Confirm timing for the Atuin rename, since it requires a `nixos-rebuild`/
    `darwin-rebuild` on every machine to avoid a sync outage.
