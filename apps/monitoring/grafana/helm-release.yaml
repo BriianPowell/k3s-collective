@@ -270,7 +270,7 @@ spec:
       grafana_net:
         url: https://grafana.net
       server:
-        root_url: https://grafana.powell.place
+        root_url: https://dashboards.powell.place
       auth:
         # SSO only. The local `admin` account still exists as break-glass: re-enable the form here
         # (git, Flux) if Keycloak is unavailable. Prometheus stays reachable with kubectl port-forward.
@@ -295,7 +295,7 @@ spec:
         # Ends the Keycloak session too, then returns to Grafana. Keycloak accepts the return address
         # only if it is a post-logout redirect URI on the client (operator/clients/grafana.yaml);
         # client_id lets it identify the client, and Grafana adds id_token_hint itself.
-        signout_redirect_url: https://auth.powell.place/realms/inferno/protocol/openid-connect/logout?client_id=grafana&post_logout_redirect_uri=https%3A%2F%2Fgrafana.powell.place%2Flogin
+        signout_redirect_url: https://auth.powell.place/realms/inferno/protocol/openid-connect/logout?client_id=grafana&post_logout_redirect_uri=https%3A%2F%2Fdashboards.powell.place%2Flogin
         # Access needs an explicit Keycloak group: `admin` -> Admin, `dev` -> Editor, `grafana-viewer`
         # -> Viewer. With role_attribute_strict a realm account in none of them is denied instead of
         # getting a Viewer account, so a realm login alone is not enough.

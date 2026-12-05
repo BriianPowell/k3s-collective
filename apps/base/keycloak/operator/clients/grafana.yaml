@@ -47,8 +47,8 @@ spec:
   # Tokens carry only the roles this client needs, not everything the user has.
   fullScopeAllowed: false
   clientAuthenticatorType: client-secret
-  webUrl: https://grafana.powell.place
-  adminUrl: https://grafana.powell.place
+  webUrl: https://dashboards.powell.place
+  adminUrl: https://dashboards.powell.place
   # Rename grafana -> dashboards (docs/hostname-migration-plan.md): both hosts are listed until Grafana's
   # root_url has moved and the old one is dropped. Keycloak rejects a login whose redirect address is
   # not listed here, so this must be applied before Grafana's root_url changes.
