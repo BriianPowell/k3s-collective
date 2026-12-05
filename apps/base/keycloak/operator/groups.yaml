@@ -24,9 +24,9 @@ spec:
   realmRef:
     kind: KeycloakRealm
     name: inferno
+  # No media-admin: that comes from apostles, so the admin account holds only what the daily one lacks.
   realmRoles:
     - cluster-admin
-    - media-admin
   clientRoles:
     - clientId: grafana
       roles:
@@ -45,26 +45,6 @@ metadata:
     app.kubernetes.io/name: keycloak-operator
 spec:
   name: apostles
-  realmRef:
-    kind: KeycloakRealm
-    name: inferno
-  realmRoles:
-    - cluster-admin
-  clientRoles:
-    - clientId: grafana
-      roles:
-        - dev
----
-apiVersion: v1.edp.epam.com/v1
-kind: KeycloakRealmGroup
-metadata:
-  name: prophets
-  namespace: keycloak
-  labels:
-    app.kubernetes.io/component: operator-group
-    app.kubernetes.io/name: keycloak-operator
-spec:
-  name: prophets
   realmRef:
     kind: KeycloakRealm
     name: inferno

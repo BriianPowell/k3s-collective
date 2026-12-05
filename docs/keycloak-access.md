@@ -30,9 +30,8 @@ Nextcloud) need it copied over once, see the header of each client file.
 
 | Group | Realm roles | Client roles |
 | ----- | ----------- | ------------ |
-| `messiah` | `cluster-admin`, `media-admin` | grafana `admin`, nextcloud `admin` |
-| `apostles` | `cluster-admin` | grafana `dev` |
-| `prophets` | `media-admin` | grafana `dev` |
+| `messiah` | `cluster-admin` | grafana `admin`, nextcloud `admin` |
+| `apostles` | `media-admin` | grafana `dev` |
 | `diwis` | none | nextcloud `diwis` |
 | `disciples` | none | nextcloud `disciples` |
 

@@ -11,7 +11,9 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`prowlarr.powell.place`)
+      # `indexers` is the new functional name (docs/hostname-migration-plan.md). The old host stays
+      # for a cool-down; remove it (here and in ALLOWEDHOSTS) in a follow-up.
+      match: Host(`indexers.powell.place`) || Host(`prowlarr.powell.place`)
       middlewares:
         # Keycloak SSO first (realm role media-admin); the app's own login stays on as a second layer.
         - name: oauth2-proxy-media

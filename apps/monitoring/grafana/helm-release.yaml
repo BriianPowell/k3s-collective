@@ -154,6 +154,8 @@ spec:
       system-dashboards:
         adguard:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/adguard/dashboard.json'
+        cert-manager:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/cert-manager/dashboard.json'
         cloudnative-pg:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/cloudnative-pg/dashboard.json'
         crowdsec:
@@ -170,10 +172,14 @@ spec:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/node-exporter/dashboard.json'
         ntfy:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/ntfy/dashboard.json'
+        oauth2-proxy:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/oauth2-proxy/dashboard.json'
         smartctl:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/smartctl/dashboard.json'
         traefik:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/traefik/dashboard.json'
+        zfs:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/zfs/dashboard.json'
       app-logs:
         atuin:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/logs/apps/atuin.json'

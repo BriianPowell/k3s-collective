@@ -19,7 +19,7 @@ have the old hostname hardcoded somewhere *other* than their own
 | --- | --- | --- | --- | --- |
 | Media | Radarr | `radarr` | `movies` | `apps/media/radarr/ingress.yaml` |
 | Media | Sonarr (TV) | `sonarr-tv` | `tv` | `apps/media/sonarr-tv/ingress.yaml` |
-| Media | Sonarr (Anime) | `sonarr-anime` | `tv-anime` | `apps/media/sonarr-anime/ingress.yaml` |
+| Media | Sonarr (Anime) | `sonarr-anime` | `anime` | `apps/media/sonarr-anime/ingress.yaml` |
 | Media | Lidarr | `lidarr` | `music` | `apps/media/lidarr/ingress.yaml` |
 | Media | LazyLibrarian | *(deployed as `library` from the start)* | `library` | `apps/media/lazylibrarian/ingress.yaml` |
 | Media | Kapowarr | `kapowarr` | `comics` | `apps/media/kapowarr/ingress.yaml` |
@@ -42,7 +42,7 @@ have the old hostname hardcoded somewhere *other* than their own
 | Infra | Atuin | `atuin` | `history` | `apps/utilities/atuin/ingress.yaml` |
 | Infra | ntfy | `ntfy` | `notify` | `apps/utilities/ntfy/ingress.yaml` |
 | Infra | Nextcloud | `nextcloud` | `cloud` | `apps/base/nextcloud/ingress.yaml` |
-| Infra | Home Assistant | `hass` | `home` | `apps/base/homeassistant/ingress.yaml` |
+| Infra | Home Assistant | `hass` | *(no rename: `home` is reserved for a future homepage dashboard)* | `apps/base/homeassistant/ingress.yaml` |
 | Infra | oauth2-proxy | `oauth-media`, `oauth-cluster` | *(callback hosts; do not rename, see below)* | `apps/base/oauth2-proxy/ingress.yaml` |
 
 **Note on FlareSolverr:** it's a CAPTCHA-solving proxy consumed internally by
@@ -67,7 +67,8 @@ as its ingress, or the app will break even though DNS/TLS still resolve.
 | `oauth-media.powell.place`, `oauth-cluster.powell.place` | `apps/base/oauth2-proxy/deployment*.yaml` (`--redirect-url`) and the Keycloak client's redirect URIs | oauth2-proxy's OAuth callback breaks — **this would lock everyone out of every SSO-protected app**. Keep these hosts. |
 | `keycloak.powell.place` | `apps/base/oauth2-proxy/deployment*.yaml` (`--oidc-issuer-url`) | oauth2-proxy can't reach the OIDC issuer, SSO login breaks cluster-wide |
 | `*.powell.place` (cookie domain) | `apps/base/oauth2-proxy/deployment*.yaml` (`--cookie-domain`, `--whitelist-domain`) | The session cookie must cover every protected host; keep it apex-wide |
-| Servarr `AllowedHosts` | each arr app's General settings (and `config.xml`) | The renamed public host is rejected by the app itself; add the new name to the list |
+| Servarr `AllowedHosts` | `<APP>__SERVER__ALLOWEDHOSTS` env in each arr app's `deployment.yaml` (Radarr, Sonarr x2, Lidarr, Prowlarr) | The renamed public host is rejected by the app itself; add the new name to the list in the same change as the ingress |
+| `kavita.powell.place` | `apps/base/keycloak/operator/clients/kavita.yaml` (`webUrl`, `adminUrl`, redirect URIs, post-logout URI) | Kavita OIDC login breaks. These clients are in git, unlike the note below suggests; add the new host alongside the old one |
 | `atuin.powell.place` | `nix-config/home/atuin/README.md:7`, `nix-config/home/modules/atuin.nix:45` (`sync_address`) | Shell history sync breaks on **every machine** until each is rebuilt with the new config |
 
 **Not found in git (config lives outside this repo / in a running service's own DB — must be changed by hand):**
@@ -101,7 +102,7 @@ as its ingress, or the app will break even though DNS/TLS still resolve.
 
 **Tier 1 — Low risk, no external references found.** Safe to batch together:
 Radarr, Sonarr (TV + Anime), Lidarr, LazyLibrarian, Kapowarr, Bazarr (+ anime),
-Prowlarr, Kavita, Deluge, Home Assistant.
+Prowlarr, Kavita, Deluge. (Home Assistant is not renamed; Kavita has a Keycloak client in git, see below.)
 
 **Tier 2 — Low-medium risk, one extra file to update, no live/manual config:**
 Plex → `watch` (check Tautulli's `PLEX_URL`-style env if any point at
@@ -129,6 +130,19 @@ Do these last, one at a time, with a rollback plan (see below):
   `--oidc-issuer-url` in both Deployments to the new Keycloak host. Do this last: if it's
   wrong, you lose SSO login to every protected app simultaneously, including
   Keycloak's own admin console if that's also gated.
+
+## Progress
+
+Each rename keeps the old host as a second `Host()` match during a cool-down.
+Remove the old matches (and the old name in `ALLOWEDHOSTS`) in a follow-up.
+
+| App | New host | State |
+| --- | --- | --- |
+| Kapowarr | `comics` | Live, old host still active |
+| Bazarr | `subtitles` | Live, old host still active |
+| Bazarr (Anime) | `subtitles-anime` | Live, old host still active |
+| Deluge | `downloads` | Live, old host still active |
+| Prowlarr | `indexers` | Edited, awaiting push |
 
 ## Rollback safety net
 

@@ -178,6 +178,17 @@ spec:
           annotations:
             summary: New SMART error-log entries on {{ $labels.device }} at {{ $labels.instance }}
             description: Device {{ $labels.device }} recorded {{ $value }} new SMART error-log entries in the last 24h.
+    # node-exporter's zfs collector reports one series per state, with value 1 for the current one.
+    - name: ZFS Storage
+      rules:
+        - alert: ZfsPoolNotOnline
+          expr: node_zfs_zpool_state{state!="online"} == 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: ZFS pool {{ $labels.zpool }} is {{ $labels.state }} on {{ $labels.instance }}
+            description: Pool {{ $labels.zpool }} is {{ $labels.state }}, so redundancy is reduced or lost. Run `zpool status -v {{ $labels.zpool }}` on the node, then replace or resilver the failing disk.
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
