@@ -41,3 +41,12 @@ configMapGenerator:
       labels:
         app.kubernetes.io/name: keycloak-theme
         app.kubernetes.io/component: config
+  # "powell-violet" extends "powell" (parent=powell), so it only carries its own two files.
+  - name: keycloak-theme-powell-violet
+    files:
+      - theme.properties=theme/violet.properties
+      - violet.css=theme/violet.css
+    options:
+      labels:
+        app.kubernetes.io/name: keycloak-theme
+        app.kubernetes.io/component: config

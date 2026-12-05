@@ -159,6 +159,9 @@ spec:
             - name: theme-powell
               mountPath: /opt/keycloak/themes/powell
               readOnly: true
+            - name: theme-powell-violet
+              mountPath: /opt/keycloak/themes/powell-violet
+              readOnly: true
           readinessProbe:
             initialDelaySeconds: 90
             timeoutSeconds: 30
@@ -178,3 +181,11 @@ spec:
                 path: login/resources/fonts/w-95-sans-serif.woff2
               - key: wallpaper.webp
                 path: login/resources/img/wallpaper.webp
+        - name: theme-powell-violet
+          configMap:
+            name: keycloak-theme-powell-violet
+            items:
+              - key: theme.properties
+                path: login/theme.properties
+              - key: violet.css
+                path: login/resources/css/violet.css

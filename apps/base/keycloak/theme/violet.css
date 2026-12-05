@@ -1,0 +1,18 @@
+/*
+ * Reference:
+ * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, --accent-violet)
+ * Overrides powell.css: only the title bar and the checkbox accent change colour.
+ */
+
+:root {
+  --chrome-title-start: #3a2a5c;
+  --chrome-title-end: #6b4c9a;
+}
+
+.pf-v5-c-login__main-header {
+  background: linear-gradient(90deg, var(--chrome-title-start) 0%, #50397a 12%, var(--chrome-title-end) 100%);
+}
+
+.pf-v5-c-check__input {
+  accent-color: var(--chrome-title-end);
+}

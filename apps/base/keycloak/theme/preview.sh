@@ -8,6 +8,7 @@
 #
 #   ./preview.sh            then open http://localhost:8080/realms/master/account
 #   PORT=8081 ./preview.sh  if 8080 is already in use
+#   THEME=powell-violet ./preview.sh   preview the violet variant instead
 #
 # Once Keycloak is up the script sets the master realm to use the theme and switches on every
 # login-page feature (Remember me, Forgot password, registration, GitHub and Google buttons with
@@ -26,7 +27,7 @@ stage="$(mktemp -d)"
 cfg_pid=''
 cleanup() {
   [ -n "$cfg_pid" ] && kill "$cfg_pid" 2>/dev/null || true
-  rm -rf "$stage"
+  rm -rf "$stage" "$stage2"
 }
 trap cleanup EXIT
 mkdir -p "$stage/login/resources/css" "$stage/login/resources/fonts" "$stage/login/resources/img"
@@ -34,7 +35,12 @@ cp "$here/theme.properties" "$stage/login/theme.properties"
 cp "$here/powell.css" "$stage/login/resources/css/powell.css"
 cp "$here/w-95-sans-serif.woff2" "$stage/login/resources/fonts/w-95-sans-serif.woff2"
 cp "$here/wallpaper.webp" "$stage/login/resources/img/wallpaper.webp"
-chmod -R a+rX "$stage"
+# The "powell-violet" variant (parent=powell), mounted beside it.
+stage2="$(mktemp -d)"
+mkdir -p "$stage2/login/resources/css"
+cp "$here/violet.properties" "$stage2/login/theme.properties"
+cp "$here/violet.css" "$stage2/login/resources/css/violet.css"
+chmod -R a+rX "$stage" "$stage2"
 
 port="${PORT:-8080}"
 base="http://localhost:${port}"
@@ -49,7 +55,7 @@ configure() {
     "$base/realms/master/protocol/openid-connect/token" | jq -r .access_token)"
   auth="Authorization: Bearer $token"
   curl -s -o /dev/null -X PUT -H "$auth" -H 'Content-Type: application/json' \
-    -d '{"loginTheme":"powell","rememberMe":true,"resetPasswordAllowed":true,"registrationAllowed":true,"loginWithEmailAllowed":true}' \
+    -d '{"loginTheme":"'"${THEME:-powell}"'","rememberMe":true,"resetPasswordAllowed":true,"registrationAllowed":true,"loginWithEmailAllowed":true}' \
     "$base/admin/realms/master"
   for p in github google; do
     curl -s -o /dev/null -X POST -H "$auth" -H 'Content-Type: application/json' \
@@ -67,5 +73,6 @@ fi
 "$runtime" run --rm -p "${port}:8080" \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -v "$stage:/opt/keycloak/themes/powell:ro" \
+  -v "$stage2:/opt/keycloak/themes/powell-violet:ro" \
   "$image" start-dev \
   --spi-theme--static-max-age=-1 --spi-theme--cache-themes=false --spi-theme--cache-templates=false
