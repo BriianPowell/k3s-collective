@@ -1,6 +1,7 @@
 <#ftl output_format="HTML" auto_esc=true>
-<#-- Landing page for the server root. Only a sign-in link: no links to the administration
-     console, the admin realm or the server product. The realm name below is the one users sign in to. -->
+<#-- Landing page for the server root: a sign-in button for the inferno realm, plus a plain link to
+     the administration console while the Keycloak setup is being worked on. Delete the
+     "admin-link" block below to take that link off the public page. -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -25,6 +26,9 @@
         <#else>
           <p>Sign in to manage your account.</p>
           <a class="button" href="${baseUrl}realms/inferno/account/">Sign in</a>
+          <#if adminConsoleEnabled>
+            <p class="admin-link"><a href="${baseUrl}admin/master/console/">Administration</a></p>
+          </#if>
         </#if>
       </div>
     </main>

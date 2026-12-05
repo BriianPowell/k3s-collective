@@ -42,7 +42,9 @@ configMapGenerator:
       - welcome.properties=theme/welcome.properties
       - welcome-index.ftl=theme/welcome-index.ftl
       - welcome.css=theme/welcome.css
-      - favicon.png=theme/favicon.png
+      # Stored as .bin: Flux's source controller skips *.png files by default, so a .png here is
+      # missing from the build. The key (and so the mounted file name) stays favicon.png.
+      - favicon.png=theme/favicon-png.bin
     options:
       labels:
         app.kubernetes.io/name: keycloak-theme

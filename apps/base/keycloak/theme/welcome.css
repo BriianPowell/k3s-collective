@@ -106,6 +106,21 @@ body::before {
   font-weight: 700;
 }
 
+/* Small secondary link under the button */
+.window-body .admin-link {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.admin-link a {
+  color: #000080;
+}
+
+.admin-link a:hover {
+  color: #0000ee;
+}
+
 /* Beveled button; the pressed state inverts the bevel */
 .button {
   display: block;

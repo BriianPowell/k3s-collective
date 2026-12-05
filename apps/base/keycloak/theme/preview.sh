@@ -43,7 +43,7 @@ cp "$here/welcome-index.ftl" "$stage/welcome/index.ftl"
 cp "$here/welcome.css" "$stage/welcome/resources/css/welcome.css"
 cp "$here/w-95-sans-serif.woff2" "$stage/welcome/resources/fonts/w-95-sans-serif.woff2"
 cp "$here/wallpaper.webp" "$stage/welcome/resources/img/wallpaper.webp"
-cp "$here/favicon.png" "$stage/welcome/resources/img/favicon.png"
+cp "$here/favicon-png.bin" "$stage/welcome/resources/img/favicon.png"
 # The "powell-violet" variant (parent=powell), mounted beside it.
 stage2="$(mktemp -d)"
 mkdir -p "$stage2/login/resources/css"
