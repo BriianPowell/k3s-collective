@@ -25,6 +25,7 @@ The operator is deployed by Flux (`infrastructure/controllers/onepassword.yaml`)
 | OAuth2 Proxy (OIDC) | apps/base/oauth2-proxy/onepassword-item.yaml | kube-system | base |
 | Home Assistant | `apps/base/homeassistant/onepassword-item.yaml` | `homeassistant` | `base` |
 | Keycloak operator login | `apps/base/keycloak/operator/operator.yaml` | `keycloak` | `base` |
+| Keycloak SMTP | `apps/base/keycloak/operator/operator.yaml` | `keycloak` | `base` |
 | Nextcloud + SMTP | `apps/base/nextcloud/onepassword-item.yaml` | `nextcloud` | `base` |
 | Alertmanager SMTP | `apps/monitoring/alert-manager/onepassword-item.yaml` | `monitoring` | `monitoring` |
 | Grafana | `apps/monitoring/grafana/onepassword-item.yaml` | `monitoring` | `monitoring` |
@@ -138,6 +139,8 @@ Config (routes, receivers, SMTP host/user) lives in git: `apps/monitoring/alert-
 | `password` | iCloud app-specific SMTP password → mounted as `/etc/alertmanager/secrets/smtp_auth_password` |
 
 Item **SMTP** (Login) in vault **Collective** → `Secret/alertmanager-smtp`. Use a **password** field (standard Login field); the deployment renames it to the path Alertmanager expects.
+
+The same item also feeds Keycloak (`Secret/keycloak-smtp`, labels `username` and `password`, sender `auth@powell.place` set in `apps/base/keycloak/operator/realm-inferno.yaml`). Nextcloud, Kavita and any other app use the separate item **SMTP Secondary**.
 
 ### Grafana
 

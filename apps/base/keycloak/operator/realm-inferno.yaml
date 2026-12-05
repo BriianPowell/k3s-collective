@@ -41,9 +41,10 @@ spec:
     internationalizationEnabled: true
 
   # Outgoing mail for password reset and verification emails (iCloud SMTP, STARTTLS on 587). The
-  # login comes from Secret "keycloak-smtp" (operator.yaml). iCloud only accepts a "from" address
-  # that belongs to the signed-in account, so keep it to one of its aliases. The master realm has
-  # no SMTP on purpose: its recovery should not depend on a mailbox.
+  # login comes from Secret "keycloak-smtp" (operator.yaml), the same 1Password item Alertmanager
+  # sends with. iCloud only accepts a "from" address that belongs to the signed-in account, so keep
+  # it to one of that account's aliases. The master realm has no SMTP on purpose: its recovery
+  # should not depend on a mailbox.
   smtp:
     connection:
       host: smtp.mail.me.com
@@ -60,7 +61,7 @@ spec:
             name: keycloak-smtp
             key: password
     template:
-      from: nextcloud@powell.place
+      from: auth@powell.place
       fromDisplayName: Powell's Place Auth
 
   login:

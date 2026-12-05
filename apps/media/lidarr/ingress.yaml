@@ -11,7 +11,9 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`lidarr.powell.place`)
+      # `music` is the new functional name (docs/hostname-migration-plan.md). The old host stays
+      # for a cool-down; remove it (here and in ALLOWEDHOSTS) in a follow-up.
+      match: Host(`music.powell.place`) || Host(`lidarr.powell.place`)
       middlewares:
         # Keycloak SSO first; the app's own login stays on as a second layer.
         - name: oauth2-proxy-media

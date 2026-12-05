@@ -95,7 +95,7 @@ spec:
             # in-cluster names Prowlarr, Seerr, Bazarr, Recyclarr and exportarr use). Update the
             # public name when hostnames are migrated. No health probes hit the pod IP.
             - name: LIDARR__SERVER__ALLOWEDHOSTS
-              value: lidarr.powell.place,lidarr.media.svc,lidarr.media.svc.cluster.local,lidarr
+              value: music.powell.place,lidarr.powell.place,lidarr.media.svc,lidarr.media.svc.cluster.local,lidarr
           ports:
             - name: http
               containerPort: 8686
