@@ -119,6 +119,23 @@ spec:
           annotations:
             summary: PVC {{ $labels.persistentvolumeclaim }} in {{ $labels.namespace }} is over 85% full
             description: Also see rule KubePersistentVolumeFillingUp (kubernetes-storage, ~97% full).
+    - name: Home Network
+      rules:
+        # Alertmanager sends by email over the same WAN, so this cannot announce an outage while it
+        # is down: the mail goes out when the link returns (send_resolved is on), carrying the real
+        # start time. Home Assistant is scraped every 4m (serviceMonitor-hass.yaml), so 5m means two
+        # bad samples in a row. binary_sensor.dmp_wan_online is unavailable, not off, when the UPnP
+        # sensors are missing, hence the second branch.
+        - alert: WANOffline
+          expr: |
+            hass_binary_sensor_state{entity="binary_sensor.dmp_wan_online"} == 0
+            or hass_entity_available{entity="binary_sensor.dmp_wan_online"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: The home WAN is reported offline by Home Assistant
+            description: Seen via the UPnP integration (binary_sensor.dmp_wan_online). If this arrived late, the outage has already ended; compare the start time.
     - name: SMART Storage
       rules:
         - alert: SmartCTLDevicePendingSectors
