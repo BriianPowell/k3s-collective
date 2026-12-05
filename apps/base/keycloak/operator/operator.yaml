@@ -46,9 +46,11 @@ spec:
     # Webhooks need cert-manager; this cluster has none. Without them the operator does not
     # default webOrigins, so set every field explicitly in the CRs.
     enableWebhooks: false
-    # Only credentials for our own Keycloak Service may be resolved from Secrets.
+    # Only credentials for our own Keycloak Service, and the SMTP relay the inferno realm sends
+    # mail through (realm-inferno.yaml), may be resolved from Secrets.
     allowedDestinationHosts:
       - keycloak.keycloak.svc
+      - smtp.mail.me.com
     enforceDestinationAllowlist: true
     securityContext:
       runAsNonRoot: true
