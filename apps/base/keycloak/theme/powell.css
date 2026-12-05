@@ -57,6 +57,16 @@
   }
 }
 
+/* The Windows 95 font is a wide pixel font, so PatternFly's 16px body text looks oversized in it.
+   Lower the text sizes PatternFly reads (body, form fields and labels, buttons, lists, helper text)
+   by about two steps. Only font sizes change: spacing and card width are rem values elsewhere and
+   keep their size. The title bar and page title set their own size below. */
+:root {
+  --pf-v5-global--FontSize--md: 0.875rem;
+  --pf-v5-global--FontSize--sm: 0.8125rem;
+  --pf-v5-global--FontSize--xs: 0.75rem;
+}
+
 /* Desktop: wallpaper behind everything, dimmed in dark mode like the site */
 html,
 body,
@@ -567,4 +577,33 @@ label.pf-v5-c-check {
    12px apart, so it read as its own block. Tighten it to the note it is. */
 .pf-v5-c-login__main-body > .pf-v5-u-mb-md-on-md {
   margin-bottom: 0.5rem !important;
+}
+
+/* Logout confirmation: a paragraph, one button and a link, with no form fields to space them, so the
+   tightened card padding left them touching. Scoped to this page; the other pages keep the compact
+   layout. */
+#kc-logout-confirm {
+  padding: 0.75rem 0.25rem 0.5rem;
+}
+
+#kc-logout-confirm .instruction {
+  margin: 0 0 1.25rem;
+}
+
+#kc-logout-confirm #kc-form-buttons {
+  margin: 0;
+}
+
+#kc-logout-confirm #kc-info-message {
+  margin-top: 1.25rem;
+}
+
+#kc-logout-confirm #kc-info-message p {
+  margin: 0;
+}
+
+/* Without a client to return to there is no link, and the empty container would only add a blank
+   strip under the button. */
+#kc-logout-confirm #kc-info-message:not(:has(p)) {
+  margin-top: 0;
 }

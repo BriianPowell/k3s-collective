@@ -20,6 +20,8 @@ resources:
   - operator/keycloak.yaml
   - operator/realm-inferno.yaml
   - operator/realm-master.yaml
+  # Passkey policy, which the operator cannot set: a CronJob running kcadm.sh with the script below.
+  - operator/realm-policy.yaml
   - operator/roles.yaml
   - operator/scopes.yaml
   - operator/groups.yaml
@@ -32,6 +34,13 @@ resources:
 # theme file rolls the Deployment. ConfigMap keys cannot hold "/", so the Deployment
 # maps each key to its path under the theme directory.
 configMapGenerator:
+  - name: keycloak-realm-policy-script
+    files:
+      - realm-policy.sh=operator/realm-policy.sh
+    options:
+      labels:
+        app.kubernetes.io/name: keycloak-realm-policy
+        app.kubernetes.io/component: config
   - name: keycloak-theme-powell
     files:
       - theme.properties=theme/theme.properties

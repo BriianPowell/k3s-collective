@@ -144,12 +144,13 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | Sonarr (TV) | `tv` | Done, old host removed |
 | Radarr | `movies` | Done, old host removed |
 | Lidarr | `music` | Done, old host removed |
-| Plex | `watch` | Edited, awaiting push (old host and `ADVERTISE_IP` entry kept) |
-| Tautulli | `watch-stats` | Edited, awaiting push (old host kept) |
-| Prometheus | `metrics` | Edited, awaiting push (old host kept) |
-| Alertmanager | `alerts` | Edited, awaiting push (old host kept) |
-| Alloy | `telemetry` | Edited, awaiting push (old host kept) |
-| Traefik dashboard | `proxy` | Edited, awaiting push (old host kept) |
+| Plex | `watch` | Live, old host still active |
+| Tautulli | `watch-stats` | Live, old host still active |
+| Prometheus | `metrics` | Live, old host still active |
+| Alertmanager | `alerts` | Live, old host still active |
+| Alloy | `telemetry` | Live, old host still active |
+| Traefik dashboard | `proxy` | Live, old host still active |
+| AdGuard Home | `dns` | Edited, awaiting push (old host kept longer) |
 
 ## Rollback safety net
 
