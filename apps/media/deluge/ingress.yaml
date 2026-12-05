@@ -11,7 +11,9 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`deluge.powell.place`)
+      # `downloads` is the new functional name (docs/hostname-migration-plan.md). The old host stays
+      # for a cool-down; remove it in a follow-up once nothing hits it.
+      match: Host(`downloads.powell.place`) || Host(`deluge.powell.place`)
       middlewares:
         # Keycloak SSO (realm role media-admin) in front of the app's own login.
         - name: oauth2-proxy-media
