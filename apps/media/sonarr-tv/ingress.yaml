@@ -11,9 +11,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      # `tv` is the new functional name (docs/hostname-migration-plan.md). The old host stays
-      # for a cool-down; remove it (here and in ALLOWEDHOSTS) in a follow-up.
-      match: Host(`tv.powell.place`) || Host(`sonarr-tv.powell.place`)
+      match: Host(`tv.powell.place`)
       middlewares:
         # Keycloak SSO first; the app's own login stays on as a second layer.
         - name: oauth2-proxy-media

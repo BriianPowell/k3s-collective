@@ -133,20 +133,20 @@ Do these last, one at a time, with a rollback plan (see below):
 
 ## Progress
 
-Each rename keeps the old host as a second `Host()` match during a cool-down.
-Remove the old matches (and the old name in `ALLOWEDHOSTS`) in a follow-up.
+Each rename first keeps the old host as a second `Host()` match during a cool-down, then
+a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 
 | App | New host | State |
 | --- | --- | --- |
-| Kapowarr | `comics` | Live, old host still active |
-| Bazarr | `subtitles` | Live, old host still active |
-| Bazarr (Anime) | `subtitles-anime` | Live, old host still active |
-| Deluge | `downloads` | Live, old host still active |
-| Prowlarr | `indexers` | Live, old host still active |
-| Sonarr (Anime) | `anime` | Live, old host still active |
-| Sonarr (TV) | `tv` | Edited, awaiting push |
-| Radarr | `movies` | Edited, awaiting push |
-| Lidarr | `music` | Edited, awaiting push |
+| Kapowarr | `comics` | Done, old host removed |
+| Bazarr | `subtitles` | Done, old host removed |
+| Bazarr (Anime) | `subtitles-anime` | Done, old host removed |
+| Deluge | `downloads` | Done, old host removed |
+| Prowlarr | `indexers` | Done, old host removed |
+| Sonarr (Anime) | `anime` | Done, old host removed |
+| Sonarr (TV) | `tv` | Done, old host removed |
+| Radarr | `movies` | Done, old host removed |
+| Lidarr | `music` | Done, old host removed |
 
 ## Rollback safety net
 

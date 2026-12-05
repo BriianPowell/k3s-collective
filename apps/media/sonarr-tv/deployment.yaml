@@ -92,7 +92,7 @@ spec:
             # in-cluster names Prowlarr, Seerr, Bazarr, Recyclarr and exportarr use). Update the
             # public name when hostnames are migrated. No health probes hit the pod IP.
             - name: SONARR__SERVER__ALLOWEDHOSTS
-              value: tv.powell.place,sonarr-tv.powell.place,sonarr-tv.media.svc,sonarr-tv.media.svc.cluster.local,sonarr-tv
+              value: tv.powell.place,sonarr-tv.media.svc,sonarr-tv.media.svc.cluster.local,sonarr-tv
           ports:
             - name: http
               containerPort: 8989

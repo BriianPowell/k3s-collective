@@ -11,9 +11,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      # `subtitles-anime` is the new functional name (docs/hostname-migration-plan.md). The old host
-      # stays for a cool-down; remove it in a follow-up once nothing hits it.
-      match: Host(`subtitles-anime.powell.place`) || Host(`bazarr-anime.powell.place`)
+      match: Host(`subtitles-anime.powell.place`)
       middlewares:
         # Keycloak SSO first; the app's own login stays on as a second layer.
         - name: oauth2-proxy-media

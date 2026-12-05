@@ -94,7 +94,7 @@ spec:
             # in-cluster names Prowlarr, Seerr, Bazarr, Recyclarr and exportarr use). Update the
             # public name when hostnames are migrated. No health probes hit the pod IP.
             - name: RADARR__SERVER__ALLOWEDHOSTS
-              value: movies.powell.place,radarr.powell.place,radarr.media.svc,radarr.media.svc.cluster.local,radarr
+              value: movies.powell.place,radarr.media.svc,radarr.media.svc.cluster.local,radarr
           ports:
             - name: http
               containerPort: 7878
