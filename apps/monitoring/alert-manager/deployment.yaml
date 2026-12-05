@@ -36,6 +36,15 @@ spec:
           # 1Password Login item maps the app password to key "password"
           - key: password
             path: smtp_auth_password
+  # Keeps silences and notification state across pod restarts. local-path does not enforce the
+  # size, so this is just a request; the data is a few KiB.
+  storage:
+    volumeClaimTemplate:
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 1Gi
   nodeSelector:
     kubernetes.io/hostname: abaddon
   podMetadata:
