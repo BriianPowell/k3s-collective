@@ -10,9 +10,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    # `alerts` is the new functional name (docs/hostname-migration-plan.md). The old host stays for
-    # a cool-down; remove it in a follow-up.
-    - match: Host(`alerts.powell.place`) || Host(`alertmanager.powell.place`)
+    - match: Host(`alerts.powell.place`)
       kind: Rule
       middlewares:
         - name: oauth2-proxy-cluster

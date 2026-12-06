@@ -33,12 +33,12 @@ have the old hostname hardcoded somewhere *other* than their own
 | Media | FlareSolverr | `flaresolverr` | *(no public route; nothing to rename)* | *(none: `apps/media/flaresolverr/` has no `ingress.yaml`)* |
 | Media | Seerr | `requests` | *(already renamed, no change)* | `apps/media/seerr/ingress.yaml` |
 | Infra | Grafana | `grafana` | `dashboards` | `apps/monitoring/grafana/ingress.yaml` |
-| Infra | Prometheus | `prometheus` | `metrics` | `apps/monitoring/prometheus/ingress.yaml` |
-| Infra | Alertmanager | `alertmanager` | `alerts` | `apps/monitoring/alert-manager/ingress.yaml` |
-| Infra | Traefik dashboard | `traefik` | `proxy` | `apps/base/traefik/ingress.yaml` |
-| Infra | AdGuard Home | `guard` | `dns` | `apps/base/adguard/ingress.yaml` |
+| Infra | Prometheus | `prometheus` | Done, old host removed | `apps/monitoring/prometheus/ingress.yaml` |
+| Infra | Alertmanager | `alertmanager` | Done, old host removed | `apps/monitoring/alert-manager/ingress.yaml` |
+| Infra | Traefik dashboard | `traefik` | Done, old host removed | `apps/base/traefik/ingress.yaml` |
+| Infra | AdGuard Home | `guard` | Done, old host removed | `apps/base/adguard/ingress.yaml` |
 | Infra | Keycloak | `auth` | *(already renamed to `auth`; keep, no further change)* | `apps/base/keycloak/ingress.yaml` |
-| Infra | Alloy | `alloy` | `telemetry` | `apps/monitoring/alloy/ingress.yaml` |
+| Infra | Alloy | `alloy` | Done, old host removed | `apps/monitoring/alloy/ingress.yaml` |
 | Infra | Atuin | `atuin` | `history` | `apps/utilities/atuin/ingress.yaml` |
 | Infra | ntfy | `ntfy` | *(no rename; decided 2026-12-05)* | `apps/utilities/ntfy/ingress.yaml` |
 | Infra | Nextcloud | `nextcloud` | `storage` | `apps/base/nextcloud/ingress.yaml` |
@@ -146,13 +146,13 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | Lidarr | `music` | Done, old host removed |
 | Plex | `watch` | Live, old host still active |
 | Tautulli | `watch-stats` | Live, old host still active |
-| Prometheus | `metrics` | Live, old host still active |
-| Alertmanager | `alerts` | Live, old host still active |
-| Alloy | `telemetry` | Live, old host still active |
-| Traefik dashboard | `proxy` | Live, old host still active |
-| AdGuard Home | `dns` | Live, old host still active (kept longer as an incident fallback) |
+| Prometheus | `metrics` | Done, old host removed |
+| Alertmanager | `alerts` | Done, old host removed |
+| Alloy | `telemetry` | Done, old host removed |
+| Traefik dashboard | `proxy` | Done, old host removed |
+| AdGuard Home | `dns` | Done, old host removed |
 | Grafana | `dashboards` | Done, old host redirects to the new one (remove the redirect after a cool-down) |
-| Kavita | `books` | Edited, awaiting push (Keycloak client and route accept both hosts) |
+| Kavita | `books` | Live, old host still active (Keycloak client and route accept both hosts) |
 
 ## Rollback safety net
 

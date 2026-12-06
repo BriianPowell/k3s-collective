@@ -136,6 +136,14 @@ spec:
                   value: '[]'
                 - name: RENOVATE_BASE_DIR
                   value: /tmp/renovate
+                # Package cache on a persistent volume (cache-pvc.yaml) so repeat runs do not
+                # re-request every tag list.
+                - name: RENOVATE_CACHE_DIR
+                  value: /cache
+                # ghcr.io answers an anonymous burst of tag lookups with 429, which aborts the whole
+                # repo ("external-host-error"). Go slowly, and wait out Retry-After headers.
+                - name: RENOVATE_HOST_RULES
+                  value: '[{"matchHost":"ghcr.io","concurrentRequestLimit":2,"maxRequestsPerSecond":1,"maxRetryAfter":300}]'
                 - name: HOME
                   value: /tmp
                 - name: LOG_LEVEL
@@ -170,6 +178,8 @@ spec:
                   readOnly: true
                 - name: tmp
                   mountPath: /tmp
+                - name: cache
+                  mountPath: /cache
           volumes:
             - name: app-key
               secret:
@@ -185,3 +195,6 @@ spec:
             - name: tmp
               emptyDir:
                 sizeLimit: 2Gi
+            - name: cache
+              persistentVolumeClaim:
+                claimName: renovate-cache

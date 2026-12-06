@@ -128,22 +128,49 @@ body#keycloak-bg::after {
 
 /* Wordmark instead of the stock Keycloak logo. The parent draws the logo as a background image on
    .kc-logo-text and hides the "Keycloak" span inside it, so drop the image and draw our own text.
-   It sits on a dark plate: the wallpaper's window is bright where the logo lands, and plain white
-   text vanished into it. */
+   A banner as wide as the window, on a dark plate: the wallpaper's window is bright where the logo
+   lands, and plain white text vanished into it. The accent line takes the title bar's end colour,
+   so the violet (master) variant tints it too. */
+.pf-v5-c-brand {
+  width: 100%;
+}
+
 div.kc-logo-text {
-  background: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
   height: auto;
-  width: auto;
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  background-color: rgba(0, 0, 0, 0.65);
-  border: 1px solid;
-  border-color: #404040 #000 #000 #404040;
+  padding: 0.5rem 0.75rem;
+  background: linear-gradient(180deg, rgba(20, 24, 40, 0.82), rgba(0, 0, 0, 0.9));
+  border: 2px solid;
+  border-color: var(--chrome-shadow) var(--chrome-dark) var(--chrome-dark) var(--chrome-shadow);
+  box-shadow:
+    0 2px 0 var(--chrome-title-end),
+    1px 1px 0 var(--chrome-dark);
   color: #fff;
   font-size: 1.5rem;
   line-height: 1.2;
-  letter-spacing: 0.02em;
-  text-shadow: 1px 1px 0 #000;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 var(--chrome-title-start);
+}
+
+/* Closer to the window below, which the parent theme leaves a wide gap to. */
+.pf-v5-c-login__header {
+  margin-bottom: 0.75rem;
+}
+
+/* The same lock as the favicon, kept crisp. */
+div.kc-logo-text::before {
+  content: '';
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: url('../img/favicon.ico') center / contain no-repeat;
+  image-rendering: pixelated;
 }
 
 div.kc-logo-text::after {
@@ -710,6 +737,12 @@ div.kc-logo-text {
 
 @media (max-width: 34rem) {
   .pf-v5-c-login__container {
+    padding-inline: 0.5rem;
+  }
+
+  div.kc-logo-text {
+    font-size: 1.125rem;
+    gap: 0.5rem;
     padding-inline: 0.5rem;
   }
 }

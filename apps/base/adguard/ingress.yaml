@@ -10,9 +10,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    # `dns` is the new functional name (docs/hostname-migration-plan.md). The old host stays for a
-    # longer cool-down than the others, so the admin UI has a fallback during an incident.
-    - match: Host(`dns.powell.place`) || Host(`guard.powell.place`)
+    - match: Host(`dns.powell.place`)
       kind: Rule
       middlewares:
         - name: security

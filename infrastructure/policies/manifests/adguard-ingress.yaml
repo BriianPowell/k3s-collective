@@ -23,7 +23,7 @@ spec:
   policyTypes:
     - Ingress
   ingress:
-    # Web UI through Traefik (dns.powell.place, and guard.powell.place during the rename cool-down; behind the security middleware)
+    # Web UI through Traefik (dns.powell.place, behind the security middleware)
     - from:
         - namespaceSelector:
             matchLabels:

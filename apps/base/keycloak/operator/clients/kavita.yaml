@@ -63,6 +63,10 @@ spec:
     display.on.consent.screen: "false"
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
+    # ES256 trial (first client): sign tokens with the realm's ECDSA key. To go back, set both to RS256
+    # (the operator does not remove attributes it no longer lists).
+    access.token.signed.response.alg: ES256
+    id.token.signed.response.alg: ES256
     # Several URIs are separated by ## in this attribute.
     post.logout.redirect.uris: https://books.powell.place/signout-callback-oidc##https://kavita.powell.place/signout-callback-oidc
     realm_client: "false"

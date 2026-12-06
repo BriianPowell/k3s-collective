@@ -10,9 +10,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    # `proxy` is the new functional name (docs/hostname-migration-plan.md). The old host stays for
-    # a cool-down; remove it in a follow-up.
-    - match: Host(`proxy.powell.place`) || Host(`traefik.powell.place`)
+    - match: Host(`proxy.powell.place`)
       kind: Rule
       middlewares:
         - name: oauth2-proxy-cluster

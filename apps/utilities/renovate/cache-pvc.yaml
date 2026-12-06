@@ -1,0 +1,21 @@
+#
+# Renovate's package cache (registry tag lists, chart indexes), kept between nightly runs so most
+# lookups are answered locally. Without it every run re-requests every tag list from ghcr.io, which
+# answers 429 and aborts the repo. Safe to delete: the next run just starts cold.
+# The CronJob uses concurrencyPolicy Forbid, so one ReadWriteOnce claim is enough.
+#
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: renovate-cache
+  namespace: renovate
+  labels:
+    app.kubernetes.io/component: storage-volume-claim
+    app.kubernetes.io/name: renovate
+    app.kubernetes.io/part-of: renovate
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
