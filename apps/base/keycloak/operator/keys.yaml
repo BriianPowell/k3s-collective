@@ -1,0 +1,28 @@
+#
+# Signing keys of the inferno realm, managed by the Keycloak operator. Keycloak generated the RSA keys
+# itself; this adds an ECDSA (P-256) key next to them. It signs nothing yet: tokens use the realm's
+# default signature algorithm (RS256, realm-inferno.yaml), and each client picks its own. To move the
+# realm to ES256, test every client against it first, then change defaultSignatureAlgorithm.
+# Property names are those of Keycloak's "ecdsa-generated" key provider.
+# https://www.keycloak.org/docs/latest/server_admin/#rotating-keys
+#
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmComponent
+metadata:
+  name: inferno-ecdsa-generated
+  namespace: keycloak
+  labels:
+    app.kubernetes.io/component: operator-key
+    app.kubernetes.io/name: keycloak-operator
+spec:
+  name: ecdsa-generated
+  providerId: ecdsa-generated
+  providerType: org.keycloak.keys.KeyProvider
+  realmRef:
+    kind: KeycloakRealm
+    name: inferno
+  config:
+    ecdsaEllipticCurveKey: ["P-256"]
+    priority: ["100"]
+    enabled: ["true"]
+    active: ["true"]

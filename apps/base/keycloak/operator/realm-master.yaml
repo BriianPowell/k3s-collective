@@ -106,3 +106,42 @@ spec:
       - USER_DISABLED_BY_TEMPORARY_LOCKOUT
     # 90 days of events (the Keycloak default is 6 hours).
     eventsExpiration: 7776000
+
+  # Sign-in options for the administration realm: no registration, no password reset by mail (this
+  # realm has no SMTP on purpose), no "remember me" and fixed usernames.
+  login:
+    userRegistration: false
+    forgotPassword: false
+    rememberMe: false
+    emailAsUsername: false
+    loginWithEmail: true
+    duplicateEmails: false
+    verifyEmail: false
+    editUsername: false
+
+  # Refresh tokens are single-use, as in the inferno realm.
+  tokenSettings:
+    accessTokenLifespan: 60
+    # Despite the name, this is the access token lifespan for the implicit flow.
+    accessToken: 900
+    accessCodeLifespan: 60
+    actionTokenGeneratedByAdminLifespan: 43200
+    actionTokenGeneratedByUserLifespan: 300
+    defaultSignatureAlgorithm: RS256
+    revokeRefreshToken: true
+    refreshTokenMaxReuse: 0
+
+  # Shorter than inferno: an admin session should not stay open for hours.
+  sessions:
+    ssoSessionSettings:
+      idleTimeout: 900
+      maxLifespan: 14400
+      idleTimeoutRememberMe: 0
+      maxLifespanRememberMe: 0
+    ssoOfflineSessionSettings:
+      idleTimeout: 2592000
+      maxLifespan: 5184000
+      maxLifespanEnabled: false
+    ssoLoginSettings:
+      accessCodeLifespanLogin: 1800
+      accessCodeLifespanUserAction: 300

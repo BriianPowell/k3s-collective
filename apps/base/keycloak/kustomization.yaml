@@ -22,6 +22,7 @@ resources:
   - operator/realm-master.yaml
   # Passkey policy, which the operator cannot set: a CronJob running kcadm.sh with the script below.
   - operator/realm-policy.yaml
+  - operator/keys.yaml
   - operator/roles.yaml
   - operator/scopes.yaml
   - operator/groups.yaml
