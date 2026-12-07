@@ -46,7 +46,8 @@ spec:
         cpu: 5m
         memory: 16Mi
       limits:
-        cpu: 100m
+        # The TLS handshakes of a full probe round come in a burst; 100m throttled it ~17% of the time.
+        cpu: 250m
         memory: 64Mi
     config:
       modules:
