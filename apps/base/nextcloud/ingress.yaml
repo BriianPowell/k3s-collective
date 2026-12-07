@@ -10,7 +10,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`nextcloud.powell.place`)
+    - match: Host(`storage.powell.place`) || Host(`nextcloud.powell.place`)
       kind: Rule
       middlewares:
         - name: nextcloud-headers-middleware
