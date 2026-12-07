@@ -178,8 +178,12 @@ spec:
             items:
               - key: theme.properties
                 path: login/theme.properties
-              - key: powell.css
-                path: login/resources/css/powell.css
+              - key: tokens.css
+                path: login/resources/css/tokens.css
+              - key: win98.css
+                path: login/resources/css/win98.css
+              - key: keycloak.css
+                path: login/resources/css/keycloak.css
               - key: w-95-sans-serif.woff2
                 path: login/resources/fonts/w-95-sans-serif.woff2
               - key: wallpaper.webp

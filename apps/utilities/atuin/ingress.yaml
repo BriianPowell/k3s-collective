@@ -10,7 +10,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`atuin.powell.place`)
+    - match: Host(`shell.powell.place`) || Host(`atuin.powell.place`)
       kind: Rule
       middlewares:
         - name: security

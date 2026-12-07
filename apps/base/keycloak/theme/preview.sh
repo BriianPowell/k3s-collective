@@ -33,7 +33,7 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$stage/login/resources/css" "$stage/login/resources/fonts" "$stage/login/resources/img"
 cp "$here/theme.properties" "$stage/login/theme.properties"
-cp "$here/powell.css" "$stage/login/resources/css/powell.css"
+for f in tokens win98 keycloak; do cp "$here/$f.css" "$stage/login/resources/css/$f.css"; done
 cp "$here/w-95-sans-serif.woff2" "$stage/login/resources/fonts/w-95-sans-serif.woff2"
 cp "$here/wallpaper.webp" "$stage/login/resources/img/wallpaper.webp"
 cp "$here/favicon.ico" "$stage/login/resources/img/favicon.ico"

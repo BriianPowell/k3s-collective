@@ -1,0 +1,282 @@
+/*
+ * The Windows 98 look, applied to the keycloak.v2 (PatternFly v5) components: colours, bevels and
+ * states only (raised and sunken edges, title bar, buttons, fields, checkbox, alerts). Sizes,
+ * spacing and page layout are in keycloak.css. Palette is in tokens.css.
+ *
+ * Maintenance: the selectors are the PatternFly v5 class names of the parent theme (pf-v5-c-*).
+ * After a Keycloak major upgrade, open the login page and check it still looks right; if the
+ * parent moves to another PatternFly version these rules match nothing and the page falls back
+ * to the plain parent look, with no error.
+ */
+
+.pf-v5-c-login,
+.pf-v5-c-login * {
+  border-radius: 0 !important;
+}
+
+/* The Win95 font has no icon glyphs, so keep it off Font Awesome icons (the password eye toggle
+   is <i class="fas fa-eye">); applying it there renders a missing-glyph box. */
+.pf-v5-c-login,
+.pf-v5-c-login *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(svg) {
+  font-family: var(--font-win95);
+}
+
+/* The card is a raised Win98 window */
+.pf-v5-c-login__main {
+  background: var(--chrome-face);
+  border: 2px solid;
+  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+  box-shadow: 1px 1px 0 var(--chrome-dark);
+  padding: 2px;
+  color: var(--content-text);
+}
+
+/* The page title is the title bar */
+.pf-v5-c-login__main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding: 3px 4px;
+  border-top: 0;
+  background: linear-gradient(90deg, var(--chrome-title-start) 0%, #1a5fad 12%, var(--chrome-title-end) 100%);
+  color: #fff;
+}
+
+.pf-v5-c-login__main-header .pf-v5-c-title,
+#kc-page-title {
+  margin: 0;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  user-select: none;
+}
+
+/* Text and labels */
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text,
+.pf-v5-c-check__label,
+.pf-v5-c-helper-text__item-text,
+.pf-v5-c-login__main-body,
+.pf-v5-c-login__main-footer-band-item {
+  color: var(--content-text);
+}
+
+a,
+.pf-v5-c-button.pf-m-link {
+  color: var(--content-link);
+}
+
+a:hover,
+.pf-v5-c-button.pf-m-link:hover {
+  color: #0000ee;
+}
+
+/* Inputs: sunken white fields */
+.pf-v5-c-form-control {
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  color: var(--content-text);
+  --pf-v5-c-form-control--BorderColor: transparent;
+  --pf-v5-c-form-control--before--BorderWidth: 0;
+  --pf-v5-c-form-control--after--BorderWidth: 0;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+  display: none;
+}
+
+.pf-v5-c-form-control input,
+.pf-v5-c-form-control select,
+.pf-v5-c-form-control textarea {
+  background: transparent;
+  color: var(--content-text);
+  font-family: var(--font-win95);
+}
+
+/* Focus, as Windows 98 drew it. Text fields show only the caret, with no ring or rectangle, and
+   selected text is navy with white letters. */
+.pf-v5-c-form-control:focus-within,
+.pf-v5-c-form-control input:focus,
+.pf-v5-c-form-control input:focus-visible {
+  outline: none;
+}
+
+.pf-v5-c-login ::selection {
+  background: var(--chrome-title-start);
+  color: #fff;
+}
+
+/* Links showed a dotted outline when focused (Internet Explorer). */
+a:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 1px;
+}
+
+/* Read-only fields (the username on the OTP page) are the face grey. The input-group rule in
+   keycloak.css makes its field transparent, so name that case too instead of relying on file order. */
+.pf-v5-c-form-control.pf-m-readonly,
+.pf-v5-c-input-group .pf-v5-c-form-control.pf-m-readonly {
+  background: var(--chrome-face);
+}
+
+/* Buttons: beveled gray, pressed state inverts the bevel */
+.pf-v5-c-button,
+.pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-control) {
+  appearance: none;
+  background: var(--chrome-face);
+  border: 2px solid;
+  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+  box-shadow:
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+  color: var(--content-text);
+  cursor: default;
+  --pf-v5-c-button--before--BorderWidth: 0;
+  --pf-v5-c-button--after--BorderWidth: 0;
+}
+
+.pf-v5-c-button::after,
+.pf-v5-c-button::before {
+  display: none;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  font-weight: 700;
+}
+
+/* The dialog's default button has an extra thin black border outside the bevel. */
+.pf-v5-c-button.pf-m-primary.pf-m-block {
+  box-shadow:
+    0 0 0 1px var(--chrome-dark),
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.pf-v5-c-button.pf-m-primary.pf-m-block:active:not(:disabled) {
+  box-shadow:
+    0 0 0 1px var(--chrome-dark),
+    inset 1px 1px 0 var(--chrome-dark),
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.pf-v5-c-button:hover:not(:disabled),
+.pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-control):hover:not(:disabled) {
+  background: #dfdfdf;
+  color: var(--content-text);
+}
+
+.pf-v5-c-button:active:not(:disabled),
+.pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-control):active:not(:disabled) {
+  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-dark),
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.pf-v5-c-button:focus-visible {
+  outline: 1px dotted var(--chrome-dark);
+  outline-offset: -5px;
+}
+
+.pf-v5-c-button:disabled {
+  color: var(--content-muted);
+  text-shadow: 1px 1px 0 var(--chrome-highlight);
+  cursor: not-allowed;
+}
+
+.pf-v5-c-form-control input::placeholder,
+.pf-v5-c-form-control textarea::placeholder {
+  color: var(--content-muted);
+  opacity: 1;
+}
+
+/* Social / IdP link buttons keep the link look */
+.pf-v5-c-button.pf-m-link {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Alerts: flat panels with a bevel */
+.pf-v5-c-alert {
+  background: var(--content-panel);
+  border: 2px solid;
+  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow: none;
+  color: var(--content-text);
+}
+
+.pf-v5-c-alert__title,
+.pf-v5-c-alert__description {
+  color: var(--content-text);
+}
+
+/* Checkboxes: a Win98 sunken box with a drawn tick instead of the tiny native one */
+.pf-v5-c-check,
+label.pf-v5-c-check {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 6px;
+}
+
+/* PatternFly offsets the label and box with margins and line-height to align them for its own
+   font; with the Win95 font that leaves the box low, so centre them on one line instead. */
+.pf-v5-c-check__label {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.pf-v5-c-check__input {
+  align-self: center;
+  /* The Win95 font sits high in its line box, so a box centred on the line looks low next to
+     the glyphs. Measured at 4x zoom: about 5px. The font is bundled, so this does not drift. */
+  top: -5px;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  cursor: default;
+}
+
+/* The Win98 check mark is a 7x7 pixel glyph. A rotated border looked lopsided and blurred at
+   fractional zoom, so draw the pixels as an inline SVG (no network request). */
+.pf-v5-c-check__input:checked {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'><rect x='6' y='0' width='1' height='1'/><rect x='5' y='1' width='1' height='1'/><rect x='6' y='1' width='1' height='1'/><rect x='0' y='2' width='1' height='1'/><rect x='4' y='2' width='1' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='6' y='2' width='1' height='1'/><rect x='0' y='3' width='1' height='1'/><rect x='1' y='3' width='1' height='1'/><rect x='3' y='3' width='1' height='1'/><rect x='4' y='3' width='1' height='1'/><rect x='5' y='3' width='1' height='1'/><rect x='0' y='4' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='2' y='4' width='1' height='1'/><rect x='3' y='4' width='1' height='1'/><rect x='4' y='4' width='1' height='1'/><rect x='1' y='5' width='1' height='1'/><rect x='2' y='5' width='1' height='1'/><rect x='3' y='5' width='1' height='1'/><rect x='2' y='6' width='1' height='1'/></svg>");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 7px 7px;
+}
+
+/* The focus rectangle goes around the label text, not the box. */
+.pf-v5-c-check__input:focus-visible {
+  outline: none;
+}
+
+.pf-v5-c-check__input:focus-visible + .pf-v5-c-check__label {
+  outline: 1px dotted var(--chrome-dark);
+  outline-offset: 1px;
+}
+
+.pf-v5-c-login__main-footer-band-item .pf-v5-u-color-200,
+.pf-v5-c-login__main-footer-band-item.pf-v5-u-color-200 {
+  color: var(--content-text) !important;
+}
+
+/* Required-field stars: PatternFly's red on the field labels, and the same red on the
+   "* Required fields" legend, which otherwise fell back to the text colour and did not match. */
+.pf-v5-c-form__label-required {
+  color: #c9190b;
+}

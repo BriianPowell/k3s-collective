@@ -1,7 +1,9 @@
 /*
  * Reference:
  * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, win98-controls.css)
- * Welcome page for the server root; same palette, font and wallpaper as css/powell.css (login pages).
+ * Welcome page for the server root. Same palette, font and wallpaper as the login pages
+ * (css/tokens.css), repeated here because the welcome theme is standalone and cannot load
+ * another theme's files.
  */
 
 @font-face {

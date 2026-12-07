@@ -45,7 +45,9 @@ configMapGenerator:
   - name: keycloak-theme-powell
     files:
       - theme.properties=theme/theme.properties
-      - powell.css=theme/powell.css
+      - tokens.css=theme/tokens.css
+      - win98.css=theme/win98.css
+      - keycloak.css=theme/keycloak.css
       - w-95-sans-serif.woff2=theme/w-95-sans-serif.woff2
       - wallpaper.webp=theme/wallpaper.webp
       # The welcome page (server root) lives in the same theme directory, under welcome/.

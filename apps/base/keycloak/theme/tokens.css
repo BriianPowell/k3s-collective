@@ -1,0 +1,59 @@
+/*
+ * Reference:
+ * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, win98-controls.css)
+ * Palette and font: the site's Night Desktop tokens, under the same names as desktop.css
+ * (--chrome-*, --content-*, --font-win95), so the two stay easy to compare. The wallpaper is
+ * public/wallpapers/6.webp and the font is public/fonts/w-95-sans-serif.woff2 from that repo.
+ *
+ * Nothing here knows about Keycloak or PatternFly. The theme is three stylesheets, loaded in this
+ * order (see theme.properties):
+ *   tokens.css    this file: colours and the font
+ *   win98.css     how PatternFly components look: bevels, title bar, buttons, fields, checkbox
+ *   keycloak.css  where things go: page frame, spacing, wordmark, per-page tweaks, phone width
+ */
+
+@font-face {
+  font-family: 'Windows 95';
+  src: url('../fonts/w-95-sans-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  /* Bundled and tiny: block briefly rather than flash Tahoma first. */
+  font-display: block;
+}
+
+/*
+ * Day tokens first, then the site's own prefers-color-scheme: dark override, so the login page
+ * follows the visitor's setting exactly as powell.place does. theme.properties keeps
+ * darkMode=false so the parent's dark tokens never fight with these.
+ */
+:root {
+  /* The page handles both schemes itself, so tell the browser not to force-darken it (Chrome's
+     auto dark mode and extensions that honour this otherwise recolour the card and drop the
+     wallpaper). */
+  color-scheme: light dark;
+  --desktop-bg: #008080;
+  --desktop-wallpaper-filter: none;
+  --desktop-wallpaper-overlay: transparent;
+  --chrome-face: #c0c0c0;
+  --chrome-highlight: #ffffff;
+  --chrome-shadow: #808080;
+  --chrome-dark: #000000;
+  --chrome-title-start: #000080;
+  --chrome-title-end: #1084d0;
+  --content-panel: #ffffff;
+  --content-text: #000000;
+  /* Disabled text and placeholders: darker than the classic #808080, which is only 2.3:1
+     on the #c0c0c0 face. The white emboss below keeps the Win98 "greyed out" look. */
+  --content-muted: #595959;
+  --content-link: #000080;
+  --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desktop-bg: #06191f;
+    --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
+    --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
+    --content-panel: #bdbab2;
+  }
+}

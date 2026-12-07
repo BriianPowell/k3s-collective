@@ -1,7 +1,7 @@
 /*
  * Reference:
  * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, --accent-violet)
- * Overrides powell.css: only the title bar and the checkbox accent change colour.
+ * Overrides tokens.css and win98.css: only the title bar and the checkbox accent change colour.
  */
 
 :root {
