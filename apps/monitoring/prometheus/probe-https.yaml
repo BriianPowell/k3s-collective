@@ -1,0 +1,53 @@
+#
+# Reference:
+# https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.Probe
+#
+# Blackbox probe of every hostname Traefik routes to a running app (exporter:
+# infrastructure/controllers/kube-prometheus-stack/blackbox-exporter.yaml). Add a host here when
+# you add an IngressRoute. Leave out a host while its app is scaled to zero, or it will alert.
+
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: https-hosts
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/component: probe
+    app.kubernetes.io/name: https-hosts
+spec:
+  # Every request shows up in Traefik's access log and CrowdSec's view of the traffic, so keep
+  # this slower than the 60s scrape default.
+  interval: 2m
+  scrapeTimeout: 15s
+  module: http_sso
+  prober:
+    url: monitor-blackbox.monitoring.svc:9115
+  targets:
+    staticConfig:
+      static:
+        - https://alerts.powell.place
+        - https://anime.powell.place
+        - https://atuin.powell.place
+        - https://auth.powell.place
+        - https://books.powell.place
+        - https://comics.powell.place
+        - https://dashboards.powell.place
+        - https://dns.powell.place
+        - https://downloads.powell.place
+        - https://hass.powell.place
+        - https://indexers.powell.place
+        - https://library.powell.place
+        - https://metrics.powell.place
+        - https://movies.powell.place
+        - https://music.powell.place
+        - https://ntfy.powell.place
+        - https://obsidian.powell.place
+        - https://proxy.powell.place
+        - https://requests.powell.place
+        - https://storage.powell.place
+        - https://subtitles-anime.powell.place
+        - https://subtitles.powell.place
+        - https://telemetry.powell.place
+        - https://tv.powell.place
+        - https://watch-stats.powell.place
+        - https://watch.powell.place

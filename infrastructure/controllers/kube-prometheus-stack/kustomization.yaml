@@ -10,6 +10,7 @@ labels:
 resources:
   - helm-release.yaml
   - smartctl-exporter.yaml
+  - blackbox-exporter.yaml
 
 configMapGenerator:
   - name: flux-kube-state-metrics-config

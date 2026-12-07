@@ -239,6 +239,11 @@ spec:
         podMonitorNamespaceSelector:
           matchLabels:
             monitored-by: prometheus
+        probeSelectorNilUsesHelmValues: false
+        probeSelector: {}
+        probeNamespaceSelector:
+          matchLabels:
+            monitored-by: prometheus
         # scrapeConfigNamespaceSelector: {}
         # scrapeConfigSelector:
         #   matchLabels:

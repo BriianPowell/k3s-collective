@@ -136,6 +136,27 @@ spec:
           annotations:
             summary: The home WAN is reported offline by Home Assistant
             description: Seen via the UPnP integration (binary_sensor.dmp_wan_online). If this arrived late, the outage has already ended; compare the start time.
+    - name: Endpoints
+      rules:
+        # Probes come from probe-https.yaml and run inside the cluster, so they see Traefik, the
+        # route and the app but not the WAN. Grouped by alertname in Alertmanager, so a Traefik
+        # outage is one email listing every host.
+        - alert: EndpointDown
+          expr: probe_success{job=~".*https-hosts"} == 0
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: '{{ $labels.instance }} has not answered for 10 minutes'
+            description: A timeout, TLS error or 5xx from Traefik. Redirects and 401/403 count as up, so this is the route or app being gone, not a login problem.
+        - alert: EndpointCertificateExpiringSoon
+          expr: (probe_ssl_earliest_cert_expiry{job=~".*https-hosts"} - time()) < 7 * 24 * 3600
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: The certificate served for {{ $labels.instance }} expires in less than 7 days
+            description: This is the certificate Traefik actually serves, so a renewal that did not reach Traefik shows here even when the Certificate object looks fine.
     - name: SMART Storage
       rules:
         # The two critical rules below fire on growth over the last 7d, not on the absolute count. A disk

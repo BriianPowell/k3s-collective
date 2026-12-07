@@ -39,6 +39,7 @@
 | Monitoring            | Service Monitor | Supported                                                                                                                            |
 | --------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Alert Manager         | ✅              | Supported from Helm Chart                                                                                                            |
+| Blackbox exporter     | ✅              | `probe-https.yaml` checks each routed hostname through Traefik (exporter in `infrastructure/controllers/kube-prometheus-stack/blackbox-exporter.yaml`); add a host there with each new IngressRoute |
 | Alloy                 | ✅              | Supported from Helm Chart                                                                                                            |
 | Grafana               | ✅              | Supported from Helm Chart                                                                                                            |
 | Kube State Metrics    | ✅              | Supported from Helm Chart                                                                                                            |

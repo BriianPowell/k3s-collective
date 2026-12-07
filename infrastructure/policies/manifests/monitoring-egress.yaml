@@ -10,6 +10,7 @@
 #   API clients     Prometheus (service discovery), Alloy (pod discovery and log streams),
 #                   kube-state-metrics, the Prometheus operator -> the Kubernetes API
 #   Alertmanager    SMTP submission (smtp.mail.me.com:587)
+#   Blackbox        Traefik's websecure port only (probes of the *.powell.place hostnames)
 #   Grafana         HTTPS: Keycloak through its public name, dashboard downloads, plugin catalogue
 #   Loki, smartctl-exporter, node-exporter: nothing more (node-exporter is hostNetwork, which
 #                   policies do not cover)
@@ -147,6 +148,34 @@ spec:
               - 169.254.0.0/16
       ports:
         - port: 587
+          protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: blackbox-egress
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/component: network-policy
+    app.kubernetes.io/name: prometheus-blackbox-exporter
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prometheus-blackbox-exporter
+  policyTypes:
+    - Egress
+  egress:
+    # The probed *.powell.place names resolve to the Traefik Service inside the cluster (CoreDNS
+    # split-horizon); allow Traefik's websecure container port, as for Grafana. Nothing else.
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - port: 8443
           protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
