@@ -43,7 +43,7 @@
 | Alloy                 | ✅              | Supported from Helm Chart                                                                                                            |
 | Grafana               | ✅              | Supported from Helm Chart                                                                                                            |
 | Kube State Metrics    | ✅              | Supported from Helm Chart                                                                                                            |
-| Loki                  | —               | Logs via Alloy → Loki; Loki metrics via meta-monitoring optional |
+| Loki                  | ✅              | `serviceMonitor-loki.yaml`; logs arrive via Alloy |
 | Node Exporter         | ✅              | Supported from Helm Chart                                                                                                            |
 | Prometheus + Operator | ✅              | Supported from Helm Chart                                                                                                            |
 

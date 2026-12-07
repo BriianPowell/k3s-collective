@@ -1,0 +1,39 @@
+#
+# Reference:
+# https://grafana.com/docs/loki/latest/operations/observability/
+#
+# Loki's own metrics (ingest rate, request latency, streams, flushes) for the Loki dashboard. The
+# Loki chart labels its gateway and headless Services `prometheus.io/service-monitor: "false"`, so
+# the selector skips them (the headless one would be scraped twice). The memberlist Service has no
+# http-metrics port, so it yields no target.
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: loki
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/component: service-monitor
+    app.kubernetes.io/name: loki
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: loki
+      app.kubernetes.io/instance: loki
+    matchExpressions:
+      - key: variant
+        operator: NotIn
+        values:
+          - headless
+      - key: prometheus.io/service-monitor
+        operator: NotIn
+        values:
+          - 'false'
+  namespaceSelector:
+    matchNames:
+      - monitoring
+  endpoints:
+    - interval: 60s
+      scrapeTimeout: 30s
+      port: http-metrics
+      path: /metrics

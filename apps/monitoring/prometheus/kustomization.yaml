@@ -27,6 +27,7 @@ resources:
   - serviceMonitor-hass.yaml
   - serviceMonitor-keycloak.yaml
   - serviceMonitor-lidarr.yaml
+  - serviceMonitor-loki.yaml
   - serviceMonitor-nextcloud.yaml
   - serviceMonitor-ntfy.yaml
   - serviceMonitor-oauth2-proxy-cluster.yaml
