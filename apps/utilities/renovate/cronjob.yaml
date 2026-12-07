@@ -115,6 +115,11 @@ spec:
                 - |
                   RENOVATE_TOKEN=$(cat /token/token)
                   export RENOVATE_TOKEN
+                  # ghcr.io answers an anonymous burst of tag lookups with 429, which aborts the whole
+                  # repo ("external-host-error"). Send the App's installation token (it needs the
+                  # Packages: read permission) and go slowly; wait out Retry-After headers.
+                  RENOVATE_HOST_RULES=$(printf '[{"matchHost":"ghcr.io","username":"x-access-token","password":"%s","concurrentRequestLimit":2,"maxRequestsPerSecond":1,"maxRetryAfter":300}]' "$RENOVATE_TOKEN")
+                  export RENOVATE_HOST_RULES
                   exec renovate
               env:
                 - name: RENOVATE_PLATFORM
@@ -140,10 +145,6 @@ spec:
                 # re-request every tag list.
                 - name: RENOVATE_CACHE_DIR
                   value: /cache
-                # ghcr.io answers an anonymous burst of tag lookups with 429, which aborts the whole
-                # repo ("external-host-error"). Go slowly, and wait out Retry-After headers.
-                - name: RENOVATE_HOST_RULES
-                  value: '[{"matchHost":"ghcr.io","concurrentRequestLimit":2,"maxRequestsPerSecond":1,"maxRetryAfter":300}]'
                 - name: HOME
                   value: /tmp
                 - name: LOG_LEVEL
