@@ -53,8 +53,10 @@ spec:
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
     pkce.code.challenge.method: S256
-    # ES256 trial (second client, after kavita): sign tokens with the realm's ECDSA key. To go back,
-    # set both to RS256 (the operator does not remove attributes it no longer lists).
+    # ES256: hass-oidc-auth only accepts the algorithm in its own config (id_token_signing_alg, default
+    # RS256), so hass-config/includes/auth_oidc.yaml sets id_token_signing_alg: ES256 to match. If one
+    # side is changed alone, sign-in fails with "ID Token received signed with the wrong algorithm".
+    # To go back, set both of these to RS256 and remove that option, and restart Home Assistant.
     access.token.signed.response.alg: ES256
     id.token.signed.response.alg: ES256
     post.logout.redirect.uris: "+"

@@ -18,27 +18,3 @@ spec:
       services:
         - name: grafana
           port: service
-    # The old host only redirects (docs/hostname-migration-plan.md). It cannot serve Grafana: Grafana's
-    # root_url is dashboards, so a login started on this host would return to the other one and fail
-    # with "Missing saved oauth state". Temporary (302) redirect; remove after the cool-down.
-    - match: Host(`grafana.powell.place`)
-      kind: Rule
-      middlewares:
-        - name: grafana-old-host-redirect
-      services:
-        - name: grafana
-          port: service
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: grafana-old-host-redirect
-  namespace: monitoring
-  labels:
-    app.kubernetes.io/component: middleware
-    app.kubernetes.io/name: grafana-old-host-redirect
-spec:
-  redirectRegex:
-    regex: ^https://grafana\.powell\.place/(.*)
-    replacement: https://dashboards.powell.place/${1}
-    permanent: false

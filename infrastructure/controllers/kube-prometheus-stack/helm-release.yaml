@@ -73,11 +73,25 @@ spec:
       serviceMonitor:
         additionalLabels:
           monitored-by: prometheus
+    # k3s runs the apiserver, scheduler, controller-manager and kube-proxy in one process, and every
+    # one of their metrics endpoints (and the kubelet's) serves that process's whole registry. Left
+    # alone, each apiserver_* and etcd_* series is stored once per endpoint, about 70k series each,
+    # roughly 60% of everything Prometheus holds. Keep them from the apiserver job (and the real
+    # etcd from kube-etcd) and drop the copies below. The component jobs keep their own metrics
+    # and `up`, so the *Down alerts still work.
     kubelet:
       enabled: true
       serviceMonitor:
         additionalLabels:
           monitored-by: prometheus
+        # Replaces the chart default for this endpoint, so the default drop is repeated.
+        metricRelabelings:
+          - action: drop
+            sourceLabels: [__name__, le]
+            regex: '(csi_operations|storage_operation_duration)_seconds_bucket;(0.25|2.5|15|25|120|600)(\.0)?'
+          - action: drop
+            sourceLabels: [__name__]
+            regex: '(apiserver|etcd)_.*'
     kubeControllerManager:
       enabled: true
       endpoints: ['10.0.2.10']
@@ -90,6 +104,10 @@ spec:
         https: true
         additionalLabels:
           monitored-by: prometheus
+        metricRelabelings:
+          - action: drop
+            sourceLabels: [__name__]
+            regex: '(apiserver|etcd)_.*'
     coreDns:
       enabled: true
       serviceMonitor:
@@ -122,6 +140,10 @@ spec:
         https: true
         additionalLabels:
           monitored-by: prometheus
+        metricRelabelings:
+          - action: drop
+            sourceLabels: [__name__]
+            regex: '(apiserver|etcd)_.*'
     kubeProxy:
       enabled: true
       endpoints: ['10.0.2.10']
@@ -132,6 +154,10 @@ spec:
       serviceMonitor:
         additionalLabels:
           monitored-by: prometheus
+        metricRelabelings:
+          - action: drop
+            sourceLabels: [__name__]
+            regex: '(apiserver|etcd)_.*'
     prometheus-node-exporter:
       namespaceOverride: monitoring
       resources:

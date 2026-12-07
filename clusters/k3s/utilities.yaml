@@ -9,6 +9,14 @@ spec:
   timeout: 5m0s
   retryInterval: 2m0s
   prune: true
+  # local-path volumes bind only when a pod first uses them. Renovate's cache claim is used by a
+  # nightly CronJob, so it stays Pending until 03:00 and the default check would fail the whole
+  # Kustomization. Treat Pending as healthy; Lost is still a failure.
+  healthCheckExprs:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      current: "status.phase in ['Bound', 'Pending']"
+      failed: "status.phase == 'Lost'"
   dependsOn:
     - name: infra-configs
   sourceRef:

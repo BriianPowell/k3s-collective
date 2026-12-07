@@ -47,16 +47,12 @@ spec:
   # Tokens carry only the roles this client needs, not everything the user has.
   fullScopeAllowed: false
   clientAuthenticatorType: client-secret
-  # Rename kavita -> books (docs/hostname-migration-plan.md): both hosts are listed during the
-  # cool-down; drop the kavita ones afterwards.
   webUrl: https://books.powell.place
   adminUrl: https://books.powell.place
   redirectUris:
     - https://books.powell.place/signin-oidc
-    - https://kavita.powell.place/signin-oidc
   webOrigins:
     - https://books.powell.place
-    - https://kavita.powell.place
   attributes:
     backchannel.logout.session.required: "true"
     backchannel.logout.revoke.offline.tokens: "false"
@@ -67,8 +63,7 @@ spec:
     # (the operator does not remove attributes it no longer lists).
     access.token.signed.response.alg: ES256
     id.token.signed.response.alg: ES256
-    # Several URIs are separated by ## in this attribute.
-    post.logout.redirect.uris: https://books.powell.place/signout-callback-oidc##https://kavita.powell.place/signout-callback-oidc
+    post.logout.redirect.uris: https://books.powell.place/signout-callback-oidc
     realm_client: "false"
   defaultClientScopes:
     - web-origins

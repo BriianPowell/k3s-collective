@@ -144,15 +144,16 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | Sonarr (TV) | `tv` | Done, old host removed |
 | Radarr | `movies` | Done, old host removed |
 | Lidarr | `music` | Done, old host removed |
-| Plex | `watch` | Live, old host still active |
-| Tautulli | `watch-stats` | Live, old host still active |
+| Plex | `watch` | Done, old host removed (route and `ADVERTISE_IP`) |
+| Tautulli | `watch-stats` | Done, old host removed |
 | Prometheus | `metrics` | Done, old host removed |
 | Alertmanager | `alerts` | Done, old host removed |
 | Alloy | `telemetry` | Done, old host removed |
 | Traefik dashboard | `proxy` | Done, old host removed |
 | AdGuard Home | `dns` | Done, old host removed |
-| Grafana | `dashboards` | Done, old host redirects to the new one (remove the redirect after a cool-down) |
-| Kavita | `books` | Live, old host still active (Keycloak client and route accept both hosts) |
+| Grafana | `dashboards` | Done, old host and redirect removed |
+| Kavita | `books` | Done, old host and old Keycloak URIs removed |
+| Nextcloud | `storage` | Done in git (route and Keycloak URIs). Live `trusted_domains` entry for `nextcloud` removed by hand with `occ` after the push |
 
 ## Rollback safety net
 

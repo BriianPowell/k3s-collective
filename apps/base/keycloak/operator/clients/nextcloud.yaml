@@ -52,7 +52,6 @@ spec:
   adminUrl: https://storage.powell.place
   redirectUris:
     - https://storage.powell.place/apps/oidc_login/oidc
-    - https://nextcloud.powell.place/apps/oidc_login/oidc
   webOrigins: []
   attributes:
     backchannel.logout.session.required: "true"
@@ -60,7 +59,7 @@ spec:
     display.on.consent.screen: "false"
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
-    post.logout.redirect.uris: https://storage.powell.place/apps/oidc_login/oidc##https://nextcloud.powell.place/apps/oidc_login/oidc
+    post.logout.redirect.uris: https://storage.powell.place/apps/oidc_login/oidc
     realm_client: "false"
   # Client roles that groups.yaml hands out; they reach Nextcloud in the "groups" claim.
   clientRolesV2:

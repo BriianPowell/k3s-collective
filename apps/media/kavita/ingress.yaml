@@ -13,7 +13,7 @@ spec:
     - kind: Rule
       # `books` is the new functional name (docs/hostname-migration-plan.md). The old host stays for a
       # cool-down; remove it in a follow-up.
-      match: Host(`books.powell.place`) || Host(`kavita.powell.place`)
+      match: Host(`books.powell.place`)
       middlewares:
         - name: security
           namespace: kube-system

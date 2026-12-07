@@ -1,5 +1,4 @@
-# Plex at watch.powell.place (public, 443); plex.powell.place stays as a second host during the
-# rename cool-down (docs/hostname-migration-plan.md). Routes, highest priority first:
+# Plex at watch.powell.place (public, 443). Routes, highest priority first:
 #
 # 0. Two tokenless GET paths that clients cannot send a token on go straight to Plex: exactly
 #    /identity, and the playlist/segment URLs of a transcode session; see below.
@@ -73,7 +72,7 @@ spec:
     - kind: Rule
       priority: 300
       match: >-
-        (Host(`watch.powell.place`) || Host(`plex.powell.place`)) && Method(`GET`)
+        Host(`watch.powell.place`) && Method(`GET`)
         && (Path(`/identity`)
         || PathRegexp(`^/video/:/transcode/universal/session/[0-9A-Za-z-]{16,64}/(base|[0-9]{1,4})/[0-9A-Za-z_-]+(\.[0-9A-Za-z_-]+)?$`))
       middlewares:
@@ -85,7 +84,7 @@ spec:
     - kind: Rule
       priority: 200
       match: >-
-        (Host(`watch.powell.place`) || Host(`plex.powell.place`))
+        Host(`watch.powell.place`)
         && (HeaderRegexp(`X-Plex-Token`, `.+`) || QueryRegexp(`X-Plex-Token`, `.+`))
         && !PathRegexp(`(?i)player|\.\.|%|;|//|\\`)
       middlewares:
@@ -96,7 +95,7 @@ spec:
           port: pms
     - kind: Rule
       priority: 100
-      match: (Host(`watch.powell.place`) || Host(`plex.powell.place`))
+      match: Host(`watch.powell.place`)
       middlewares:
         - name: oauth2-proxy-media
           namespace: kube-system

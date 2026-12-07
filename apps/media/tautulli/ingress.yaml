@@ -13,7 +13,7 @@ spec:
     - kind: Rule
       # `watch-stats` is the new functional name (docs/hostname-migration-plan.md). The old host stays
       # for a cool-down; remove it in a follow-up.
-      match: Host(`watch-stats.powell.place`) || Host(`tautulli.powell.place`)
+      match: Host(`watch-stats.powell.place`)
       middlewares:
         # Keycloak SSO (realm role media-admin) in front of the app's own login.
         - name: oauth2-proxy-media
