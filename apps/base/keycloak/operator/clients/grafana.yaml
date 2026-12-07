@@ -60,6 +60,11 @@ spec:
     # Empty clears the client's own theme, so the realm's login theme (powell) applies.
     login_theme: ""
     oauth2.device.authorization.grant.enabled: "false"
+    # ES256 trial (third client): sign tokens with the realm's ECDSA key. Grafana sets no jwk_set_url, so
+    # it does not verify the signature itself and reads roles from the userinfo endpoint. To go back, set
+    # both to RS256 (the operator does not remove attributes it no longer lists).
+    access.token.signed.response.alg: ES256
+    id.token.signed.response.alg: ES256
     oidc.ciba.grant.enabled: "false"
     post.logout.redirect.uris: https://dashboards.powell.place/login
     realm_client: "false"

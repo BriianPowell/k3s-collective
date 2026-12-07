@@ -193,8 +193,9 @@ spec:
         enabled: true
         minAvailable: 1
       prometheusSpec:
-        # Monitoring id 1510 instead of the chart's 1000:2000; see docs/uids.md. Its data is an
-        # emptyDir, so fsGroup alone makes it writable.
+        # Monitoring id 1510 instead of the chart's 1000:2000; see docs/uids.md. fsGroup does
+        # nothing on a local-path volume, so the directory must be writable by this uid
+        # (local-path creates it world-writable).
         securityContext:
           runAsNonRoot: true
           runAsUser: 1510
@@ -206,6 +207,17 @@ spec:
         scrapeTimeout: '10s'
         evaluationInterval: '60s'
         retention: 7d
+        # Without a volume every restart wipes all metrics (and the 7d windows the SMART alerts
+        # use). About 150k series at 60s is ~0.3 GB/day, so 7d is 2-3 GB. local-path does not
+        # enforce the claim size, so retentionSize is what keeps this off the node's root disk.
+        retentionSize: 4GB
+        storageSpec:
+          volumeClaimTemplate:
+            spec:
+              accessModes: [ReadWriteOnce]
+              resources:
+                requests:
+                  storage: 5Gi
         externalUrl: https://metrics.powell.place
         alertingEndpoints:
           - name: alertmanager-operated
