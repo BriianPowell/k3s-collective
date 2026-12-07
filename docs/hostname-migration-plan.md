@@ -62,10 +62,10 @@ as its ingress, or the app will break even though DNS/TLS still resolve.
 | `alertmanager.powell.place` | `apps/monitoring/alert-manager/deployment.yaml:11` (`externalUrl`) | Same as above, for Alertmanager |
 | `ntfy.powell.place` | `apps/utilities/ntfy/deployment.yaml:71` | ntfy's `NTFY_BASE_URL` — push links/QR codes break |
 | `grafana.powell.place` | `apps/monitoring/grafana/helm-release.yaml:220` (`root_url`) | OAuth callback + asset URLs break |
-| `keycloak.powell.place` | `apps/monitoring/grafana/helm-release.yaml:225` (commented `signout_redirect_url`) | Cosmetic (already commented out), but update if uncommented later |
+| `auth.powell.place` | `apps/monitoring/grafana/helm-release.yaml` (`signout_redirect_url`) | Already `auth` (Keycloak was renamed earlier); nothing to change |
 | `nextcloud.powell.place` | `apps/base/nextcloud/deployment.yaml:123` (`OVERWRITEHOST`) | Nextcloud generates broken absolute URLs (shares, previews, CalDAV/CardDAV) |
 | `oauth-media.powell.place`, `oauth-cluster.powell.place` | `apps/base/oauth2-proxy/deployment*.yaml` (`--redirect-url`) and the Keycloak client's redirect URIs | oauth2-proxy's OAuth callback breaks — **this would lock everyone out of every SSO-protected app**. Keep these hosts. |
-| `keycloak.powell.place` | `apps/base/oauth2-proxy/deployment*.yaml` (`--oidc-issuer-url`) | oauth2-proxy can't reach the OIDC issuer, SSO login breaks cluster-wide |
+| `auth.powell.place` | `apps/base/oauth2-proxy/deployment*.yaml` (`--oidc-issuer-url`) | oauth2-proxy can't reach the OIDC issuer, SSO login breaks cluster-wide |
 | `*.powell.place` (cookie domain) | `apps/base/oauth2-proxy/deployment*.yaml` (`--cookie-domain`, `--whitelist-domain`) | The session cookie must cover every protected host; keep it apex-wide |
 | Servarr `AllowedHosts` | `<APP>__SERVER__ALLOWEDHOSTS` env in each arr app's `deployment.yaml` (Radarr, Sonarr x2, Lidarr, Prowlarr) | The renamed public host is rejected by the app itself; add the new name to the list in the same change as the ingress |
 | `kavita.powell.place` | `apps/base/keycloak/operator/clients/kavita.yaml` (`webUrl`, `adminUrl`, redirect URIs, post-logout URI) | Kavita OIDC login breaks. These clients are in git, unlike the note below suggests; add the new host alongside the old one |
@@ -153,7 +153,7 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | AdGuard Home | `dns` | Done, old host removed |
 | Grafana | `dashboards` | Done, old host and redirect removed |
 | Kavita | `books` | Done, old host and old Keycloak URIs removed |
-| Nextcloud | `storage` | Done in git (route and Keycloak URIs). Live `trusted_domains` entry for `nextcloud` removed by hand with `occ` after the push |
+| Nextcloud | `storage` | Done in git (route and Keycloak URIs). Live `trusted_domains` entry for `nextcloud` also removed with `occ` |
 
 ## Rollback safety net
 
