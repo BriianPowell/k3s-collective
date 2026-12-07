@@ -9,6 +9,11 @@ name: ci
 on:
   pull_request:
     branches: [main]
+  # Renovate branch-automerges minor and patch updates straight to main without opening a PR, so it
+  # needs this check to run on the bare branch; with no status it waits forever ("pending"). The
+  # flate-diff job is PR-only and skips itself on these pushes.
+  push:
+    branches: ['renovate/**']
 
 # Read-only and no secrets: this runs untrusted PR content (never use pull_request_target here).
 permissions:
