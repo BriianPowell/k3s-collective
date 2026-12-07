@@ -48,8 +48,8 @@ spec:
   # Tokens carry only the roles this client needs, not everything the user has.
   fullScopeAllowed: false
   clientAuthenticatorType: client-secret
-  webUrl: https://nextcloud.powell.place
-  adminUrl: https://nextcloud.powell.place
+  webUrl: https://storage.powell.place
+  adminUrl: https://storage.powell.place
   redirectUris:
     - https://storage.powell.place/apps/oidc_login/oidc
     - https://nextcloud.powell.place/apps/oidc_login/oidc

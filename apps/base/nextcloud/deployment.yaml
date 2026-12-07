@@ -131,11 +131,11 @@ spec:
             - name: TRUSTED_PROXIES
               value: 10.42.0.0/16
             - name: OVERWRITEHOST
-              value: nextcloud.powell.place
+              value: storage.powell.place
             - name: OVERWRITEPROTOCOL
               value: https
             - name: OVERWRITECLIURL
-              value: https://nextcloud.powell.place
+              value: https://storage.powell.place
           ports:
             - name: http
               containerPort: 80

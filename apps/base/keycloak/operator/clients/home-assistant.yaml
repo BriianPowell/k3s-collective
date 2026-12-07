@@ -53,6 +53,10 @@ spec:
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
     pkce.code.challenge.method: S256
+    # ES256 trial (second client, after kavita): sign tokens with the realm's ECDSA key. To go back,
+    # set both to RS256 (the operator does not remove attributes it no longer lists).
+    access.token.signed.response.alg: ES256
+    id.token.signed.response.alg: ES256
     post.logout.redirect.uris: "+"
     realm_client: "false"
     use.refresh.tokens: "true"
