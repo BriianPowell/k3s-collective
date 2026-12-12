@@ -47,7 +47,7 @@ spec:
         kubernetes.io/hostname: abaddon
       containers:
         - name: atuin
-          image: ghcr.io/atuinsh/atuin:18.25.1@sha256:8049083e74727566e314ca5de07f4d9db6f7baf357035b3adb23cbe23bcc2926
+          image: ghcr.io/atuinsh/atuin:18.28.0@sha256:a48cb1a4821244db2e6c5dd05016acacc95fa0a0f2a4c0083c6e879bee28d80a
           imagePullPolicy: Always
           # The image's own user is 1000, which is the nodes' admin login, so run as the utilities id
           # instead (see docs/uids.md). /config is only the server's config directory: the old
