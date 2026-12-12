@@ -184,6 +184,8 @@ spec:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/k3s/dashboard.json'
         keycloak:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/keycloak/dashboard.json'
+        loki:
+          url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/loki/dashboard.json'
         nextcloud:
           url: 'https://raw.githubusercontent.com/BriianPowell/grafana-dashboards/main/dashboards/system/nextcloud/dashboard.json'
         node-exporter:

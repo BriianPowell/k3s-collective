@@ -4,7 +4,9 @@
 # Behaviour (which files, which packages) is in /renovate.json at the repo root. It also runs on
 # grafana-dashboards and hass-config (GitHub Actions and pre-commit pins), each with its own
 # renovate.json; the GitHub App must be installed on every repo listed below. It also runs on
-# powell-place (npm and GitHub Actions), which has its own renovate.json too.
+# powell-place (npm and GitHub Actions), which has its own renovate.json too. fantasy-command-center
+# (npm, uv, Actions), on-air (Go modules, Actions, pre-commit) and campsite-reservation-finder
+# (pip, Actions, pre-commit) are the same: their renovate.json only ever opens pull requests.
 #
 # Auth is a GitHub App. Renovate needs an installation token, which expires after an hour, so an
 # init container mints a fresh one for each run from the App's private key (openssl + curl, no
@@ -24,7 +26,9 @@ metadata:
     app.kubernetes.io/component: cronjob
     app.kubernetes.io/name: renovate
 spec:
-  schedule: '0 3 * * *'
+  # 02:00, 08:00 and 14:00 Pacific: nothing starts between 18:00 and 02:00. A run (with its retries)
+  # takes well under an hour, so the 14:00 run is done long before 18:00.
+  schedule: '0 2,8,14 * * *'
   timeZone: America/Los_Angeles
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
@@ -69,7 +73,7 @@ spec:
                   resp=$(curl -fsS -X POST \
                     -H "Authorization: Bearer ${header}.${payload}.${sig}" \
                     -H "Accept: application/vnd.github+json" \
-                    -d '{"repositories":["k3s-collective","grafana-dashboards","hass-config","powell-place"]}' \
+                    -d '{"repositories":["k3s-collective","grafana-dashboards","hass-config","powell-place","fantasy-command-center","on-air","campsite-reservation-finder"]}' \
                     "https://api.github.com/app/installations/${INSTALLATION_ID}/access_tokens")
                   token=$(printf '%s' "$resp" | sed -n 's/.*"token": *"\([^"]*\)".*/\1/p')
                   [ -n "$token" ] || { echo "no installation token in the response" >&2; exit 1; }
@@ -115,17 +119,30 @@ spec:
                 - |
                   RENOVATE_TOKEN=$(cat /token/token)
                   export RENOVATE_TOKEN
-                  # ghcr.io answers an anonymous burst of tag lookups with 429, which aborts the whole
-                  # repo ("external-host-error"). Send the App's installation token (it needs the
-                  # Packages: read permission) and go slowly; wait out Retry-After headers.
-                  RENOVATE_HOST_RULES=$(printf '[{"matchHost":"ghcr.io","username":"x-access-token","password":"%s","concurrentRequestLimit":2,"maxRequestsPerSecond":1,"maxRetryAfter":300}]' "$RENOVATE_TOKEN")
-                  export RENOVATE_HOST_RULES
-                  exec renovate
+                  # ghcr.io answers a burst of tag lookups with 429 on an anonymous auth probe (Renovate
+                  # sends it with no credentials, so no token helps), and Renovate then abandons that
+                  # repo ("Host error"). Each attempt caches what it fetched, so rerunning only the
+                  # repos that failed gets further every time.
+                  log=/tmp/renovate-run.log
+                  attempt=1
+                  while :; do
+                    renovate 2>&1 | tee "$log"
+                    failed=$(sed -n 's/.*Host error (repository=\([^)]*\)).*/\1/p' "$log" | sort -u | paste -sd, -)
+                    [ -n "$failed" ] || exit 0
+                    if [ "$attempt" -ge 4 ]; then
+                      echo "giving up after $attempt attempts; still failing: $failed" >&2
+                      exit 1
+                    fi
+                    attempt=$((attempt + 1))
+                    echo "host error on $failed; retrying in 5 minutes (attempt $attempt)"
+                    sleep 300
+                    export RENOVATE_REPOSITORIES="$failed"
+                  done
               env:
                 - name: RENOVATE_PLATFORM
                   value: github
                 - name: RENOVATE_REPOSITORIES
-                  value: BriianPowell/k3s-collective,BriianPowell/grafana-dashboards,BriianPowell/hass-config,BriianPowell/powell-place
+                  value: BriianPowell/k3s-collective,BriianPowell/grafana-dashboards,BriianPowell/hass-config,BriianPowell/powell-place,BriianPowell/fantasy-command-center,BriianPowell/on-air,BriianPowell/campsite-reservation-finder
                 # Each repo carries its own renovate.json; do not open onboarding PRs.
                 - name: RENOVATE_ONBOARDING
                   value: 'false'
@@ -145,6 +162,15 @@ spec:
                 # re-request every tag list.
                 - name: RENOVATE_CACHE_DIR
                   value: /cache
+                # Docker tag lists are cached for only 30 minutes by default, so every run refetches
+                # every one. Keep them for 13 hours (longer than the 12-hour gap from 14:00 to 02:00):
+                # the 08:00 and 14:00 runs are nearly all cache hits, the 02:00 run refreshes, and a new
+                # release shows up within about half a day.
+                - name: RENOVATE_CACHE_TTL_OVERRIDE
+                  value: '{"datasource-docker-tags":780}'
+                # Go slowly towards ghcr.io; wait out Retry-After headers.
+                - name: RENOVATE_HOST_RULES
+                  value: '[{"matchHost":"ghcr.io","concurrentRequestLimit":2,"maxRequestsPerSecond":1,"maxRetryAfter":300}]'
                 - name: HOME
                   value: /tmp
                 - name: LOG_LEVEL

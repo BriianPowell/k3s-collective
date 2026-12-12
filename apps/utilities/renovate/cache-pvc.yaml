@@ -1,5 +1,5 @@
 #
-# Renovate's package cache (registry tag lists, chart indexes), kept between nightly runs so most
+# Renovate's package cache (registry tag lists, chart indexes), kept between runs so most
 # lookups are answered locally. Without it every run re-requests every tag list from ghcr.io, which
 # answers 429 and aborts the repo. Safe to delete: the next run just starts cold.
 # The CronJob uses concurrencyPolicy Forbid, so one ReadWriteOnce claim is enough.
