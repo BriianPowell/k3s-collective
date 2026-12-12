@@ -59,6 +59,10 @@ spec:
     display.on.consent.screen: "false"
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
+    # Stays on RS256: the oidc_login app (jumbojett OpenIDConnectClient 3.3.4) only verifies RS256/384/512
+    # signatures, so ES256 tokens would fail. Recheck after an oidc_login upgrade.
+    access.token.signed.response.alg: RS256
+    id.token.signed.response.alg: RS256
     post.logout.redirect.uris: https://storage.powell.place/apps/oidc_login/oidc
     realm_client: "false"
   # Client roles that groups.yaml hands out; they reach Nextcloud in the "groups" claim.

@@ -65,6 +65,10 @@ spec:
     pkce.code.challenge.method: S256
     oauth2.device.authorization.grant.enabled: "false"
     oidc.ciba.grant.enabled: "false"
+    # ES256 trial (last client): the realm's ECDSA key signs tokens. If sign-in fails with a signing
+    # algorithm error, set both back to RS256 (the operator does not remove attributes it stops listing).
+    access.token.signed.response.alg: ES256
+    id.token.signed.response.alg: ES256
     post.logout.redirect.uris: "+"
     realm_client: "false"
     use.jwks.url: "false"
