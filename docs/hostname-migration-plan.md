@@ -39,7 +39,7 @@ have the old hostname hardcoded somewhere *other* than their own
 | Infra | AdGuard Home | `guard` | Done, old host removed | `apps/base/adguard/ingress.yaml` |
 | Infra | Keycloak | `auth` | *(already renamed to `auth`; keep, no further change)* | `apps/base/keycloak/ingress.yaml` |
 | Infra | Alloy | `alloy` | Done, old host removed | `apps/monitoring/alloy/ingress.yaml` |
-| Infra | Atuin | `atuin` | `history` | `apps/utilities/atuin/ingress.yaml` |
+| Infra | Atuin | `atuin` | `shell` | `apps/utilities/atuin/ingress.yaml` |
 | Infra | ntfy | `ntfy` | *(no rename; decided 2026-12-05)* | `apps/utilities/ntfy/ingress.yaml` |
 | Infra | Nextcloud | `nextcloud` | `storage` | `apps/base/nextcloud/ingress.yaml` |
 | Infra | Home Assistant | `hass` | *(no rename: `home` is reserved for a future homepage dashboard)* | `apps/base/homeassistant/ingress.yaml` |
@@ -123,7 +123,7 @@ Do these last, one at a time, with a rollback plan (see below):
   `externalUrl`/ingress)
 - AdGuard → `dns` (verify this isn't also how you access router-adjacent
   admin during an incident — keep the old host as a fallback longer here)
-- Atuin → `history` (update ingress **and** `nix-config`, then rebuild/switch
+- Atuin → `shell` (update ingress **and** `nix-config`, then rebuild/switch
   every machine before removing the old host)
 - Keycloak is already `auth` and stays, and oauth2-proxy keeps the `oauth-*` hosts. The
   originally planned `identity` rename (with an `--oidc-issuer-url` change) is dropped.
@@ -153,6 +153,7 @@ a follow-up removes the old match (and the old name in `ALLOWEDHOSTS`).
 | AdGuard Home | `dns` | Done, old host removed |
 | Grafana | `dashboards` | Done, old host and redirect removed |
 | Kavita | `books` | Done, old host and old Keycloak URIs removed |
+| Atuin | `shell` | Done, old host removed; `sync_address` in `nix-config` rebuilt on every machine |
 | Nextcloud | `storage` | Done in git (route and Keycloak URIs). Live `trusted_domains` entry for `nextcloud` also removed with `occ` |
 
 ## Rollback safety net

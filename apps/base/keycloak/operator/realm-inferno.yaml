@@ -146,8 +146,11 @@ spec:
     eventsEnabled: true
     adminEventsEnabled: true
     adminEventsDetailsEnabled: true
+    # micrometer-user-event-metrics turns the events below into counters (needs the
+    # user-event-metrics feature in deployment.yaml; harmless but inert without it).
     eventsListeners:
       - jboss-logging
+      - micrometer-user-event-metrics
     # Only security-relevant event types, so the log stays readable.
     enabledEventTypes:
       - LOGIN

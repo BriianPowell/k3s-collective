@@ -141,6 +141,16 @@ spec:
               value: 'true'
             - name: KC_METRICS_ENABLED
               value: 'true'
+            # Login, logout and error counters (keycloak_user_events_total) for the dashboard and a
+            # failed-login alert. The feature is supported but off by default, and each realm must
+            # also list the micrometer-user-event-metrics event listener (operator/realm-*.yaml).
+            # Tags are realm and client only; adding idp or per-user tags raises the series count.
+            - name: KC_FEATURES
+              value: user-event-metrics
+            - name: KC_EVENT_METRICS_USER_ENABLED
+              value: 'true'
+            - name: KC_EVENT_METRICS_USER_TAGS
+              value: realm,clientId
           ports:
             - name: jgroups
               containerPort: 7600
