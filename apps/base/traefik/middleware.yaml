@@ -20,6 +20,22 @@ spec:
       crowdsecLapiTLSCertificateBouncerFile: /etc/traefik/crowdsec-certs/tls.crt
       crowdsecLapiTLSCertificateBouncerKeyFile: /etc/traefik/crowdsec-certs/tls.key
 ---
+# HSTS for every host, attached to the websecure entrypoint (infrastructure/controllers/traefik.yaml).
+# One year, subdomains included, no preload. Routes that also use the "security" middleware overwrite it
+# with their own value (6 months), which still qualifies for SSL Labs A+ (needs >= 6 months).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: hsts
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/component: middleware
+    app.kubernetes.io/name: hsts
+spec:
+  headers:
+    stsSeconds: 31536000
+    stsIncludeSubdomains: true
+---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
