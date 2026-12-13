@@ -257,22 +257,142 @@ data:
   custom.js: |
     // intentionally empty
   custom.css: |
-    /* Ember accent on a dark, warm background, to match the Keycloak login theme. */
-    body {
-      background: radial-gradient(ellipse at 50% -10%, #3a1a0c 0%, #14100e 55%, #0b0908 100%) fixed !important;
+    /*
+     * Windows 98 look, matching the Keycloak login theme (apps/base/keycloak/theme/tokens.css and
+     * win98.css): same night-desktop palette, same bevels, same bundled Windows 95 font. The font and
+     * wallpaper are files in the homepage-assets ConfigMap, served by Homepage from /images.
+     * Class names are Homepage's own (services-group, service-group-name, service-card, ...); check
+     * them after a Homepage upgrade.
+     */
+    @font-face {
+      font-family: 'Windows 95';
+      src: url('/images/w-95-sans-serif.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
     }
-    #page_container, .bg-theme-50, .dark\:bg-theme-950 {
+
+    :root {
+      --chrome-face: #c0c0c0;
+      --chrome-highlight: #ffffff;
+      --chrome-shadow: #808080;
+      --chrome-dark: #000000;
+      --chrome-title-start: #000080;
+      --chrome-title-end: #1084d0;
+      --content-panel: #bdbab2;
+      --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+    }
+
+    * {
+      font-family: var(--font-win95) !important;
+      -webkit-font-smoothing: none;
+      border-radius: 0 !important;
+    }
+
+    /* Desktop: dimmed wallpaper on a dark teal, like the login page in dark mode. */
+    html, body {
+      background: #06191f !important;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url('/images/wallpaper.webp') center / cover no-repeat;
+      filter: brightness(0.48) saturate(0.78);
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(0, 0, 32, 0.34);
+      pointer-events: none;
+    }
+    #__next, #__next > div, #page_wrapper, #page_container, #inner_wrapper, #inner_wrapper_tabs,
+    [class*='bg-theme-50'], [class*='bg-theme-900'], [class*='bg-theme-950'] {
       background: transparent !important;
     }
-    .service-card, .information-widget-greeting, .information-widget-datetime {
-      border: 1px solid rgba(255, 106, 31, 0.18);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+
+    /* Each group is a window: raised frame, navy title bar. */
+    .services-group > div {
+      background: var(--chrome-face);
+      border: 2px solid;
+      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px #dfdfdf;
+      padding: 3px;
+    }
+    .service-group-name {
+      display: flex !important;
+      align-items: center;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0 0 4px !important;
+      padding: 2px 4px 2px 6px;
+      background: linear-gradient(90deg, var(--chrome-title-start), var(--chrome-title-end));
+      color: #fff !important;
+      font-size: 0.95rem !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.04em;
+      text-shadow: none;
+    }
+    .service-group-name::after {
+      content: 'x';
+      margin-left: auto;
+      width: 16px;
+      height: 14px;
+      line-height: 12px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #000;
+      background: var(--chrome-face);
+      border: 1px solid;
+      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+      box-shadow: inset -1px -1px var(--chrome-shadow);
+    }
+
+    /* Cards are raised buttons; pressing one sinks it. */
+    .service-card {
+      background: var(--chrome-face) !important;
+      border: 2px solid !important;
+      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
+      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px #dfdfdf !important;
+      transform: none !important;
+    }
+    .service-card:active {
+      border-color: var(--chrome-dark) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-dark) !important;
+      box-shadow: inset 1px 1px var(--chrome-shadow) !important;
     }
     .service-card:hover {
-      border-color: rgba(255, 106, 31, 0.7);
-      transform: translateY(-1px);
+      background: #d4d0c8 !important;
     }
-    .service-group-name, #information-widgets {
-      color: #ff8a4c !important;
-      letter-spacing: 0.04em;
+    .service-card, .service-card * {
+      color: #000 !important;
+      text-shadow: none !important;
+    }
+    .service-description {
+      color: #404040 !important;
+    }
+    .service-card img, .service-card svg {
+      image-rendering: pixelated;
+    }
+
+    /* Live stat cells: sunken white fields, like text boxes. */
+    .service-card [class*='bg-theme'], .service-card .service-container > * > * {
+      background: #fff !important;
+    }
+    .service-card .service-container [class*='bg-theme'] {
+      border: 1px solid;
+      border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+    }
+
+    /* Header widgets: status-bar panels. */
+    .information-widget-greeting, .information-widget-datetime, #information-widgets > div > div {
+      background: var(--chrome-face) !important;
+      border: 2px solid !important;
+      border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow) !important;
+      box-shadow: none !important;
+    }
+    .information-widget-greeting *, .information-widget-datetime *, #information-widgets * {
+      color: #000 !important;
     }

@@ -109,6 +109,10 @@ spec:
             - name: config
               mountPath: /app/config
               readOnly: true
+            # Font and wallpaper for custom.css, served at /images by Homepage.
+            - name: assets
+              mountPath: /app/public/images
+              readOnly: true
             # Next.js writes its render cache here.
             - name: next-cache
               mountPath: /app/.next/cache
@@ -116,6 +120,9 @@ spec:
         - name: config
           configMap:
             name: homepage-config
+        - name: assets
+          configMap:
+            name: homepage-assets
         - name: next-cache
           emptyDir:
             sizeLimit: 256Mi

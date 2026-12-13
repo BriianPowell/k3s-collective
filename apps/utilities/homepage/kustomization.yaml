@@ -7,6 +7,14 @@ labels:
     includeSelectors: true
     includeTemplates: true
 
+# The font and wallpaper for custom.css. Binary files, so they live in their own ConfigMap (the name
+# gets a content hash, so the pod restarts when either changes).
+configMapGenerator:
+  - name: homepage-assets
+    files:
+      - assets/w-95-sans-serif.woff2
+      - assets/wallpaper.webp
+
 resources:
   - configmap.yaml
   - deployment.yaml
