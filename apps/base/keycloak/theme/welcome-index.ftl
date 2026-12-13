@@ -8,6 +8,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
+    <#-- Same lock the login pages get from theme.properties (meta=darkreader-lock==true): the page
+         has its own palette, so Dark Reader must not recolour it. -->
+    <meta name="darkreader-lock" content="true">
     <meta name="robots" content="noindex">
     <title>Powell's Place</title>
     <link rel="icon" type="image/png" href="${baseUrl}${resourcesPath}/img/favicon.png">
