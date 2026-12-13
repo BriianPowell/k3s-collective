@@ -38,8 +38,9 @@ uid and gid are the same number in every row.
 | 1514 | (unused) | Was the Renovate CronJob. Renovate now runs as its image's own uid 12021, because tool installs write to `/opt/containerbase`. |
 | 1515 | obsidian-sync | CouchDB for Obsidian LiveSync (data directory on sheol `/mnt/moriyya/obsidian-sync` owned by it) |
 | 1516 | ntfy | ntfy server (volume `/data/ntfy` on abaddon, handed over by `fsGroup`; it is a static `local` volume) |
+| 1517 | homepage | gethomepage dashboard (config comes from a ConfigMap; no volume) |
 
-Next free id: 1517. Add a row here in the same change that uses the number.
+Next free id: 1518. Add a row here in the same change that uses the number.
 
 ## Changing an app's id
 

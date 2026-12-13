@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: homepage
+  labels:
+    # The homepage runs as a fixed non-root id with no privileges, so it passes `restricted`.
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    app.kubernetes.io/component: homepage
+    monitored-by: prometheus
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: default
+  namespace: homepage
+automountServiceAccountToken: false

@@ -9,6 +9,7 @@ resources:
   - crowdsec.yaml
   - flux-system.yaml
   - homeassistant.yaml
+  - homepage.yaml
   - keycloak.yaml
   - kube-system.yaml
   - media.yaml

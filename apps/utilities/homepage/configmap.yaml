@@ -1,0 +1,188 @@
+#
+# Reference:
+# https://gethomepage.dev/configs/
+# https://gethomepage.dev/configs/services/
+# https://gethomepage.dev/configs/settings/
+#
+# Links only. Widgets need API keys and egress; add them later through a OnePasswordItem and an
+# egress rule in infrastructure/policies/manifests/homepage-network.yaml.
+# Icons are dashboard-icons names, loaded by the browser; a missing name just shows no icon.
+#
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-config
+  namespace: homepage
+  labels:
+    app.kubernetes.io/component: config
+    app.kubernetes.io/name: homepage
+data:
+  settings.yaml: |
+    title: powell.place
+    theme: dark
+    color: stone
+    headerStyle: boxed
+    hideVersion: true
+    disableUpdateCheck: true
+    statusStyle: dot
+    target: _self
+    useEqualHeights: true
+    layout:
+      Watch and read:
+        style: row
+        columns: 3
+      Manage media:
+        style: row
+        columns: 4
+      Cluster:
+        style: row
+        columns: 4
+  widgets.yaml: |
+    - greeting:
+        text_size: xl
+        text: powell.place
+    - datetime:
+        text_size: l
+        format:
+          dateStyle: long
+          timeStyle: short
+          hour12: true
+  bookmarks.yaml: |
+    []
+  services.yaml: |
+    - Watch and read:
+        - Plex:
+            icon: plex.png
+            href: https://watch.powell.place
+            description: Movies, shows and music
+        - Requests:
+            icon: overseerr.png
+            href: https://requests.powell.place
+            description: Ask for something new
+        - Books:
+            icon: kavita.png
+            href: https://books.powell.place
+            description: Comics, manga and ebooks
+        - Library:
+            icon: lazylibrarian.png
+            href: https://library.powell.place
+            description: Book wishlist
+        - Storage:
+            icon: nextcloud.png
+            href: https://storage.powell.place
+            description: Files, calendar and contacts
+        - Watch stats:
+            icon: tautulli.png
+            href: https://watch-stats.powell.place
+            description: Who watched what
+    - Manage media:
+        - Movies:
+            icon: radarr.png
+            href: https://movies.powell.place
+            description: Radarr
+        - TV:
+            icon: sonarr.png
+            href: https://tv.powell.place
+            description: Sonarr
+        - Anime:
+            icon: sonarr.png
+            href: https://anime.powell.place
+            description: Sonarr (anime)
+        - Music:
+            icon: lidarr.png
+            href: https://music.powell.place
+            description: Lidarr
+        - Comics:
+            icon: kapowarr.png
+            href: https://comics.powell.place
+            description: Kapowarr
+        - Subtitles:
+            icon: bazarr.png
+            href: https://subtitles.powell.place
+            description: Bazarr
+        - Anime subtitles:
+            icon: bazarr.png
+            href: https://subtitles-anime.powell.place
+            description: Bazarr (anime)
+        - Indexers:
+            icon: prowlarr.png
+            href: https://indexers.powell.place
+            description: Prowlarr
+        - Downloads:
+            icon: deluge.png
+            href: https://downloads.powell.place
+            description: Deluge
+    - Cluster:
+        - Dashboards:
+            icon: grafana.png
+            href: https://dashboards.powell.place
+            description: Grafana
+        - Metrics:
+            icon: prometheus.png
+            href: https://metrics.powell.place
+            description: Prometheus
+        - Alerts:
+            icon: alertmanager.png
+            href: https://alerts.powell.place
+            description: Alertmanager
+        - Telemetry:
+            icon: grafana.png
+            href: https://telemetry.powell.place
+            description: Alloy
+        - Proxy:
+            icon: traefik.png
+            href: https://proxy.powell.place
+            description: Traefik
+        - DNS:
+            icon: adguard-home.png
+            href: https://dns.powell.place
+            description: AdGuard Home
+        - Auth:
+            icon: keycloak.png
+            href: https://auth.powell.place
+            description: Keycloak
+        - Home:
+            icon: home-assistant.png
+            href: https://hass.powell.place
+            description: Home Assistant
+        - Notes:
+            icon: obsidian.png
+            href: https://obsidian.powell.place
+            description: Obsidian sync
+        - Notify:
+            icon: ntfy.png
+            href: https://ntfy.powell.place
+            description: ntfy
+        - Shell:
+            icon: atuin.png
+            href: https://shell.powell.place
+            description: Atuin history sync
+  # Homepage creates these when they are missing, which a read-only mount cannot allow.
+  docker.yaml: |
+    {}
+  kubernetes.yaml: |
+    {}
+  proxmox.yaml: |
+    {}
+  custom.js: |
+    // intentionally empty
+  custom.css: |
+    /* Ember accent on a dark, warm background, to match the Keycloak login theme. */
+    body {
+      background: radial-gradient(ellipse at 50% -10%, #3a1a0c 0%, #14100e 55%, #0b0908 100%) fixed !important;
+    }
+    #page_container, .bg-theme-50, .dark\:bg-theme-950 {
+      background: transparent !important;
+    }
+    .service-card, .information-widget-greeting, .information-widget-datetime {
+      border: 1px solid rgba(255, 106, 31, 0.18);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(255, 106, 31, 0.7);
+      transform: translateY(-1px);
+    }
+    .service-group-name, #information-widgets {
+      color: #ff8a4c !important;
+      letter-spacing: 0.04em;
+    }

@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - atuin
   - error-pages
+  - homepage
   - job-cleanup
   - ntfy
   - obsidian-sync
