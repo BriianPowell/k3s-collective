@@ -55,29 +55,42 @@
       "prCreation": "not-pending"
     },
     {
-      "description": "A major version is never merged unattended: it opens a PR labelled major.",
+      "description": "A major version always opens a PR labelled major and needs a review. It merges (GitHub auto-merge) as soon as you approve it. rebaseWhen=conflicted keeps Renovate from force-pushing, which would dismiss that approval, just because main moved.",
       "matchUpdateTypes": ["major"],
-      "automerge": false,
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "prCreation": "immediate",
+      "rebaseWhen": "conflicted",
       "labels": ["dependencies", "major"]
     },
     {
-      "description": "Home Assistant releases monthly 'minor' versions that behave like majors (breaking integration changes), and hass-config is checked against this version in CI. Every update, even a patch, is a PR.",
+      "description": "Home Assistant releases monthly 'minor' versions that behave like majors (breaking integration changes), and hass-config is checked against this version in CI. Every update, even a patch, is a PR that merges as soon as you approve it.",
       "matchPackageNames": ["ghcr.io/home-assistant/home-assistant"],
-      "automerge": false,
-      "prCreation": "immediate"
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "prCreation": "immediate",
+      "rebaseWhen": "conflicted"
     },
     {
-      "description": "AdGuard Home migrates its config schema on start and old binaries cannot read the newer file (see the comment in helm-release.yaml), and it is the cluster's DNS. Every update is a PR. The tag lives in chart values with no digest field, so the pin-dependencies PR cannot rewrite it (\"update failure\"); do not pin it.",
+      "description": "AdGuard Home migrates its config schema on start and old binaries cannot read the newer file (see the comment in helm-release.yaml), and it is the cluster's DNS. Every update is a PR that merges as soon as you approve it. The tag lives in chart values with no digest field, so the pin-dependencies PR cannot rewrite it (\"update failure\"); do not pin it.",
       "matchPackageNames": ["docker.io/adguard/adguardhome"],
       "pinDigests": false,
-      "automerge": false,
-      "prCreation": "immediate"
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "prCreation": "immediate",
+      "rebaseWhen": "conflicted"
     },
     {
-      "description": "Flux itself. A new version regenerates clusters/k3s/flux-system/gotk-components.yaml with `flux install --export` and the Components header (the four core controllers; image automation was removed). Always a PR: run `flux migrate` and read the release notes first.",
+      "description": "Flux itself. A new version regenerates clusters/k3s/flux-system/gotk-components.yaml with `flux install --export` and the Components header (the four core controllers; image automation was removed). Always a PR (approving it merges it): run `flux migrate` and read the release notes first.",
       "matchPackageNames": ["fluxcd/flux2"],
-      "automerge": false,
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
       "prCreation": "immediate",
+      "rebaseWhen": "conflicted",
       "labels": ["dependencies", "flux"]
     },
     {
