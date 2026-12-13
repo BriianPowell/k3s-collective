@@ -267,6 +267,13 @@ data:
       try { localStorage.setItem('homepage-wallpaper', String(i)); } catch (e) {}
       document.documentElement.style.setProperty('--wallpaper', "url('/images/" + list[i] + "')");
     })();
+    // The greeting in the header is a Start-style button for the main site. Homepage does not link
+    // widgets, so listen for clicks on the document; that survives its re-renders.
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.information-widget-greeting')) {
+        window.open('https://powell.place', '_blank', 'noopener');
+      }
+    });
   custom.css: |
     /*
      * Windows 98 look, matching the Keycloak login theme (apps/base/keycloak/theme/tokens.css and
@@ -484,10 +491,21 @@ data:
       left: 8px;
       top: 50%;
       transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
-      background: conic-gradient(#e03a2f 0 25%, #3aa845 0 50%, #1f6fd0 0 75%, #f2c230 0);
-      border: 1px solid var(--chrome-dark);
+      width: 16px;
+      height: 16px;
+      /* A Windows-style flag: four panes with a gap between them. */
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e8412c' d='M1 2.5q3-1.5 6 0v5q-3-1.5-6 0z'/%3E%3Cpath fill='%2340b34a' d='M9 2.5q3 1.5 6 0v5q-3 1.5-6 0z'/%3E%3Cpath fill='%232a7de1' d='M1 9.5q3-1.5 6 0v5q-3-1.5-6 0z'/%3E%3Cpath fill='%23f5c431' d='M9 9.5q3 1.5 6 0v5q-3 1.5-6 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    /* It opens the main site; custom.js handles the click. */
+    .information-widget-greeting {
+      cursor: pointer;
+    }
+    .information-widget-greeting:hover {
+      background: var(--chrome-face-hover) !important;
+    }
+    .information-widget-greeting:active {
+      border-color: var(--chrome-dark) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-dark) !important;
+      box-shadow: inset 1px 1px var(--chrome-shadow) !important;
     }
     .information-widget-greeting span {
       margin: 0 !important;
