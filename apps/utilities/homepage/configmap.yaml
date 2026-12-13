@@ -272,15 +272,42 @@ data:
       font-display: block;
     }
 
+    /* Light: the classic desktop. Dark follows below, from the OS setting, as the login page does. */
     :root {
+      color-scheme: light dark;
+      --desktop-bg: #008080;
+      --wall-filter: none;
+      --wall-overlay: transparent;
       --chrome-face: #c0c0c0;
+      --chrome-face-hover: #d4d0c8;
       --chrome-highlight: #ffffff;
+      --chrome-inner: #dfdfdf;
       --chrome-shadow: #808080;
       --chrome-dark: #000000;
       --chrome-title-start: #000080;
       --chrome-title-end: #1084d0;
-      --content-panel: #bdbab2;
+      --text: #000000;
+      --text-muted: #404040;
+      --field-bg: #ffffff;
       --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --desktop-bg: #06191f;
+        --wall-filter: brightness(0.48) saturate(0.78);
+        --wall-overlay: rgba(0, 0, 32, 0.34);
+        --chrome-face: #2b2b30;
+        --chrome-face-hover: #36363d;
+        --chrome-highlight: #55555e;
+        --chrome-inner: #3d3d44;
+        --chrome-shadow: #0e0e11;
+        --chrome-dark: #000000;
+        --chrome-title-start: #00004d;
+        --chrome-title-end: #0b5c94;
+        --text: #e8e6e0;
+        --text-muted: #a9a79f;
+        --field-bg: #1a1a1e;
+      }
     }
 
     * {
@@ -291,7 +318,7 @@ data:
 
     /* Desktop: dimmed wallpaper on a dark teal, like the login page in dark mode. */
     html, body {
-      background: #06191f !important;
+      background: var(--desktop-bg) !important;
     }
     body::before {
       content: '';
@@ -299,14 +326,14 @@ data:
       inset: 0;
       z-index: -2;
       background: url('/images/wallpaper.webp') center / cover no-repeat;
-      filter: brightness(0.48) saturate(0.78);
+      filter: var(--wall-filter);
     }
     body::after {
       content: '';
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: rgba(0, 0, 32, 0.34);
+      background: var(--wall-overlay);
       pointer-events: none;
     }
     #__next, #__next > div, #page_wrapper, #page_container, #inner_wrapper, #inner_wrapper_tabs,
@@ -319,7 +346,7 @@ data:
       background: var(--chrome-face);
       border: 2px solid;
       border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
-      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px #dfdfdf;
+      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner);
       padding: 3px;
     }
     .service-group-name {
@@ -344,7 +371,7 @@ data:
       line-height: 12px;
       text-align: center;
       font-size: 0.75rem;
-      color: #000;
+      color: var(--text);
       background: var(--chrome-face);
       border: 1px solid;
       border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
@@ -356,7 +383,7 @@ data:
       background: var(--chrome-face) !important;
       border: 2px solid !important;
       border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
-      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px #dfdfdf !important;
+      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
       transform: none !important;
     }
     .service-card:active {
@@ -364,14 +391,14 @@ data:
       box-shadow: inset 1px 1px var(--chrome-shadow) !important;
     }
     .service-card:hover {
-      background: #d4d0c8 !important;
+      background: var(--chrome-face-hover) !important;
     }
     .service-card, .service-card * {
-      color: #000 !important;
+      color: var(--text) !important;
       text-shadow: none !important;
     }
     .service-description {
-      color: #404040 !important;
+      color: var(--text-muted) !important;
     }
     .service-card img, .service-card svg {
       image-rendering: pixelated;
@@ -379,7 +406,7 @@ data:
 
     /* Live stat cells: sunken white fields, like text boxes. */
     .service-card [class*='bg-theme'], .service-card .service-container > * > * {
-      background: #fff !important;
+      background: var(--field-bg) !important;
     }
     .service-card .service-container [class*='bg-theme'] {
       border: 1px solid;
@@ -394,5 +421,5 @@ data:
       box-shadow: none !important;
     }
     .information-widget-greeting *, .information-widget-datetime *, #information-widgets * {
-      color: #000 !important;
+      color: var(--text) !important;
     }

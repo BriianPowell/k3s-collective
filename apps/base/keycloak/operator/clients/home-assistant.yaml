@@ -23,7 +23,8 @@ spec:
     name: inferno
   # addOnly: never delete client roles, mappers or scopes that exist in Keycloak but not here.
   reconciliationStrategy: addOnly
-  name: Home Assistant
+  # Display name only (account console, consent page); the sign-in is keyed on clientId.
+  name: Smart Home
   description: ""
   protocol: openid-connect
   enabled: true
