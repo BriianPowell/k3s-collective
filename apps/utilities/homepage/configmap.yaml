@@ -231,7 +231,7 @@ data:
             icon: keycloak.png
             href: https://auth.powell.place
             description: Keycloak
-        - Home:
+        - Smart Home:
             icon: home-assistant.png
             href: https://hass.powell.place
             description: Home Assistant
