@@ -66,6 +66,9 @@ spec:
     access.token.signed.response.alg: ES256
     id.token.signed.response.alg: ES256
     oidc.ciba.grant.enabled: "false"
+    # Require PKCE: Grafana sends S256 (use_pkce in the HelmRelease). To go back, set this to "" explicitly
+    # (the operator does not remove attributes it no longer lists).
+    pkce.code.challenge.method: S256
     post.logout.redirect.uris: https://dashboards.powell.place/login
     realm_client: "false"
     use.jwks.url: "false"

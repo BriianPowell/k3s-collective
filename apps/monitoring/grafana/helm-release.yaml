@@ -286,6 +286,8 @@ spec:
         # Not a secret: the client's name, see apps/base/keycloak/operator/clients/grafana.yaml.
         client_id: grafana
         client_secret: $__env{clientSecret}
+        # Sends a PKCE S256 challenge; the Keycloak client requires it (operator/clients/grafana.yaml).
+        use_pkce: true
         scopes: openid
         email_attribute_path: email
         login_attribute_path: username
