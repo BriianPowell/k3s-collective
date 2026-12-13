@@ -448,13 +448,65 @@ data:
       border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
     }
 
-    /* Header widgets: status-bar panels. */
-    .information-widget-greeting, .information-widget-datetime, #information-widgets > div > div {
+    /* Header: a taskbar. The bar is raised, the greeting is a Start-style button with a small flag, and
+       the clock sits in a sunken tray on the right. The container between them stays invisible, so
+       there is no box inside a box. */
+    #information-widgets {
+      background: var(--chrome-face) !important;
+      border: 2px solid !important;
+      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
+      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
+      backdrop-filter: none !important;
+      padding: 3px 4px !important;
+    }
+    #widgets-wrap {
+      align-items: center;
+    }
+    #information-widgets-right {
+      background: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      justify-content: flex-end !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .information-widget-greeting {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--chrome-face) !important;
+      border: 2px solid !important;
+      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
+      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
+      padding: 1px 10px 1px 6px !important;
+    }
+    .information-widget-greeting::before {
+      content: '';
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background: conic-gradient(#e03a2f 0 25%, #3aa845 0 50%, #1f6fd0 0 75%, #f2c230 0);
+      border: 1px solid var(--chrome-dark);
+    }
+    .information-widget-greeting span {
+      margin: 0 !important;
+      font-size: 1rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em;
+    }
+    .information-widget-datetime {
       background: var(--chrome-face) !important;
       border: 2px solid !important;
       border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow) !important;
       box-shadow: none !important;
+      padding: 2px 10px !important;
+      margin: 0 !important;
     }
-    .information-widget-greeting *, .information-widget-datetime *, #information-widgets * {
+    .information-widget-datetime span {
+      font-size: 0.9rem !important;
+    }
+    .information-widget-greeting, .information-widget-datetime,
+    .information-widget-greeting *, .information-widget-datetime * {
       color: var(--text) !important;
+      text-shadow: none !important;
     }
