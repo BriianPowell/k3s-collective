@@ -13,7 +13,6 @@ configMapGenerator:
   - name: homepage-assets
     files:
       - assets/w-95-sans-serif.woff2
-      - assets/wallpaper.webp
       - assets/wallpaper-1.webp
       - assets/wallpaper-2.webp
       - assets/wallpaper-3.gif

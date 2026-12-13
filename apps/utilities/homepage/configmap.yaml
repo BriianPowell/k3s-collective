@@ -256,9 +256,10 @@ data:
     {}
   custom.js: |
     // A different wallpaper on each load, never the one shown last time (remembered in this browser).
+    // Nature scenes only, and not the Keycloak login page's wallpaper (apps/base/keycloak/theme).
     // The files are in the homepage-assets ConfigMap; add one there and to this list to include it.
     (function () {
-      var list = ['wallpaper.webp', 'wallpaper-1.webp', 'wallpaper-2.webp', 'wallpaper-3.gif'];
+      var list = ['wallpaper-1.webp', 'wallpaper-2.webp', 'wallpaper-3.gif'];
       var last = null;
       try { last = localStorage.getItem('homepage-wallpaper'); } catch (e) {}
       var i;
@@ -340,8 +341,8 @@ data:
       position: fixed;
       inset: 0;
       z-index: -2;
-      /* --wallpaper is set by custom.js; the fallback is the default one. */
-      background: var(--wallpaper, url('/images/wallpaper.webp')) center / cover no-repeat;
+      /* --wallpaper is set by custom.js; the fallback is the first of them. */
+      background: var(--wallpaper, url('/images/wallpaper-1.webp')) center / cover no-repeat;
       filter: var(--wall-filter);
     }
     body::after {
