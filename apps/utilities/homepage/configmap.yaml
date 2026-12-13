@@ -255,7 +255,17 @@ data:
   proxmox.yaml: |
     {}
   custom.js: |
-    // intentionally empty
+    // A different wallpaper on each load, never the one shown last time (remembered in this browser).
+    // The files are in the homepage-assets ConfigMap; add one there and to this list to include it.
+    (function () {
+      var list = ['wallpaper.webp', 'wallpaper-1.webp', 'wallpaper-2.webp', 'wallpaper-3.gif'];
+      var last = null;
+      try { last = localStorage.getItem('homepage-wallpaper'); } catch (e) {}
+      var i;
+      do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && String(i) === last);
+      try { localStorage.setItem('homepage-wallpaper', String(i)); } catch (e) {}
+      document.documentElement.style.setProperty('--wallpaper', "url('/images/" + list[i] + "')");
+    })();
   custom.css: |
     /*
      * Windows 98 look, matching the Keycloak login theme (apps/base/keycloak/theme/tokens.css and
@@ -330,7 +340,8 @@ data:
       position: fixed;
       inset: 0;
       z-index: -2;
-      background: url('/images/wallpaper.webp') center / cover no-repeat;
+      /* --wallpaper is set by custom.js; the fallback is the default one. */
+      background: var(--wallpaper, url('/images/wallpaper.webp')) center / cover no-repeat;
       filter: var(--wall-filter);
     }
     body::after {
