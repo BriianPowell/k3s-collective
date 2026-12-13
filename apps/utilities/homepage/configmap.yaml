@@ -317,8 +317,13 @@ data:
     }
 
     /* Desktop: dimmed wallpaper on a dark teal, like the login page in dark mode. */
-    html, body {
+    /* Only html carries the colour. A body background would paint over the wallpaper layer below,
+       because negative z-index layers are drawn before an in-flow element's own background. */
+    html {
       background: var(--desktop-bg) !important;
+    }
+    body {
+      background: transparent !important;
     }
     body::before {
       content: '';
@@ -341,7 +346,9 @@ data:
       background: transparent !important;
     }
 
-    /* Each group is a window: raised frame, navy title bar. */
+    /* Each group is a window: raised frame, navy title bar. The title bar is Homepage's own group
+       button (title text plus its collapse chevron), so the bar and the frame below it are the same
+       width. */
     .services-group > div {
       background: var(--chrome-face);
       border: 2px solid;
@@ -349,33 +356,49 @@ data:
       box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner);
       padding: 3px;
     }
-    .service-group-name {
+    .services-group > button {
       display: flex !important;
       align-items: center;
+      gap: 2px;
       box-sizing: border-box;
       width: 100%;
-      margin: 0 0 4px !important;
+      margin: 0 0 4px;
       padding: 2px 4px 2px 6px;
       background: linear-gradient(90deg, var(--chrome-title-start), var(--chrome-title-end));
+    }
+    .service-group-name {
+      flex: 1;
+      margin: 0 !important;
+      padding: 0;
+      background: none;
       color: #fff !important;
       font-size: 0.95rem !important;
       font-weight: 400 !important;
       letter-spacing: 0.04em;
       text-shadow: none;
     }
-    .service-group-name::after {
-      content: 'x';
-      margin-left: auto;
-      width: 16px;
-      height: 14px;
-      line-height: 12px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text);
+    /* Title-bar buttons: the real collapse chevron, then a close box, drawn alike. The chevron is
+       hidden until hover by default and rotates when the group is collapsed. */
+    .services-group > button > svg,
+    .services-group > button::after {
+      flex: none;
+      box-sizing: border-box;
+      width: 16px !important;
+      height: 14px !important;
+      margin: 0 !important;
+      padding: 1px 3px;
+      opacity: 1 !important;
+      color: var(--text) !important;
       background: var(--chrome-face);
       border: 1px solid;
       border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
       box-shadow: inset -1px -1px var(--chrome-shadow);
+    }
+    .services-group > button::after {
+      content: 'x';
+      line-height: 10px;
+      text-align: center;
+      font-size: 0.75rem;
     }
 
     /* Cards are raised buttons; pressing one sinks it. */
