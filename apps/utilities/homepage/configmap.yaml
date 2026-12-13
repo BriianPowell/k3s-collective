@@ -4,8 +4,9 @@
 # https://gethomepage.dev/configs/services/
 # https://gethomepage.dev/configs/settings/
 #
-# Links only. Widgets need API keys and egress; add them later through a OnePasswordItem and an
-# egress rule in infrastructure/policies/manifests/homepage-network.yaml.
+# The Live group reads Prometheus's query API (no keys): each card is one query whose result is read
+# by position, so the queries join their series with `or` and tag each with label_replace to keep the
+# order fixed. Everything else is plain links. Widgets that need an API key would use a OnePasswordItem.
 # Icons are dashboard-icons names, loaded by the browser; a missing name just shows no icon.
 #
 apiVersion: v1
@@ -28,6 +29,9 @@ data:
     target: _self
     useEqualHeights: true
     layout:
+      Live:
+        style: row
+        columns: 6
       Watch and read:
         style: row
         columns: 3
@@ -50,6 +54,92 @@ data:
   bookmarks.yaml: |
     []
   services.yaml: |
+    - Live:
+        - Sheol:
+            icon: mdi-server
+            widget:
+              type: customapi
+              url: http://monitor-prometheus.monitoring.svc:9090/api/v1/query?query=%28label_replace%28round%28100%2A%281-avg%28rate%28node_cpu_seconds_total%7Binstance%3D%2210.0.2.10%3A9100%22%2Cmode%3D%22idle%22%7D%5B2m%5D%29%29%29%29%2C%22q%22%2C%220%22%2C%22%22%2C%22%22%29%29%20or%20%28label_replace%28round%28100%2A%281-node_memory_MemAvailable_bytes%7Binstance%3D%2210.0.2.10%3A9100%22%7D%2Fnode_memory_MemTotal_bytes%7Binstance%3D%2210.0.2.10%3A9100%22%7D%29%29%2C%22q%22%2C%221%22%2C%22%22%2C%22%22%29%29
+              refreshInterval: 5000
+              mappings:
+                - field: data.result.0.value.1
+                  label: CPU
+                  format: number
+                  suffix: "%"
+                - field: data.result.1.value.1
+                  label: Memory
+                  format: number
+                  suffix: "%"
+        - Abaddon:
+            icon: mdi-server
+            widget:
+              type: customapi
+              url: http://monitor-prometheus.monitoring.svc:9090/api/v1/query?query=%28label_replace%28round%28100%2A%281-avg%28rate%28node_cpu_seconds_total%7Binstance%3D%2210.0.2.11%3A9100%22%2Cmode%3D%22idle%22%7D%5B2m%5D%29%29%29%29%2C%22q%22%2C%220%22%2C%22%22%2C%22%22%29%29%20or%20%28label_replace%28round%28100%2A%281-node_memory_MemAvailable_bytes%7Binstance%3D%2210.0.2.11%3A9100%22%7D%2Fnode_memory_MemTotal_bytes%7Binstance%3D%2210.0.2.11%3A9100%22%7D%29%29%2C%22q%22%2C%221%22%2C%22%22%2C%22%22%29%29
+              refreshInterval: 5000
+              mappings:
+                - field: data.result.0.value.1
+                  label: CPU
+                  format: number
+                  suffix: "%"
+                - field: data.result.1.value.1
+                  label: Memory
+                  format: number
+                  suffix: "%"
+        - Plex:
+            icon: plex.png
+            widget:
+              type: customapi
+              url: http://monitor-prometheus.monitoring.svc:9090/api/v1/query?query=%28label_replace%28sum%28plex_sessions_count%7Bstate%3D%22playing%22%7D%29%2C%22q%22%2C%220%22%2C%22%22%2C%22%22%29%29%20or%20%28label_replace%28sum%28plex_sessions_count%29%2C%22q%22%2C%221%22%2C%22%22%2C%22%22%29%29
+              refreshInterval: 5000
+              mappings:
+                - field: data.result.0.value.1
+                  label: Playing
+                  format: number
+                - field: data.result.1.value.1
+                  label: Sessions
+                  format: number
+        - Downloads:
+            icon: deluge.png
+            widget:
+              type: customapi
+              url: http://monitor-prometheus.monitoring.svc:9090/api/v1/query?query=%28label_replace%28deluge_download_rate%2C%22q%22%2C%220%22%2C%22%22%2C%22%22%29%29%20or%20%28label_replace%28deluge_upload_rate%2C%22q%22%2C%221%22%2C%22%22%2C%22%22%29%29
+              refreshInterval: 5000
+              mappings:
+                - field: data.result.0.value.1
+                  label: Down
+                  format: bytes
+                  suffix: "/s"
+                - field: data.result.1.value.1
+                  label: Up
+                  format: bytes
+                  suffix: "/s"
+        - DNS:
+            icon: adguard-home.png
+            widget:
+              type: customapi
+              url: http://monitor-prometheus.monitoring.svc:9090/api/v1/query?query=%28label_replace%28round%28100%2Aadguard_queries_blocked%2Fadguard_queries%29%2C%22q%22%2C%220%22%2C%22%22%2C%22%22%29%29%20or%20%28label_replace%28adguard_queries%2C%22q%22%2C%221%22%2C%22%22%2C%22%22%29%29
+              refreshInterval: 5000
+              mappings:
+                - field: data.result.0.value.1
+                  label: Blocked
+                  format: number
+                  suffix: "%"
+                - field: data.result.1.value.1
+                  label: Queries
+                  format: number
+        - Requests:
+            icon: overseerr.png
+            widget:
+              type: customapi
+              url: http://monitor-prometheus.monitoring.svc:9090/api/v1/query?query=%28label_replace%28sum%28overseerr_requests_count%7Brequest_status%3D%22Pending%22%7D%29%20or%20vector%280%29%2C%22q%22%2C%220%22%2C%22%22%2C%22%22%29%29%20or%20%28label_replace%28sum%28overseerr_requests_count%29%2C%22q%22%2C%221%22%2C%22%22%2C%22%22%29%29
+              refreshInterval: 5000
+              mappings:
+                - field: data.result.0.value.1
+                  label: Pending
+                  format: number
+                - field: data.result.1.value.1
+                  label: Total
+                  format: number
     - Watch and read:
         - Plex:
             icon: plex.png

@@ -2,8 +2,8 @@
 # References:
 # https://kubernetes.io/docs/concepts/services-networking/network-policies/
 #
-# The homepage only serves static links (no widgets, no service discovery), so it needs DNS and
-# nothing else outbound, and only Traefik may reach it. Add egress here when a widget needs an API.
+# The homepage needs DNS and Prometheus's query API (the Live cards) outbound, and only Traefik may
+# reach it. Add egress here when another widget needs an API.
 # Select on app.kubernetes.io/name only (kustomize labels rewrite podSelectors in app kustomizations).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -30,6 +30,16 @@ spec:
           protocol: UDP
         - port: 53
           protocol: TCP
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - port: 9090
+          protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -51,3 +61,31 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: traefik
+---
+# Prometheus accepts the homepage's queries. Policies are additive, so this sits next to the
+# monitoring namespace's standard-ingress (Traefik and its own pods).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prometheus-from-homepage
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/component: network-policy
+    app.kubernetes.io/name: homepage
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prometheus
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: homepage
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+      ports:
+        - port: 9090
+          protocol: TCP
