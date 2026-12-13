@@ -44,6 +44,36 @@ spec:
     crds: CreateReplace
   upgrade:
     crds: CreateReplace
+  # The chart can only render an httpGet liveness probe, so replace it with an exec probe that also
+  # proves the routers loaded. A pod can pass /ping while every HTTPS route 404s: if the CrowdSec
+  # plugin download times out at start, Traefik runs with plugins disabled, the entrypoint
+  # middleware does not exist and no router is built (seen on sheol, 2026-12-12). The Keycloak host
+  # is just a stable route; any response from it carries Strict-Transport-Security from the
+  # entrypoint's hsts middleware, even when the backend is down, so a backend outage never restarts
+  # Traefik. A 404 from a missing router has no such header.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: DaemonSet
+              name: traefik
+            patch: |
+              - op: replace
+                path: /spec/template/spec/containers/0/livenessProbe
+                value:
+                  exec:
+                    command:
+                      - sh
+                      - -c
+                      - |
+                        wget -q -O /dev/null http://127.0.0.1:8080/ping || exit 1
+                        wget -S -q -O /dev/null --no-check-certificate --header 'Host: auth.powell.place' \
+                          https://127.0.0.1:8443/ 2>&1 | grep -qi 'strict-transport-security'
+                  initialDelaySeconds: 60
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 6
+                  successThreshold: 1
   values:
     commonLabels:
       app.kubernetes.io/part-of: traefik
