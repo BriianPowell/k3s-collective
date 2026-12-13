@@ -15,7 +15,9 @@ configMapGenerator:
       - assets/w-95-sans-serif.woff2
       - assets/wallpaper-1.webp
       - assets/wallpaper-2.webp
-      - assets/wallpaper-3.gif
+      # Stored as .bin with the key kept as wallpaper-3.gif: Flux's source controller skips *.gif files
+      # (like *.png, see apps/base/keycloak/theme), so the build fails with "no such file".
+      - wallpaper-3.gif=assets/wallpaper-3-gif.bin
 
 resources:
   - configmap.yaml
