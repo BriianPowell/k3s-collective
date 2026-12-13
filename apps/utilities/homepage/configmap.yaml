@@ -471,18 +471,19 @@ data:
       padding: 0 !important;
     }
     .information-widget-greeting {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      position: relative;
       background: var(--chrome-face) !important;
       border: 2px solid !important;
       border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
       box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
-      padding: 1px 10px 1px 6px !important;
+      padding: 3px 12px 3px 28px !important;
     }
     .information-widget-greeting::before {
       content: '';
-      flex: none;
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
       width: 14px;
       height: 14px;
       background: conic-gradient(#e03a2f 0 25%, #3aa845 0 50%, #1f6fd0 0 75%, #f2c230 0);
