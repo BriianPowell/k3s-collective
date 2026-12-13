@@ -157,6 +157,18 @@ spec:
           annotations:
             summary: The certificate served for {{ $labels.instance }} expires in less than 7 days
             description: This is the certificate Traefik actually serves, so a renewal that did not reach Traefik shows here even when the Certificate object looks fine.
+    - name: Keycloak
+      rules:
+        # keycloak_keycloak_ is not a typo: the ServiceMonitor prefixes every name with keycloak_ and
+        # the user-event counters already start with it. Scraped every 4m, so the window must be wide.
+        - alert: KeycloakFailedLoginBurst
+          expr: sum by (realm) (increase(keycloak_keycloak_user_events_total{job="keycloak",event="login",error!=""}[15m])) >= 10
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: '{{ $value | printf "%.0f" }} failed logins in 15 minutes on realm {{ $labels.realm }}'
+            description: Wrong passwords, unknown users or locked accounts. Break down by reason on the Keycloak dashboard ("Failed logins by reason"); a single reason across many attempts points at guessing.
     - name: SMART Storage
       rules:
         # The two critical rules below fire on growth over the last 7d, not on the absolute count. A disk

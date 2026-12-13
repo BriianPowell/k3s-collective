@@ -15,6 +15,9 @@
 }
 
 :root {
+  /* Declare dark support so Chrome's auto dark mode and dark-mode extensions do not recolour the
+     window and drop the wallpaper (same fix as css/tokens.css on the login pages). */
+  color-scheme: light dark;
   --desktop-bg: #06191f;
   --chrome-face: #c0c0c0;
   --chrome-highlight: #ffffff;
