@@ -1,5 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "reviewers": ["BriianPowell"],
   "extends": ["config:best-practices"],
   "enabledManagers": ["flux", "kubernetes", "custom.regex"],
   "customManagers": [
