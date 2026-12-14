@@ -53,7 +53,7 @@ Nextcloud, and `messiah` and `diwis` by Home Assistant, so do not rename them.
 
 | Consumer | Reads | Effect |
 | -------- | ----- | ------ |
-| `oauth2-proxy-cluster` (Traefik dashboard, Prometheus, Alertmanager, Alloy, Keycloak `/admin`) | realm role `cluster-admin` | in or out |
+| `oauth2-proxy-cluster` (Traefik dashboard, Prometheus, Alertmanager, Alloy; Keycloak `/admin` is not gated at the moment, see `apps/base/keycloak/ingress.yaml`) | realm role `cluster-admin` | in or out |
 | `oauth2-proxy-media` (the *arr apps, Deluge, Tautulli) | realm role `media-admin` | in or out |
 | Grafana | client roles in the `groups` claim (`grafanaRoles` scope) | `admin` is Admin, `dev` is Editor, anyone else is Viewer |
 | Nextcloud | client roles in the `groups` claim (`nextcloudRoles` scope) | `admin`, `diwis` or `disciples` lets you in |

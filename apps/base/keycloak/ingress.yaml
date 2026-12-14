@@ -1,13 +1,14 @@
 #
-# Public routes: everything except the admin console and the master (admin) realm, so apps and
-# users can sign in to the inferno realm.
-# Admin route: /admin (console and admin REST API) and /realms/master (the admin realm's own
-# login) sit behind the cluster SSO gate (realm role cluster-admin in inferno), so reaching the
-# admin login needs a second, separate login. The gate cookie is shared across *.powell.place.
+# One route for auth.powell.place: sign-in for every app and user, the welcome page, and the admin
+# console (/admin and /realms/master), which has no SSO gate in front of it. A separate admin route
+# existed only to add the cluster SSO gate (oauth2-proxy-cluster); with the gate off it did the same
+# thing as this route, so it was removed. To gate the admin paths again, add a second route matching
+# Host(`auth.powell.place`) && (PathPrefix(`/admin`) || PathPrefix(`/realms/master`)) with priority 100 and
+# the oauth2-proxy-cluster middleware (namespace kube-system) ahead of security-no-frame-deny.
 # An IP allow-list is deliberately not used: Traefik trusts forwarded and PROXY headers from any
 # client here, so a source address cannot be relied on.
 # In-cluster callers (the Keycloak operator) use the Service directly and are not affected.
-# If the SSO gate is down, reach the console with:
+# If the admin paths are ever gated and the gate is down, reach the console with:
 #   kubectl -n keycloak port-forward svc/keycloak 8080:8080   -> http://localhost:8080/admin/master/console/
 #
 # Reference:
@@ -25,20 +26,6 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`auth.powell.place`) && (PathPrefix(`/admin`) || PathPrefix(`/realms/master`))
-      kind: Rule
-      priority: 100
-      # TEMPORARY: the oauth2-proxy-cluster SSO gate is removed until an inferno user holds the
-      # cluster-admin role again (or a gate for the master realm exists). The admin login's own
-      # credentials are the only protection meanwhile. Re-add the middleware below.
-      #  - name: oauth2-proxy-cluster
-      #    namespace: kube-system
-      middlewares:
-        - name: security-no-frame-deny
-          namespace: kube-system
-      services:
-        - name: keycloak
-          port: http
     - match: Host(`auth.powell.place`)
       kind: Rule
       middlewares:
