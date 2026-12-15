@@ -36,7 +36,8 @@ spec:
   jobTemplate:
     spec:
       backoffLimit: 0
-      activeDeadlineSeconds: 3600
+      # Up to four attempts with 5 minute waits between them (see the script), so leave room.
+      activeDeadlineSeconds: 5400
       ttlSecondsAfterFinished: 86400
       template:
         metadata:

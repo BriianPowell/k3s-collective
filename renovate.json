@@ -46,6 +46,14 @@
   "prHourlyLimit": 10,
   "automerge": false,
   "separateMajorMinor": true,
+  "hostRules": [
+    {
+      "description": "ghcr.io answers a burst of tag lookups with 429 and Renovate then abandons the repo for that run (the CronJob retries, which costs a pass and a 5 minute wait). Fewer parallel and slower requests should avoid it; watch the next runs.",
+      "matchHost": "ghcr.io",
+      "concurrentRequestLimit": 2,
+      "maxRequestsPerSecond": 2
+    }
+  ],
   "packageRules": [
     {
       "description": "Standard policy for everything Renovate manages: minor, patch, digest and pin updates are pushed straight to main (branch automerge). prCreation waits for the checks so a PR only appears when they fail. Needs the Renovate GitHub App to be allowed to push to main. Rules further down can hold an update back.",
