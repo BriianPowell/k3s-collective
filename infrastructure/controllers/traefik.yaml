@@ -225,10 +225,12 @@ spec:
       runAsGroup: 65532
     podSecurityContext:
       fsGroup: 65532
+    # Both pods were OOM-killed once at the old 150Mi limit (2026-12-14) while using 70-100Mi in
+    # steady state; the CrowdSec plugin, access log and the exec liveness probe add spikes.
     resources:
       requests:
         cpu: 10m
-        memory: 50Mi
+        memory: 100Mi
       limits:
         cpu: 300m
-        memory: 150Mi
+        memory: 256Mi
