@@ -103,7 +103,12 @@ spec:
       # to the customConnections preference on every start). It must carry :443, or Plex publishes
       # watch.powell.place:32400, which is LAN-only; remote clients then fail their direct
       # connection and fall back to the plex.tv Relay (about 2 Mbps, counted as a WAN stream).
-      ADVERTISE_IP: 'https://watch.powell.place:443'
+      #
+      # The second, comma-separated URL is the LAN-only Traefik entryPoint (ingress-tcp.yaml,
+      # allowlisted to 10.0.0.0/16). Plex only publishes the pod IP as a local address, which
+      # LAN clients cannot reach, and an older LG webOS TV did not connect to the TLS address
+      # at all and fell back to the relay. Plain HTTP here gives it a direct path with no TLS.
+      ADVERTISE_IP: 'https://watch.powell.place:443,http://10.0.2.10:32400'
       # ALLOWED_NETWORKS is deliberately unset: it makes Plex accept any client in that range
       # without a token. The image only writes the allowedNetworks preference when this is
       # non-empty, so it must also be cleared in Plex (Settings > Network) and stays cleared.
