@@ -54,7 +54,7 @@ spec:
         kubernetes.io/hostname: sheol
       containers:
         - name: kavita
-          image: ghcr.io/linuxserver/kavita:0.9.1@sha256:f30b05e51a96416742f4e731fdd073796f26a6331969b7bc19fc58ed793aecb0
+          image: ghcr.io/linuxserver/kavita:0.9.2@sha256:c2850420c2a3ae627ba50f69cc44ba83838bce687f65c882497aba54f460bbc6
           imagePullPolicy: Always
           # The s6 init starts as root, then drops the app to PUID/PGID. The library under
           # /data is root:root 755 and world-readable (checked to depth 4), so uid 1501 can
