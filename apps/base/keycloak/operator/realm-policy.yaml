@@ -40,7 +40,7 @@ spec:
             - name: kcadm
               # Same image as the server (deployment.yaml); it carries kcadm.sh. The image's own user
               # (uid 1000) is not the nodes' admin login: no host volumes are mounted here.
-              image: quay.io/keycloak/keycloak:26.8.4@sha256:787cf57bff6f1b363a17e15bb87e08b9807159c67c22dc643cf794b740157504
+              image: quay.io/keycloak/keycloak:26.8.4@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17
               imagePullPolicy: IfNotPresent
               command: ["/bin/bash", "/scripts/realm-policy.sh"]
               securityContext:
