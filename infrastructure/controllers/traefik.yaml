@@ -227,10 +227,13 @@ spec:
       fsGroup: 65532
     # Both pods were OOM-killed once at the old 150Mi limit (2026-12-14) while using 70-100Mi in
     # steady state; the CrowdSec plugin, access log and the exec liveness probe add spikes.
+    # Killed again at 256Mi (2026-12-21) after 6 days. The Go heap and goroutines stay flat; the
+    # growth (about 1 MiB/h) is kernel (unreclaimable slab) memory charged to the container, so
+    # 512Mi buys about 10 days while the cause is found.
     resources:
       requests:
         cpu: 10m
-        memory: 100Mi
+        memory: 150Mi
       limits:
         cpu: 300m
-        memory: 256Mi
+        memory: 512Mi
