@@ -70,9 +70,13 @@ spec:
                         wget -S -q -O /dev/null --no-check-certificate --header 'Host: auth.powell.place' \
                           https://127.0.0.1:8443/ 2>&1 | grep -qi 'strict-transport-security'
                   initialDelaySeconds: 60
-                  periodSeconds: 30
+                  # TEMPORARY test (2026-12-23): was 30s x 6. Traefik's container kernel memory grows
+                  # about 1 MiB/h and this is the only exec probe in the cluster. At 300s x 2 a pod
+                  # with no routers is still restarted after about 10 min. Restore 30s x 6 (or switch
+                  # to an httpGet probe) once the growth rate is compared.
+                  periodSeconds: 300
                   timeoutSeconds: 10
-                  failureThreshold: 6
+                  failureThreshold: 2
                   successThreshold: 1
   values:
     commonLabels:
@@ -192,7 +196,10 @@ spec:
       plugins:
         crowdsec-bouncer:
           moduleName: github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
-          version: v1.4.6
+          # Was v1.4.6. v1.8.0 fixed the stream and metrics tickers sharing channels; tried on
+          # 2026-12-23 while chasing about 1 MiB/h of kernel memory growth in the Traefik container.
+          # Roll back to v1.4.6 if routes 404 after a deploy (a bad plugin config disables the plugin).
+          version: v1.8.5
     volumes:
       - name: crowdsec-bouncer-tls
         mountPath: /etc/traefik/crowdsec-certs/
