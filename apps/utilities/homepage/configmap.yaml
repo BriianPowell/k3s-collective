@@ -455,7 +455,7 @@ data:
     }
 
     /* Header: the taskbar from powell.place. A flat bar with a highlight line along its top edge. The
-       greeting is the Start button (the earth icon and a bold label) and opens the main site; then a
+       greeting is the Start button (the earth icon and a label) and opens the main site; then a
        separator, and on the right the clock in a sunken tray beside the connection icon. The container
        between them stays invisible, so there is no box inside a box. The icons are the ones the site
        uses (16 and 32 px pixel art, served from homepage-assets, so they stay crisp). */
@@ -537,9 +537,8 @@ data:
       font-size: var(--font-size-small) !important;
       line-height: 18px;
       letter-spacing: normal;
-      /* The pixel font has one weight: bold is the glyph doubled one pixel to the right. */
-      font-weight: var(--font-weight-bold) !important;
-      text-shadow: var(--bold-shadow) !important;
+      font-weight: 400 !important;
+      text-shadow: none !important;
     }
 
     /* Clock tray: sunken, with the animated connection icon. */
