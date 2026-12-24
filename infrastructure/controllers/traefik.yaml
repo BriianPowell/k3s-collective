@@ -70,13 +70,15 @@ spec:
                         wget -S -q -O /dev/null --no-check-certificate --header 'Host: auth.powell.place' \
                           https://127.0.0.1:8443/ 2>&1 | grep -qi 'strict-transport-security'
                   initialDelaySeconds: 60
-                  # TEMPORARY test (2026-12-23): was 30s x 6. Traefik's container kernel memory grows
-                  # about 1 MiB/h and this is the only exec probe in the cluster. At 300s x 2 a pod
-                  # with no routers is still restarted after about 10 min. Restore 30s x 6 (or switch
-                  # to an httpGet probe) once the growth rate is compared.
-                  periodSeconds: 300
+                  # 60s x 3: a pod with no routers is restarted after about 3 min. This was 30s x 6.
+                  # On 2026-12-23 Traefik's container kernel memory was growing about 1 MiB/h; it
+                  # stopped after this probe was slowed to 300s and the CrowdSec plugin was moved from
+                  # v1.4.6 to v1.8.5 (changed together, so the culprit is not known). This is the only
+                  # exec probe in the cluster, so if kernel memory (container usage minus rss and
+                  # cache) starts climbing again, slow this down or use an httpGet probe.
+                  periodSeconds: 60
                   timeoutSeconds: 10
-                  failureThreshold: 2
+                  failureThreshold: 3
                   successThreshold: 1
   values:
     commonLabels:
