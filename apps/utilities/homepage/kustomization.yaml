@@ -20,9 +20,9 @@ configMapGenerator:
       # Stored as .bin with the key kept as wallpaper-3.gif: Flux's source controller skips *.gif files
       # (like *.png, see apps/base/keycloak/theme), so the build fails with "no such file".
       - wallpaper-3.gif=assets/wallpaper-3-gif.bin
-      # The taskbar icons from powell.place (the Start logo and the three connection frames). Stored as
+      # The taskbar icons from powell.place (the Start house and the three connection frames). Stored as
       # .bin for the same reason as the gif: Flux's source controller skips *.png files.
-      - w95.png=assets/w95-png.bin
+      - home.png=assets/home-png.bin
       - connect_1.png=assets/connect_1-png.bin
       - connect_2.png=assets/connect_2-png.bin
       - connect_3.png=assets/connect_3-png.bin

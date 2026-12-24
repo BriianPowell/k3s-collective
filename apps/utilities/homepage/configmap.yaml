@@ -455,7 +455,7 @@ data:
     }
 
     /* Header: the taskbar from powell.place. A flat bar with a highlight line along its top edge. The
-       greeting is the Start button (the Windows logo and a bold label) and opens the main site; then a
+       greeting is the Start button (the house icon and a bold label) and opens the main site; then a
        separator, and on the right the clock in a sunken tray beside the connection icon. The container
        between them stays invisible, so there is no box inside a box. The icons are the ones the site
        uses (16 and 32 px pixel art, served from homepage-assets, so they stay crisp). */
@@ -506,7 +506,7 @@ data:
       flex: none;
       width: 24px;
       height: 24px;
-      background: url('/images/w95.png') center / contain no-repeat;
+      background: url('/images/home.png') center / contain no-repeat;
       image-rendering: pixelated;
     }
     /* The separator between the button and the rest of the bar. */
