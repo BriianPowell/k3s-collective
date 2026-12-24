@@ -276,13 +276,16 @@ data:
     });
   custom.css: |
     /*
-     * Windows 98 look, matching the Keycloak login theme (apps/base/keycloak/theme): same
-     * night-desktop palette, same bevels, same bundled Windows 95 font. The dark chrome is this
-     * page's own (grey, not the package's), so it keeps its own tokens instead of importing them.
-     * The font and wallpaper are files in the homepage-assets ConfigMap, served by Homepage from /images.
+     * Windows 98 look: the palette, bevels and font stack come from the win98-theme package
+     * (vendored by apps/base/keycloak/tools/sync-win98.sh, served from the homepage-assets
+     * ConfigMap at /images), the same file the Keycloak login theme uses. What is here is
+     * Homepage's own: the wallpaper, and how its markup maps onto windows, buttons and a taskbar.
+     * The font and wallpaper are files in homepage-assets too.
      * Class names are Homepage's own (services-group, service-group-name, service-card, ...); check
      * them after a Homepage upgrade.
      */
+    @import url('/images/win98-theme.css');
+
     @font-face {
       font-family: 'Windows 95';
       src: url('/images/w-95-sans-serif.woff2') format('woff2');
@@ -291,46 +294,15 @@ data:
       font-display: block;
     }
 
-    /* Light: the classic desktop. Dark follows below, from the OS setting, as the login page does. */
+    /* The wallpaper is dimmed at night; the desktop colour under it is the package's. */
     :root {
-      color-scheme: light dark;
-      --desktop-bg: #008080;
       --wall-filter: none;
       --wall-overlay: transparent;
-      --chrome-face: #c0c0c0;
-      --chrome-face-hover: #d4d0c8;
-      --chrome-highlight: #ffffff;
-      --chrome-inner: #dfdfdf;
-      --chrome-shadow: #808080;
-      --chrome-dark: #000000;
-      --chrome-title-start: #000080;
-      --chrome-title-end: #1084d0;
-      --text: #000000;
-      --text-muted: #404040;
-      --field-bg: #ffffff;
-      /* The bevels, written once. They are built from --chrome-*, so the dark palette below carries
-         through to every raised and sunken edge. */
-      --bevel-raised-border: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
-      --bevel-raised-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner);
-      --bevel-sunken-border: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
-      --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --desktop-bg: #06191f;
         --wall-filter: brightness(0.48) saturate(0.78);
         --wall-overlay: rgba(0, 0, 32, 0.34);
-        --chrome-face: #2b2b30;
-        --chrome-face-hover: #36363d;
-        --chrome-highlight: #55555e;
-        --chrome-inner: #3d3d44;
-        --chrome-shadow: #0e0e11;
-        --chrome-dark: #000000;
-        --chrome-title-start: #00004d;
-        --chrome-title-end: #0b5c94;
-        --text: #e8e6e0;
-        --text-muted: #a9a79f;
-        --field-bg: #1a1a1e;
       }
     }
 
@@ -396,7 +368,7 @@ data:
       margin: 0 !important;
       padding: 0;
       background: none;
-      color: #fff !important;
+      color: var(--chrome-title-text) !important;
       font-size: 0.95rem !important;
       font-weight: 400 !important;
       letter-spacing: 0.04em;
@@ -413,7 +385,7 @@ data:
       margin: 0 !important;
       padding: 1px 3px;
       opacity: 1 !important;
-      color: var(--text) !important;
+      color: var(--content-text) !important;
       background: var(--chrome-face);
       border: 1px solid;
       border-color: var(--bevel-raised-border);
@@ -435,18 +407,18 @@ data:
       transform: none !important;
     }
     .service-card:active {
-      border-color: var(--chrome-dark) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-dark) !important;
-      box-shadow: inset 1px 1px var(--chrome-shadow) !important;
+      border-color: var(--bevel-sunken-border) !important;
+      box-shadow: var(--bevel-pressed-shadow) !important;
     }
     .service-card:hover {
       background: var(--chrome-face-hover) !important;
     }
     .service-card, .service-card * {
-      color: var(--text) !important;
+      color: var(--content-text) !important;
       text-shadow: none !important;
     }
     .service-description {
-      color: var(--text-muted) !important;
+      color: var(--content-muted) !important;
     }
     .service-card img, .service-card svg {
       image-rendering: pixelated;
@@ -454,7 +426,7 @@ data:
 
     /* Live stat cells: sunken white fields, like text boxes. */
     .service-card [class*='bg-theme'], .service-card .service-container > * > * {
-      background: var(--field-bg) !important;
+      background: var(--content-field) !important;
     }
     .service-card .service-container [class*='bg-theme'] {
       border: 1px solid;
@@ -510,8 +482,8 @@ data:
       background: var(--chrome-face-hover) !important;
     }
     .information-widget-greeting:active {
-      border-color: var(--chrome-dark) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-dark) !important;
-      box-shadow: inset 1px 1px var(--chrome-shadow) !important;
+      border-color: var(--bevel-sunken-border) !important;
+      box-shadow: var(--bevel-pressed-shadow) !important;
     }
     .information-widget-greeting span {
       margin: 0 !important;
@@ -532,6 +504,6 @@ data:
     }
     .information-widget-greeting, .information-widget-datetime,
     .information-widget-greeting *, .information-widget-datetime * {
-      color: var(--text) !important;
+      color: var(--content-text) !important;
       text-shadow: none !important;
     }

@@ -7,12 +7,14 @@ labels:
     includeSelectors: true
     includeTemplates: true
 
-# The font and wallpaper for custom.css. Binary files, so they live in their own ConfigMap (the name
-# gets a content hash, so the pod restarts when either changes).
+# The font, wallpaper and package stylesheet for custom.css. Binary files, so they live in their own
+# ConfigMap (the name gets a content hash, so the pod restarts when any changes).
 configMapGenerator:
   - name: homepage-assets
     files:
       - assets/w-95-sans-serif.woff2
+      # The win98-theme package, imported by custom.css; refreshed by apps/base/keycloak/tools/sync-win98.sh.
+      - assets/win98-theme.css
       - assets/wallpaper-1.webp
       - assets/wallpaper-2.webp
       # Stored as .bin with the key kept as wallpaper-3.gif: Flux's source controller skips *.gif files
