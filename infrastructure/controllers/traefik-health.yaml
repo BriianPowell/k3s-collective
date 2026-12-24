@@ -1,0 +1,47 @@
+# Health route for Traefik's own liveness probe (infrastructure/controllers/traefik.yaml).
+#
+# The kubelet sends an HTTPS request with this Host header to the pod's websecure port. The route only
+# exists when the entrypoint middlewares (CrowdSec plugin, HSTS) loaded, so a Traefik that is up but
+# has no routers (plugin download failed at start) answers 404 and the probe fails, as the old exec
+# probe's HSTS check did. It answers from Traefik's built-in ping, so no backend app can fail it.
+# The old exec probe (sh + wget inside the container) left about 8 KiB of kernel memory behind per run
+# (2026-12-24); an httpGet probe runs in the kubelet instead.
+#
+# It is not a secret, but nothing needs it from outside: only LAN and pod addresses are allowed.
+# References:
+# https://doc.traefik.io/traefik/operations/ping/
+# https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/ipallowlist/
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: health-lan-only
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/component: middleware
+    app.kubernetes.io/name: health-lan-only
+spec:
+  ipAllowList:
+    sourceRange:
+      - 10.0.0.0/16
+      - 10.42.0.0/16
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: traefik-health
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/component: ingress
+    app.kubernetes.io/name: traefik-health
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`traefik-health.internal`) && Path(`/ping`)
+      kind: Rule
+      middlewares:
+        - name: health-lan-only
+      services:
+        - name: ping@internal
+          kind: TraefikService
+  tls: {}

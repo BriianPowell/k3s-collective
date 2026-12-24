@@ -44,13 +44,14 @@ spec:
     crds: CreateReplace
   upgrade:
     crds: CreateReplace
-  # The chart can only render an httpGet liveness probe, so replace it with an exec probe that also
-  # proves the routers loaded. A pod can pass /ping while every HTTPS route 404s: if the CrowdSec
-  # plugin download times out at start, Traefik runs with plugins disabled, the entrypoint
-  # middleware does not exist and no router is built (seen on sheol, 2026-12-12). The Keycloak host
-  # is just a stable route; any response from it carries Strict-Transport-Security from the
-  # entrypoint's hsts middleware, even when the backend is down, so a backend outage never restarts
-  # Traefik. A 404 from a missing router has no such header.
+  # The chart's own liveness probe only calls /ping on the traefik entrypoint, so replace it with one
+  # that also proves the routers loaded. A pod can pass /ping while every HTTPS route 404s: if the
+  # CrowdSec plugin download times out at start, Traefik runs with plugins disabled, the entrypoint
+  # middleware does not exist and no router is built (seen on sheol, 2026-12-12). The probe calls
+  # the websecure entrypoint with the Host of the route in traefik-health.yaml, which answers from
+  # Traefik's built-in ping, so no backend app can fail it; with no routers it gets a 404.
+  # It is an httpGet (run by the kubelet) on purpose: an exec probe (sh + wget in the container)
+  # left about 8 KiB of kernel memory behind per run, about 1 MiB/h at a 30s period.
   postRenderers:
     - kustomize:
         patches:
