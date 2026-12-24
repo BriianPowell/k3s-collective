@@ -26,6 +26,9 @@ configMapGenerator:
       - connect_1.png=assets/connect_1-png.bin
       - connect_2.png=assets/connect_2-png.bin
       - connect_3.png=assets/connect_3-png.bin
+      # The tab icon frames, also from powell.place.
+      - joystick_1.png=assets/joystick_1-png.bin
+      - joystick_2.png=assets/joystick_2-png.bin
 
 resources:
   - configmap.yaml

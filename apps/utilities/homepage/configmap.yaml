@@ -20,6 +20,8 @@ metadata:
 data:
   settings.yaml: |
     title: powell.place
+    # The tab icon from powell.place; custom.js animates it between the two frames, as the site does.
+    favicon: /images/joystick_1.png
     theme: dark
     color: stone
     headerStyle: boxed
@@ -266,6 +268,25 @@ data:
       do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && String(i) === last);
       try { localStorage.setItem('homepage-wallpaper', String(i)); } catch (e) {}
       document.documentElement.style.setProperty('--wallpaper', "url('/images/" + list[i] + "')");
+    })();
+    // The tab icon alternates between two frames every second, like powell.place. The files are in
+    // the homepage-assets ConfigMap.
+    (function () {
+      var frames = ['/images/joystick_1.png', '/images/joystick_2.png'];
+      var n = 0;
+      function tick() {
+        var links = document.querySelectorAll('link[rel~="icon"]');
+        if (!links.length) {
+          var link = document.createElement('link');
+          link.rel = 'icon';
+          document.head.appendChild(link);
+          links = [link];
+        }
+        for (var i = 0; i < links.length; i++) links[i].href = frames[n];
+        n = (n + 1) % frames.length;
+      }
+      tick();
+      setInterval(tick, 1000);
     })();
     // The greeting in the header is a Start-style button for the main site. Homepage does not link
     // widgets, so listen for clicks on the document; that survives its re-renders.
