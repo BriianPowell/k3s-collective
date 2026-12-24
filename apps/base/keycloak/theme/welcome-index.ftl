@@ -14,7 +14,7 @@
     <meta name="robots" content="noindex">
     <title>Powell's Place</title>
     <link rel="icon" type="image/png" href="${baseUrl}${resourcesPath}/img/favicon.png">
-    <#-- The package's tokens and window classes first (one vendored file) (vendor/, see sync-win98.sh), then this page's own. -->
+    <#-- The package's tokens and window classes first (one vendored file) (theme/vendor/, see tools/sync-win98.sh), then this page's own. -->
     <link rel="stylesheet" href="${baseUrl}${resourcesPath}/css/win98-theme.css">
     <link rel="stylesheet" href="${baseUrl}${resourcesPath}/css/welcome.css">
   </head>

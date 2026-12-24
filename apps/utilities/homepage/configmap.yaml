@@ -276,9 +276,10 @@ data:
     });
   custom.css: |
     /*
-     * Windows 98 look, matching the Keycloak login theme (apps/base/keycloak/theme/tokens.css and
-     * win98.css): same night-desktop palette, same bevels, same bundled Windows 95 font. The font and
-     * wallpaper are files in the homepage-assets ConfigMap, served by Homepage from /images.
+     * Windows 98 look, matching the Keycloak login theme (apps/base/keycloak/theme): same
+     * night-desktop palette, same bevels, same bundled Windows 95 font. The dark chrome is this
+     * page's own (grey, not the package's), so it keeps its own tokens instead of importing them.
+     * The font and wallpaper are files in the homepage-assets ConfigMap, served by Homepage from /images.
      * Class names are Homepage's own (services-group, service-group-name, service-card, ...); check
      * them after a Homepage upgrade.
      */
@@ -307,6 +308,11 @@ data:
       --text: #000000;
       --text-muted: #404040;
       --field-bg: #ffffff;
+      /* The bevels, written once. They are built from --chrome-*, so the dark palette below carries
+         through to every raised and sunken edge. */
+      --bevel-raised-border: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+      --bevel-raised-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner);
+      --bevel-sunken-border: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
       --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
@@ -371,8 +377,8 @@ data:
     .services-group > div {
       background: var(--chrome-face);
       border: 2px solid;
-      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
-      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner);
+      border-color: var(--bevel-raised-border);
+      box-shadow: var(--bevel-raised-shadow);
       padding: 3px;
     }
     .services-group > button {
@@ -410,7 +416,7 @@ data:
       color: var(--text) !important;
       background: var(--chrome-face);
       border: 1px solid;
-      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+      border-color: var(--bevel-raised-border);
       box-shadow: inset -1px -1px var(--chrome-shadow);
     }
     .services-group > button::after {
@@ -424,8 +430,8 @@ data:
     .service-card {
       background: var(--chrome-face) !important;
       border: 2px solid !important;
-      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
-      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
+      border-color: var(--bevel-raised-border) !important;
+      box-shadow: var(--bevel-raised-shadow) !important;
       transform: none !important;
     }
     .service-card:active {
@@ -452,7 +458,7 @@ data:
     }
     .service-card .service-container [class*='bg-theme'] {
       border: 1px solid;
-      border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+      border-color: var(--bevel-sunken-border);
     }
 
     /* Header: a taskbar. The bar is raised, the greeting is a Start-style button with a small flag, and
@@ -461,8 +467,8 @@ data:
     #information-widgets {
       background: var(--chrome-face) !important;
       border: 2px solid !important;
-      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
-      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
+      border-color: var(--bevel-raised-border) !important;
+      box-shadow: var(--bevel-raised-shadow) !important;
       backdrop-filter: none !important;
       padding: 3px 4px !important;
     }
@@ -481,8 +487,8 @@ data:
       position: relative;
       background: var(--chrome-face) !important;
       border: 2px solid !important;
-      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight) !important;
-      box-shadow: inset -1px -1px var(--chrome-shadow), inset 1px 1px var(--chrome-inner) !important;
+      border-color: var(--bevel-raised-border) !important;
+      box-shadow: var(--bevel-raised-shadow) !important;
       padding: 3px 12px 3px 28px !important;
     }
     .information-widget-greeting::before {
@@ -516,7 +522,7 @@ data:
     .information-widget-datetime {
       background: var(--chrome-face) !important;
       border: 2px solid !important;
-      border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow) !important;
+      border-color: var(--bevel-sunken-border) !important;
       box-shadow: none !important;
       padding: 2px 10px !important;
       margin: 0 !important;

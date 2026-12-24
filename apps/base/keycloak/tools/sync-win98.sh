@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vendors the win98-theme file the Keycloak themes use into vendor/win98-theme.css, at one exact
+# Vendors the win98-theme file the Keycloak themes use into theme/vendor/win98-theme.css, at one exact
 # version: the package's win98-classes.css (its tokens plus every opt-in class, nothing that
 # restyles bare elements). Both themes load that single file.
 #
@@ -7,7 +7,7 @@
 #
 # Why a copy: kustomize's configMapGenerator can only read files inside this directory, and the
 # login page should not depend on npm being reachable when a pod starts. The version is written in
-# the banner at the top of the file. After running this, commit vendor/ and push; Flux rolls
+# the banner at the top of the file. After running this, commit theme/vendor/ and push; Flux rolls
 # Keycloak because the theme ConfigMap name changes with its content.
 #
 # The tarball comes from the npm registry and is checked against the registry's own sha512
@@ -33,5 +33,5 @@ if [ "$actual" != "$expected" ]; then
 fi
 
 tar -xzf "$tmp/package.tgz" -C "$tmp" package/dist/win98-classes.css
-cp "$tmp/package/dist/win98-classes.css" "$here/vendor/win98-theme.css"
-echo "vendored ${package}@${version}: win98-classes.css -> vendor/win98-theme.css"
+cp "$tmp/package/dist/win98-classes.css" "$here/../theme/vendor/win98-theme.css"
+echo "vendored ${package}@${version}: win98-classes.css -> theme/vendor/win98-theme.css"
