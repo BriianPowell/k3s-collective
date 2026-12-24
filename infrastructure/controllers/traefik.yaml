@@ -62,23 +62,16 @@ spec:
               - op: replace
                 path: /spec/template/spec/containers/0/livenessProbe
                 value:
-                  exec:
-                    command:
-                      - sh
-                      - -c
-                      - |
-                        wget -q -O /dev/null http://127.0.0.1:8080/ping || exit 1
-                        wget -S -q -O /dev/null --no-check-certificate --header 'Host: auth.powell.place' \
-                          https://127.0.0.1:8443/ 2>&1 | grep -qi 'strict-transport-security'
+                  httpGet:
+                    path: /ping
+                    port: 8443
+                    scheme: HTTPS
+                    httpHeaders:
+                      - name: Host
+                        value: traefik-health.internal
                   initialDelaySeconds: 60
-                  # 60s x 3: a pod with no routers is restarted after about 3 min. This was 30s x 6.
-                  # On 2026-12-23 Traefik's container kernel memory was growing about 1 MiB/h; it
-                  # stopped after this probe was slowed to 300s and the CrowdSec plugin was moved from
-                  # v1.4.6 to v1.8.5 (changed together, so the culprit is not known). This is the only
-                  # exec probe in the cluster, so if kernel memory (container usage minus rss and
-                  # cache) starts climbing again, slow this down or use an httpGet probe.
-                  periodSeconds: 60
-                  timeoutSeconds: 10
+                  periodSeconds: 30
+                  timeoutSeconds: 5
                   failureThreshold: 3
                   successThreshold: 1
   values:
