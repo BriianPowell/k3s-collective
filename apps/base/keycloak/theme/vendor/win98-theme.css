@@ -1,0 +1,1131 @@
+/*! @briianpowell/win98-theme 0.7.0 - https://github.com/BriianPowell/win98-theme */
+/*
+ * Colours and the font stack for the Windows 98 look. No fonts or images ship in this package;
+ * the app supplies its own @font-face for 'Windows 95' (or whatever it wants first in the stack).
+ *
+ * Light is the default. Dark follows prefers-color-scheme, and data-theme="light" or
+ * data-theme="dark" on <html> forces one (Storybook's toolbar uses it).
+ */
+@layer win98 {
+  :root {
+    color-scheme: light dark;
+
+    /* Window chrome */
+    --chrome-face: #c0c0c0;
+    --chrome-face-hover: #dfdfdf;
+    --chrome-highlight: #ffffff;
+    --chrome-inner: #dfdfdf;
+    --chrome-shadow: #808080;
+    --chrome-dark: #000000;
+    --chrome-title-start: #000080;
+    --chrome-title-mid: #1a5fad;
+    --chrome-title-end: #1084d0;
+    --chrome-title-text: #ffffff;
+    --chrome-title-inactive: #b5b5b5;
+    --chrome-face-pressed: #b8b8b8;
+
+    /* The bevels as values, for CSS that cannot use the .win98-* classes (a framework's own markup):
+       on a 2px solid border, set border-color to a -border value and box-shadow to a -shadow value.
+       A pressed box takes --bevel-sunken-border with --bevel-pressed-shadow. They are computed here
+       on :root, so override the --chrome-* colours there too, not on a descendant. */
+    --bevel-raised-border: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    --bevel-raised-shadow:
+      inset -1px -1px 0 var(--chrome-shadow), inset 1px 1px 0 var(--chrome-inner);
+    --bevel-sunken-border: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    --bevel-sunken-shadow: inset 1px 1px 0 var(--chrome-dark);
+    --bevel-pressed-shadow:
+      inset 1px 1px 0 var(--chrome-dark), inset -1px -1px 0 var(--chrome-inner);
+
+    /* The desktop behind the windows, and the taskbar's height (also where a window or menu that
+       sits above the taskbar stops: bottom: var(--taskbar-height)) */
+    --desktop-bg: #008080;
+    --taskbar-height: 38px;
+
+    /* Page content */
+    --content-face: #c0c0c0;
+    --content-panel: #ffffff;
+    /* Text fields stay white in both colour schemes, as they did on Windows. */
+    --content-field: #ffffff;
+    --content-text: #000000;
+    /* Disabled text and placeholders: darker than the classic #808080, which is only 2.3:1 on
+       the #c0c0c0 face. A white emboss on top keeps the "greyed out" look. */
+    --content-muted: #404040;
+    --content-link: #000080;
+    --content-link-hover: #0000ee;
+    --content-selection: #000080;
+    --content-selection-text: #ffffff;
+
+    /* Tooltips stay pale yellow in both colour schemes, as on Windows. */
+    --tooltip-bg: #ffffe1;
+    --tooltip-text: #000000;
+
+    /* Status colours, used by alerts, invalid fields and meters */
+    --status-danger: #c9190b;
+    --status-warning: #f0ab00;
+    --status-success: #3e8635;
+
+    --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-size: 0.875rem;
+    --font-size-small: 0.8125rem;
+    /* The Windows 95 pixel font has one weight, and the browser's faked bold smears it. Bold text
+       is drawn by doubling the glyph one pixel to the right instead. With a font that has a real
+       bold, set --font-weight-bold: 700 and --bold-shadow: none. */
+    --font-weight-bold: 400;
+    --bold-shadow: 1px 0 0 currentColor;
+
+    --scrollbar-size: 17px;
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 0.75rem;
+    --space-lg: 1.25rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --content-panel: #bdbab2;
+      --desktop-bg: #06191f;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    --content-panel: #bdbab2;
+    --desktop-bg: #06191f;
+  }
+}
+
+/**
+ * Classic Windows 98 scrollbars for in-window content.
+ * WebKit: arrow buttons + dithered track + 3D thumb. Firefox: closest fallback via scrollbar-color.
+ */
+
+.win95Scrollbar {
+  scrollbar-width: auto;
+  scrollbar-color: var(--chrome-shadow) var(--chrome-face);
+  scrollbar-gutter: stable;
+}
+
+/* Up */
+.win95Scrollbar::-webkit-scrollbar-button:vertical:start:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M4 1 L7 6 H1 Z'/%3E%3C/svg%3E");
+}
+
+/* Down */
+.win95Scrollbar::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 2 H7 L4 7 Z'/%3E%3C/svg%3E");
+}
+
+/* Left */
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:start:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 4 L6 1 V7 Z'/%3E%3C/svg%3E");
+}
+
+/* Right */
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M2 1 V7 L7 4 Z'/%3E%3C/svg%3E");
+}
+
+.win95Scrollbar::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  background: var(--chrome-face);
+}
+
+.win95Scrollbar::-webkit-scrollbar-corner {
+  background: var(--chrome-face);
+  border: 1px solid;
+  border-color: var(--chrome-shadow) var(--chrome-highlight)
+    var(--chrome-highlight) var(--chrome-shadow);
+}
+
+.win95Scrollbar::-webkit-scrollbar-track {
+  background:
+    linear-gradient(
+      45deg,
+      var(--chrome-highlight) 25%,
+      transparent 25% 75%,
+      var(--chrome-highlight) 75%
+    ),
+    linear-gradient(
+      45deg,
+      var(--chrome-highlight) 25%,
+      transparent 25% 75%,
+      var(--chrome-highlight) 75%
+    ),
+    var(--chrome-face);
+  background-position:
+    0 0,
+    1px 1px;
+  background-size: 2px 2px;
+}
+
+.win95Scrollbar::-webkit-scrollbar-track:vertical {
+  border-left: 1px solid var(--chrome-shadow);
+  border-right: 1px solid var(--chrome-highlight);
+}
+
+.win95Scrollbar::-webkit-scrollbar-track:horizontal {
+  border-top: 1px solid var(--chrome-shadow);
+  border-bottom: 1px solid var(--chrome-highlight);
+}
+
+.win95Scrollbar::-webkit-scrollbar-thumb {
+  background: var(--chrome-face);
+  border: 2px solid;
+  border-color: var(--bevel-raised-border);
+  box-shadow:
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.win95Scrollbar::-webkit-scrollbar-thumb:vertical {
+  min-height: 32px;
+}
+
+.win95Scrollbar::-webkit-scrollbar-thumb:horizontal {
+  min-width: 32px;
+}
+
+.win95Scrollbar::-webkit-scrollbar-button {
+  display: block;
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  appearance: none;
+  background-color: var(--chrome-face);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 9px 9px;
+  border: 2px solid;
+  border-color: var(--bevel-raised-border);
+  box-shadow:
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.win95Scrollbar::-webkit-scrollbar-button:vertical:start:increment,
+.win95Scrollbar::-webkit-scrollbar-button:vertical:end:decrement,
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:start:increment,
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:end:decrement {
+  display: none;
+}
+
+.win95Scrollbar::-webkit-scrollbar-button:active {
+  border-color: var(--chrome-shadow) var(--chrome-highlight)
+    var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-dark),
+    inset -1px -1px 0 #dfdfdf;
+  background-position: 5px 5px;
+}
+
+/*
+ * Opt-in classes for the Windows 98 looks. Load tokens.css first.
+ *
+ * elements.css restyles bare elements, so loading it changes every <button>, <input> and <table>
+ * on the page. This file changes nothing until an element has one of these classes, so an app can
+ * use the bevels (or a framework's own markup can borrow them) without restyling the rest. It is
+ * the same raised and sunken recipes as elements.css (see the notes at the top of that file).
+ *
+ * The classes draw the look only: borders, colours, the pressed state and the focus rectangle.
+ * Size and space them yourself (padding, min-width, display).
+ *
+ * Like the rest of the package this is in @layer win98, so the app's own unlayered CSS wins.
+ *
+ *   .win98-button           a push button; add .win98-button-pressed (or aria-pressed="true") for the
+ *                           pressed look, which is also what :active draws
+ *   .win98-raised           a raised panel on the window face
+ *   .win98-inset            a sunken panel on the content colour (like a text field's well)
+ *   .win98-inset-chrome     a sunken panel on the window face (like a status bar cell)
+ *   .win98-sr-only          hides something visually but keeps it for screen readers
+ */
+@layer win98 {
+  .win98-button {
+    appearance: none;
+    border: 2px solid;
+    border-color: var(--bevel-raised-border);
+    background: var(--chrome-face);
+    box-shadow: var(--bevel-raised-shadow);
+    color: var(--content-text);
+    cursor: default;
+    outline: none;
+  }
+
+  .win98-button:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--chrome-face-hover);
+  }
+
+  .win98-button:active:not(:disabled, [aria-disabled='true']),
+  .win98-button-pressed,
+  .win98-button[aria-pressed='true'] {
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-pressed-shadow);
+  }
+
+  .win98-button:focus-visible {
+    outline: 1px dotted var(--chrome-dark);
+    outline-offset: -5px;
+  }
+
+  .win98-button:disabled,
+  .win98-button[aria-disabled='true'] {
+    color: var(--content-muted);
+    cursor: not-allowed;
+    text-shadow: 1px 1px 0 var(--chrome-highlight);
+  }
+
+  .win98-raised,
+  .win98-inset,
+  .win98-inset-chrome {
+    border: 2px solid;
+  }
+
+  .win98-raised {
+    background: var(--chrome-face);
+    border-color: var(--bevel-raised-border);
+  }
+
+  .win98-inset,
+  .win98-inset-chrome {
+    border-color: var(--bevel-sunken-border);
+  }
+
+  .win98-inset {
+    background: var(--content-panel);
+  }
+
+  .win98-inset-chrome {
+    background: var(--chrome-face);
+  }
+
+  .win98-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/*
+ * Opt-in classes for window chrome: the frame, title bar, toolbar, tabs, status bar and taskbar of
+ * a Windows 98 style application window. Load tokens.css and classes.css first (several of these
+ * are used together with .win98-button, .win98-raised and .win98-inset).
+ *
+ * Like classes.css, nothing changes until an element has one of these classes. They draw the look
+ * only: colours, borders, bevels and the type. Position and size the window, and add behaviour
+ * (dragging, resizing, focus), in the app. Pictures (window icons, the caption button glyphs, the
+ * resize grip) are the app's too; the package ships no images.
+ *
+ * Like the rest of the package this is in @layer win98, so the app's own unlayered CSS wins.
+ *
+ *   Window      .win98-window  > .win98-titlebar (+ -inactive, -title, -controls, -button)
+ *                              > .win98-toolbar (+ -group, -button)  .win98-address
+ *                              > .win98-window-body > .win98-tabs, .win98-window-frame >
+ *                                .win98-client
+ *                              > .win98-statusbar > .win98-statusbar-pane
+ *   Tabs        .win98-tabs > .win98-tabs-list > .win98-tab (+ -active) > .win98-tab-link
+ *   Desktop     .win98-desktop (the teal background; fill the viewport or a container with it)
+ *   Taskbar     .win98-taskbar > .win98-taskbar-button (+ -pressed), .win98-taskbar-separator,
+ *                                .win98-taskbar-tray
+ */
+@layer win98 {
+  /* ---- Window frame and title bar ------------------------------------------------------ */
+
+  /* A raised frame. Give it a position and a size. */
+  .win98-window {
+    display: flex;
+    flex-direction: column;
+    padding: 2px;
+    overflow: hidden;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--bevel-raised-border);
+    box-shadow: 1px 1px 0 var(--chrome-dark);
+  }
+
+  .win98-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 3px 4px;
+    background: linear-gradient(
+      90deg,
+      var(--chrome-title-start) 0%,
+      var(--chrome-title-mid) 12%,
+      var(--chrome-title-end) 100%
+    );
+    color: var(--chrome-title-text);
+    font-family: var(--font-win95);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight-bold);
+    text-shadow: var(--bold-shadow);
+    user-select: none;
+  }
+
+  /* A window that does not have focus. */
+  .win98-titlebar-inactive {
+    background: linear-gradient(90deg, var(--chrome-shadow) 0%, var(--chrome-title-inactive) 100%);
+  }
+
+  .win98-titlebar-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .win98-titlebar-controls {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    padding-right: 1px;
+  }
+
+  /* A caption button (minimize, maximize, close). Use it with .win98-button, and put the glyph
+     inside. */
+  .win98-titlebar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 23px;
+    padding: 0;
+    color: var(--chrome-dark);
+    text-shadow: none;
+  }
+
+  /* ---- Toolbar and address bar ----------------------------------------------------------- */
+
+  .win98-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 6px 7px;
+    background: var(--chrome-face);
+    border-bottom: 1px solid var(--chrome-shadow);
+  }
+
+  .win98-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  /* A square toolbar button. Use it with .win98-button, and put the icon inside. */
+  .win98-toolbar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+  }
+
+  /* The address field (an <input> or a div). Use it with .win98-inset. */
+  .win98-address {
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    padding: 5px 9px;
+    color: var(--content-text);
+    font-family: var(--font-win95);
+    font-size: 0.9375rem;
+    cursor: default;
+    outline: none;
+  }
+
+  /* ---- Window body: tabs, framed content, sunken client area ------------------------------ */
+
+  .win98-window-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 4px 5px 2px;
+    background: var(--chrome-face);
+  }
+
+  /* The raised frame around the client area (sits under the tabs). */
+  .win98-window-frame {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 4px 4px 2px;
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--bevel-raised-border);
+  }
+
+  /* The sunken area where the content scrolls. */
+  .win98-client {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--content-panel);
+    border: 1px solid;
+    border-color: var(--bevel-sunken-border);
+  }
+
+  /* ---- Tabs ----------------------------------------------------------------------------- */
+  /* <nav class="win98-tabs"><ul class="win98-tabs-list"><li class="win98-tab win98-tab-active">
+     <a class="win98-tab-link">. Put the tabs directly above .win98-window-frame. */
+
+  .win98-tabs {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    flex-shrink: 0;
+    margin: 0 0 -1px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    background: transparent;
+  }
+
+  .win98-tabs::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--chrome-highlight);
+  }
+
+  .win98-tabs-list {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .win98-tab {
+    position: relative;
+    z-index: 1;
+    margin: 0 1px 0 0;
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-highlight)
+      var(--chrome-highlight);
+    border-radius: 5px 5px 0 0;
+  }
+
+  /* The rounded top corners are drawn with two small squares. */
+  .win98-tab::before,
+  .win98-tab::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    width: 3px;
+    height: 3px;
+    background: var(--chrome-face);
+    pointer-events: none;
+  }
+
+  .win98-tab::before {
+    left: -1px;
+    border-top: 1px solid var(--chrome-highlight);
+    border-left: 1px solid var(--chrome-highlight);
+    border-radius: 4px 0 0;
+  }
+
+  .win98-tab::after {
+    right: -1px;
+    border-top: 1px solid var(--chrome-dark);
+    border-right: 1px solid var(--chrome-dark);
+    border-radius: 0 4px 0 0;
+  }
+
+  .win98-tab:hover {
+    background: var(--chrome-face-hover);
+  }
+
+  .win98-tab-active,
+  .win98-tab-active:hover {
+    z-index: 2;
+    padding-top: 3px;
+    background: var(--chrome-face);
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-face)
+      var(--chrome-highlight);
+  }
+
+  .win98-tab-link {
+    position: relative;
+    display: block;
+    padding: 4px 12px 5px;
+    color: var(--content-text);
+    font-family: var(--font-win95);
+    font-size: var(--font-size);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* Hides the frame's top edge under the selected tab. */
+  .win98-tab-active .win98-tab-link::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--chrome-face);
+  }
+
+  /* ---- Status bar ----------------------------------------------------------------------- */
+
+  .win98-statusbar {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 2px 3px 4px;
+    background: var(--chrome-face);
+  }
+
+  /* One sunken cell. Set its width (and flex-grow for the main cell) in the app. */
+  .win98-statusbar-pane {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 3px 5px;
+    overflow: hidden;
+    color: var(--content-text);
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--bevel-sunken-border);
+    font-family: var(--font-win95);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---- Taskbar -------------------------------------------------------------------------- */
+  /* Position it (fixed to the bottom, say) and give it a height in the app. */
+
+  /* The desktop behind the windows. --desktop-bg is teal in light and near-black in dark; a site
+     with a wallpaper layers its image over this colour. */
+  .win98-desktop {
+    background: var(--desktop-bg);
+  }
+
+  .win98-taskbar {
+    display: flex;
+    box-sizing: border-box;
+    height: var(--taskbar-height);
+    align-items: center;
+    gap: 4px;
+    padding: 3px 4px;
+    color: var(--content-text);
+    background: var(--chrome-face);
+    border-top: 1px solid var(--chrome-highlight);
+    box-shadow: inset 0 1px 0 var(--chrome-highlight);
+    font-family: var(--font-win95);
+    font-size: var(--font-size-small);
+  }
+
+  .win98-taskbar-separator {
+    flex: 0 0 3px;
+    align-self: stretch;
+    margin: 2px 0;
+    border-left: 1px solid var(--chrome-highlight);
+    border-right: 1px solid var(--chrome-shadow);
+  }
+
+  /* The Start button and window buttons. Use with .win98-button; set the padding and width, and
+     put an icon and a label inside. */
+  .win98-taskbar-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    height: 32px;
+    overflow: hidden;
+    font-family: var(--font-win95);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    text-overflow: ellipsis;
+    text-shadow: var(--bold-shadow);
+    white-space: nowrap;
+  }
+
+  /* The button of the active window: held down, with the classic checkered face. Use it with
+     .win98-button-pressed. */
+  .win98-taskbar-button-pressed {
+    background:
+      linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.45) 25%,
+        transparent 25% 75%,
+        rgba(255, 255, 255, 0.45) 75%
+      ),
+      linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.45) 25%,
+        transparent 25% 75%,
+        rgba(255, 255, 255, 0.45) 75%
+      ),
+      var(--chrome-face-pressed);
+    background-position:
+      0 0,
+      1px 1px;
+    background-size: 2px 2px;
+  }
+
+  /* The notification area (clock and tray icons). */
+  .win98-taskbar-tray {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 3px 11px 3px 9px;
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--bevel-sunken-border);
+  }
+
+  /* ---- High contrast / forced colors ------------------------------------------------------ */
+  /* Backgrounds are replaced in forced-colors mode, so a title bar would lose its colour. */
+  @media (forced-colors: active) {
+    .win98-titlebar {
+      forced-color-adjust: none;
+      background: ActiveCaption !important;
+      color: CaptionText;
+    }
+
+    .win98-titlebar-inactive {
+      background: InactiveCaption !important;
+      color: InactiveCaptionText;
+    }
+
+    .win98-tab-active {
+      border-bottom-color: Canvas;
+    }
+  }
+}
+
+/*
+ * Opt-in classes for the interactive parts of a Windows 98 interface: menus, a tree view, a list
+ * view, tooltips and the message box layout. Load tokens.css and classes.css first.
+ *
+ * Like classes.css and window.css, nothing changes until an element has one of these classes, and
+ * they draw the look only. Opening and closing, positioning (a menu needs `position: absolute` or
+ * a popover, a tooltip needs a place to sit) and keyboard handling are the app's job; the states
+ * are styled from the ARIA attributes the pattern needs anyway, so wiring them up for assistive
+ * technology also draws them. The check marks and arrows are masks painted in the text colour, so
+ * they turn white on the navy highlight and follow forced colours.
+ *
+ *   Menu bar    .win98-menubar > .win98-menubar-item           (aria-expanded="true" while open)
+ *   Menu        .win98-menu > .win98-menu-item, .win98-menu-separator
+ *               items: role="menuitem" | "menuitemcheckbox" | "menuitemradio", aria-checked,
+ *               aria-disabled, aria-haspopup="menu" (draws the submenu arrow),
+ *               data-active for the item your script has focused; .win98-menu-shortcut for the
+ *               right-aligned key hint
+ *   Tree view   .win98-tree (role="tree") with li[role="treeitem"] > .win98-tree-label and nested
+ *               ul[role="group"]; aria-expanded draws the +/- box, aria-selected the highlight
+ *   List view   .win98-listview around a <table>: raised column headers, aria-selected rows
+ *   Tooltip     .win98-tooltip (role="tooltip")
+ *   Message box .win98-messagebox > .win98-messagebox-icon + .win98-messagebox-text, then
+ *               .win98-messagebox-buttons
+ */
+@layer win98 {
+  /* ---- Menu bar ------------------------------------------------------------------------- */
+
+  .win98-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 2px;
+    list-style: none;
+    background: var(--chrome-face);
+    color: var(--content-text);
+  }
+
+  /* An item is flat until you point at it: raised on hover, sunken while its menu is open. A
+     <button> works too (the resets below cancel the push-button look from elements.css). */
+  .win98-menubar-item {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 2px 8px;
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    color: inherit;
+    cursor: default;
+    font: inherit;
+    white-space: nowrap;
+  }
+
+  .win98-menubar-item:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled, [aria-expanded='true']) {
+    background: transparent;
+    border-color: var(--chrome-highlight) var(--chrome-shadow) var(--chrome-shadow)
+      var(--chrome-highlight);
+    box-shadow: none;
+    padding: 2px 8px;
+  }
+
+  .win98-menubar-item[aria-expanded='true'],
+  .win98-menubar-item:active:not([aria-disabled='true'], :disabled) {
+    background: transparent;
+    border-color: var(--bevel-sunken-border);
+    box-shadow: none;
+    padding: 3px 7px 1px 9px;
+  }
+
+  .win98-menubar-item:focus-visible {
+    outline: none;
+  }
+
+  .win98-menubar-item:is([aria-disabled='true'], :disabled) {
+    color: var(--content-muted);
+    cursor: default;
+    text-shadow: 1px 1px 0 var(--chrome-highlight);
+  }
+
+  /* ---- Menu ------------------------------------------------------------------------------ */
+
+  .win98-menu {
+    box-sizing: border-box;
+    min-width: 10rem;
+    margin: 0;
+    padding: 2px;
+    list-style: none;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--bevel-raised-border);
+    box-shadow: inset -1px -1px 0 var(--chrome-shadow);
+    color: var(--content-text);
+  }
+
+  .win98-menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    /* The left gutter holds the check mark or bullet; the right one the submenu arrow. */
+    padding: 3px 1.5rem 3px 1.5rem;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+    cursor: default;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .win98-menu-item:is(:hover, :focus-visible, [data-active]):not([aria-disabled='true'], :disabled),
+  .win98-menu-item:active:not([aria-disabled='true'], :disabled) {
+    background: var(--content-selection);
+    border: 0;
+    box-shadow: none;
+    color: var(--content-selection-text);
+    outline: none;
+    padding: 3px 1.5rem;
+  }
+
+  .win98-menu-item:is([aria-disabled='true'], :disabled) {
+    color: var(--content-muted);
+    cursor: default;
+    text-shadow: 1px 1px 0 var(--chrome-highlight);
+  }
+
+  /* An item under the pointer or keyboard that is disabled keeps its embossed grey, as on
+     Windows; the highlight skips it. */
+
+  .win98-menu-shortcut {
+    margin-left: auto;
+    padding-left: 2rem;
+  }
+
+  .win98-menu-separator {
+    height: 0;
+    margin: 3px 0;
+    padding: 0;
+    list-style: none;
+    border: 0;
+    border-top: 1px solid var(--chrome-shadow);
+    border-bottom: 1px solid var(--chrome-highlight);
+  }
+
+  /* Check mark, radio bullet and submenu arrow: masks painted with the text colour. */
+  .win98-menu-item[aria-checked='true']::before,
+  .win98-menu-item[aria-haspopup]::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    background: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    transform: translateY(-50%);
+  }
+
+  .win98-menu-item[aria-checked='true']::before {
+    left: 0.5rem;
+    width: 9px;
+    height: 9px;
+  }
+
+  .win98-menu-item[role='menuitemcheckbox'][aria-checked='true']::before {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'><path d='M0 4h1v1H0zM1 5h1v1H1zM2 6h1v1H2zM3 5h1v1H3zM4 4h1v1H4zM5 3h1v1H5zM6 2h1v1H6zM7 1h1v1H7zM1 4h1v1H1zM2 5h1v1H2zM3 4h1v1H3zM4 3h1v1H4zM5 2h1v1H5zM6 1h1v1H6zM7 0h1v1H7z'/></svg>");
+  }
+
+  .win98-menu-item[role='menuitemradio'][aria-checked='true']::before {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'><path d='M3 1h3v1H3zM2 2h5v1H2zM1 3h7v3H1zM2 6h5v1H2zM3 7h3v1H3z'/></svg>");
+  }
+
+  .win98-menu-item[aria-haspopup]::after {
+    right: 0.5rem;
+    width: 5px;
+    height: 9px;
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='5' height='9' shape-rendering='crispEdges'><path d='M0 0h1v9H0zM1 1h1v7H1zM2 2h1v5H2zM3 3h1v3H3zM4 4h1v1H4z'/></svg>");
+  }
+
+  /* ---- Tree view ----------------------------------------------------------------------- */
+
+  .win98-tree {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 2px;
+    overflow: auto;
+    list-style: none;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-sunken-shadow);
+    color: var(--content-text);
+  }
+
+  .win98-tree ul {
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    list-style: none;
+  }
+
+  .win98-tree [role='treeitem'] {
+    margin: 0;
+    padding: 0;
+  }
+
+  .win98-tree [role='treeitem'][aria-expanded='false'] > ul {
+    display: none;
+  }
+
+  .win98-tree-label {
+    position: relative;
+    display: inline-block;
+    /* Room for the expander box on every row, so leaves and folders line up. */
+    margin-left: 1.125rem;
+    padding: 1px 4px;
+    cursor: default;
+    white-space: nowrap;
+  }
+
+  [role='treeitem'][aria-selected='true'] > .win98-tree-label,
+  .win98-tree-label:is(:focus-visible, [data-active]) {
+    background: var(--content-selection);
+    color: var(--content-selection-text);
+    outline: none;
+  }
+
+  /* The +/- box, in the margin the label leaves for it. */
+  [role='treeitem'][aria-expanded] > .win98-tree-label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -1.125rem;
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    background-color: var(--content-field);
+    background-image: linear-gradient(var(--content-text), var(--content-text)),
+      linear-gradient(var(--content-text), var(--content-text));
+    background-position: center;
+    background-repeat: no-repeat;
+    /* The horizontal bar is always there; the vertical one only while collapsed. */
+    background-size:
+      5px 1px,
+      1px 5px;
+    border: 1px solid var(--chrome-shadow);
+    transform: translateY(-50%);
+  }
+
+  [role='treeitem'][aria-expanded='true'] > .win98-tree-label::before {
+    background-size:
+      5px 1px,
+      0 0;
+  }
+
+  /* ---- List view ----------------------------------------------------------------------- */
+
+  /* A scrolling well around a <table>. The headers are the raised buttons elements.css already
+     draws; rows are chosen, not hovered, so the pointer does not highlight. */
+  .win98-listview {
+    box-sizing: border-box;
+    overflow: auto;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-sunken-shadow);
+    color: var(--content-text);
+  }
+
+  .win98-listview table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .win98-listview th {
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .win98-listview tbody tr:hover td {
+    background: transparent;
+    color: inherit;
+  }
+
+  .win98-listview tbody tr:is([aria-selected='true'], [data-active]) td,
+  .win98-listview tbody tr:is([aria-selected='true'], [data-active]):hover td {
+    background: var(--content-selection);
+    color: var(--content-selection-text);
+  }
+
+  /* ---- Tooltip ----------------------------------------------------------------------- */
+
+  .win98-tooltip {
+    box-sizing: border-box;
+    max-width: 20rem;
+    padding: 2px 4px;
+    background: var(--tooltip-bg);
+    border: 1px solid var(--chrome-dark);
+    color: var(--tooltip-text);
+    font-size: var(--font-size-small);
+    line-height: 1.3;
+    pointer-events: none;
+  }
+
+  /* ---- Message box -------------------------------------------------------------------- */
+
+  /* The body of a small dialog: an icon beside the message, then a centred row of buttons. The
+     icon is the app's picture (or a glyph); this only gives it a slot. */
+  .win98-messagebox {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md) var(--space-lg);
+    align-items: center;
+    padding: var(--space-lg);
+    min-width: 16rem;
+  }
+
+  .win98-messagebox-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .win98-messagebox-text {
+    margin: 0;
+  }
+
+  .win98-messagebox-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  /* ---- Windows High Contrast / forced colors ----------------------------------------------- */
+
+  @media (forced-colors: active) {
+    .win98-menu,
+    .win98-tooltip {
+      border-color: CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .win98-menu-item:is(:hover, :focus-visible, [data-active]):not([aria-disabled='true'], :disabled),
+    [role='treeitem'][aria-selected='true'] > .win98-tree-label,
+    .win98-tree-label:is(:focus-visible, [data-active]),
+    .win98-listview tbody tr:is([aria-selected='true'], [data-active]) td {
+      forced-color-adjust: none;
+      background: Highlight !important;
+      color: HighlightText !important;
+    }
+
+    .win98-menu-item:is([aria-disabled='true'], :disabled),
+    .win98-menubar-item:is([aria-disabled='true'], :disabled) {
+      color: GrayText;
+      text-shadow: none;
+    }
+
+    .win98-menu-separator {
+      border-color: CanvasText;
+    }
+
+    /* The check mark, bullet and arrow are masks filled with the text colour; forced colours would
+       otherwise paint that fill in the page background and hide them. */
+    .win98-menu-item[aria-checked='true']::before,
+    .win98-menu-item[aria-haspopup]::after {
+      forced-color-adjust: none;
+      background-color: currentColor;
+    }
+
+    .win98-menubar-item:is(:hover, :focus-visible, [aria-expanded='true']) {
+      border-color: CanvasText;
+    }
+
+    [role='treeitem'][aria-expanded] > .win98-tree-label::before {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      background-image: linear-gradient(CanvasText, CanvasText), linear-gradient(CanvasText, CanvasText);
+      border-color: CanvasText;
+    }
+  }
+}

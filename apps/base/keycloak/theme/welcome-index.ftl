@@ -14,13 +14,15 @@
     <meta name="robots" content="noindex">
     <title>Powell's Place</title>
     <link rel="icon" type="image/png" href="${baseUrl}${resourcesPath}/img/favicon.png">
+    <#-- The package's tokens and window classes first (one vendored file) (vendor/, see sync-win98.sh), then this page's own. -->
+    <link rel="stylesheet" href="${baseUrl}${resourcesPath}/css/win98-theme.css">
     <link rel="stylesheet" href="${baseUrl}${resourcesPath}/css/welcome.css">
   </head>
   <body data-page-id="welcome">
-    <main class="window">
-      <header class="title-bar">
+    <main class="window win98-window">
+      <header class="win98-titlebar">
         <img class="title-icon" src="${baseUrl}${resourcesPath}/img/favicon.png" alt="" width="16" height="16">
-        <h1 class="title-text">Powell's Place</h1>
+        <h1 class="title-text win98-titlebar-title">Powell's Place</h1>
       </header>
       <div class="window-body">
         <#if bootstrap>
@@ -28,7 +30,7 @@
           <p>Initial server setup is required. Create an administrator with the server's <code>bootstrap-admin</code> command, then reload this page.</p>
         <#else>
           <p>Sign in to manage your account.</p>
-          <a class="button" href="${baseUrl}realms/inferno/account/">Sign in</a>
+          <a class="button win98-button" href="${baseUrl}realms/inferno/account/">Sign in</a>
           <#if adminConsoleEnabled>
             <p class="admin-link"><a href="${baseUrl}admin/master/console/">Administration</a></p>
           </#if>

@@ -188,6 +188,8 @@ spec:
             items:
               - key: theme.properties
                 path: login/theme.properties
+              - key: win98-theme.css
+                path: login/resources/css/win98-theme.css
               - key: tokens.css
                 path: login/resources/css/tokens.css
               - key: win98.css
@@ -204,6 +206,8 @@ spec:
                 path: welcome/theme.properties
               - key: welcome-index.ftl
                 path: welcome/index.ftl
+              - key: win98-theme.css
+                path: welcome/resources/css/win98-theme.css
               - key: welcome.css
                 path: welcome/resources/css/welcome.css
               - key: w-95-sans-serif.woff2

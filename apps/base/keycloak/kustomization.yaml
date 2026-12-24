@@ -45,6 +45,9 @@ configMapGenerator:
   - name: keycloak-theme-powell
     files:
       - theme.properties=theme/theme.properties
+      # The win98-theme package, vendored at one version (theme/sync-win98.sh): the palette and
+      # bevel values for both themes, and the window classes for the welcome page.
+      - win98-theme.css=theme/vendor/win98-theme.css
       - tokens.css=theme/tokens.css
       - win98.css=theme/win98.css
       - keycloak.css=theme/keycloak.css

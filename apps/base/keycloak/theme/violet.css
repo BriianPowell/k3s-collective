@@ -1,7 +1,8 @@
 /*
  * Reference:
- * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, --accent-violet)
+ * https://github.com/BriianPowell/win98-theme (the palette this theme's tokens.css follows)
  * Overrides tokens.css and win98.css: only the title bar and the checkbox accent change colour.
+ * The violet (#6b4c9a) is this theme's own; it is not a token in the shared package.
  */
 
 :root {

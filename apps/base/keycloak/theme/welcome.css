@@ -1,9 +1,11 @@
 /*
  * Reference:
- * https://github.com/BriianPowell/powell-place (src/theme/desktop.css, win98-controls.css)
- * Welcome page for the server root. Same palette, font and wallpaper as the login pages
- * (css/tokens.css), repeated here because the welcome theme is standalone and cannot load
- * another theme's files.
+ * https://github.com/BriianPowell/win98-theme
+ * Welcome page for the server root. The window, its title bar and the button are the package's
+ * classes (.win98-window, .win98-titlebar, .win98-button), loaded from the vendored copies beside
+ * this file; what is left here is the page layout, the desktop and the wallpaper. The welcome
+ * theme is standalone and cannot load another theme's files, which is why it has its own copy of
+ * the font rule and the wallpaper settings.
  */
 
 @font-face {
@@ -14,16 +16,12 @@
   font-display: swap;
 }
 
+/* This page is always the night desktop (it declares color-scheme: light so the browser does not
+   darken it), and the Windows 95 font has one weight: keep the plain 700 for the title and button. */
 :root {
   --desktop-bg: #06191f;
-  --chrome-face: #c0c0c0;
-  --chrome-highlight: #ffffff;
-  --chrome-shadow: #808080;
-  --chrome-dark: #000000;
-  --chrome-title-start: #000080;
-  --chrome-title-end: #1084d0;
-  --content-text: #000000;
-  --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+  --font-weight-bold: 700;
+  --bold-shadow: none;
 }
 
 * {
@@ -61,38 +59,22 @@ body::before {
   filter: brightness(0.7) saturate(0.78);
 }
 
-/* Raised Win98 window */
 .window {
   width: 100%;
   max-width: 26rem;
-  padding: 2px;
-  background: var(--chrome-face);
-  border: 2px solid;
-  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
-  box-shadow: 1px 1px 0 var(--chrome-dark);
 }
 
-.title-bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 4px;
-  background: linear-gradient(90deg, var(--chrome-title-start) 0%, #1a5fad 12%, var(--chrome-title-end) 100%);
-  color: #fff;
-  user-select: none;
+/* The title text is an <h1>: take the title bar's size and weight instead of the heading's. */
+.title-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.2;
 }
 
 /* The 32px icon is drawn at 16px here, so let the browser scale it smoothly; pixelated scaling
    drops every other pixel and looks jagged. */
 .title-icon {
   image-rendering: auto;
-}
-
-.title-text {
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.2;
 }
 
 .window-body {
@@ -117,42 +99,18 @@ body::before {
 }
 
 .admin-link a {
-  color: #000080;
+  color: var(--content-link);
 }
 
 .admin-link a:hover {
-  color: #0000ee;
+  color: var(--content-link-hover);
 }
 
-/* Beveled button; the pressed state inverts the bevel */
+/* The button's bevel is .win98-button; this is its size and text. */
 .button {
   display: block;
   padding: 0.5rem 1rem;
-  background: var(--chrome-face);
-  border: 2px solid;
-  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
-  box-shadow:
-    inset -1px -1px 0 var(--chrome-shadow),
-    inset 1px 1px 0 #dfdfdf;
-  color: var(--content-text);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-  cursor: default;
-}
-
-.button:hover {
-  background: #dfdfdf;
-}
-
-.button:active {
-  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
-  box-shadow:
-    inset 1px 1px 0 var(--chrome-dark),
-    inset -1px -1px 0 #dfdfdf;
-}
-
-.button:focus-visible {
-  outline: 1px dotted var(--chrome-dark);
-  outline-offset: -5px;
 }

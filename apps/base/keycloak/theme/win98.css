@@ -25,7 +25,7 @@
 .pf-v5-c-login__main {
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
+  border-color: var(--bevel-raised-border);
   box-shadow: 1px 1px 0 var(--chrome-dark);
   padding: 2px;
   color: var(--content-text);
@@ -40,14 +40,14 @@
   margin: 0;
   padding: 3px 4px;
   border-top: 0;
-  background: linear-gradient(90deg, var(--chrome-title-start) 0%, #1a5fad 12%, var(--chrome-title-end) 100%);
-  color: #fff;
+  background: linear-gradient(90deg, var(--chrome-title-start) 0%, var(--chrome-title-mid) 12%, var(--chrome-title-end) 100%);
+  color: var(--chrome-title-text);
 }
 
 .pf-v5-c-login__main-header .pf-v5-c-title,
 #kc-page-title {
   margin: 0;
-  color: #fff;
+  color: var(--chrome-title-text);
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;
@@ -71,15 +71,15 @@ a,
 
 a:hover,
 .pf-v5-c-button.pf-m-link:hover {
-  color: #0000ee;
+  color: var(--content-link-hover);
 }
 
 /* Inputs: sunken white fields */
 .pf-v5-c-form-control {
-  background: #fff;
+  background: var(--content-field);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
-  box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  border-color: var(--bevel-sunken-border);
+  box-shadow: var(--bevel-sunken-shadow);
   color: var(--content-text);
   --pf-v5-c-form-control--BorderColor: transparent;
   --pf-v5-c-form-control--before--BorderWidth: 0;
@@ -108,8 +108,8 @@ a:hover,
 }
 
 .pf-v5-c-login ::selection {
-  background: var(--chrome-title-start);
-  color: #fff;
+  background: var(--content-selection);
+  color: var(--content-selection-text);
 }
 
 /* Links showed a dotted outline when focused (Internet Explorer). */
@@ -131,10 +131,8 @@ a:focus-visible {
   appearance: none;
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark) var(--chrome-highlight);
-  box-shadow:
-    inset -1px -1px 0 var(--chrome-shadow),
-    inset 1px 1px 0 #dfdfdf;
+  border-color: var(--bevel-raised-border);
+  box-shadow: var(--bevel-raised-shadow);
   color: var(--content-text);
   cursor: default;
   --pf-v5-c-button--before--BorderWidth: 0;
@@ -152,31 +150,23 @@ a:focus-visible {
 
 /* The dialog's default button has an extra thin black border outside the bevel. */
 .pf-v5-c-button.pf-m-primary.pf-m-block {
-  box-shadow:
-    0 0 0 1px var(--chrome-dark),
-    inset -1px -1px 0 var(--chrome-shadow),
-    inset 1px 1px 0 #dfdfdf;
+  box-shadow: 0 0 0 1px var(--chrome-dark), var(--bevel-raised-shadow);
 }
 
 .pf-v5-c-button.pf-m-primary.pf-m-block:active:not(:disabled) {
-  box-shadow:
-    0 0 0 1px var(--chrome-dark),
-    inset 1px 1px 0 var(--chrome-dark),
-    inset -1px -1px 0 #dfdfdf;
+  box-shadow: 0 0 0 1px var(--chrome-dark), var(--bevel-pressed-shadow);
 }
 
 .pf-v5-c-button:hover:not(:disabled),
 .pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-control):hover:not(:disabled) {
-  background: #dfdfdf;
+  background: var(--chrome-face-hover);
   color: var(--content-text);
 }
 
 .pf-v5-c-button:active:not(:disabled),
 .pf-v5-c-button:is(.pf-m-primary, .pf-m-secondary, .pf-m-control):active:not(:disabled) {
-  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
-  box-shadow:
-    inset 1px 1px 0 var(--chrome-dark),
-    inset -1px -1px 0 #dfdfdf;
+  border-color: var(--bevel-sunken-border);
+  box-shadow: var(--bevel-pressed-shadow);
 }
 
 .pf-v5-c-button:focus-visible {
@@ -207,7 +197,7 @@ a:focus-visible {
 .pf-v5-c-alert {
   background: var(--content-panel);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
+  border-color: var(--bevel-sunken-border);
   box-shadow: none;
   color: var(--content-text);
 }
@@ -244,10 +234,10 @@ label.pf-v5-c-check {
   width: 15px;
   height: 15px;
   margin: 0;
-  background: #fff;
+  background: var(--content-field);
   border: 2px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight) var(--chrome-shadow);
-  box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  border-color: var(--bevel-sunken-border);
+  box-shadow: var(--bevel-sunken-shadow);
   cursor: default;
 }
 
@@ -278,5 +268,5 @@ label.pf-v5-c-check {
 /* Required-field stars: PatternFly's red on the field labels, and the same red on the
    "* Required fields" legend, which otherwise fell back to the text colour and did not match. */
 .pf-v5-c-form__label-required {
-  color: #c9190b;
+  color: var(--status-danger);
 }
