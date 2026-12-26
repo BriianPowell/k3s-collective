@@ -1,4 +1,4 @@
-/*! @briianpowell/win98-theme 0.9.0 - https://github.com/BriianPowell/win98-theme */
+/*! @briianpowell/win98-theme 0.10.0 - https://github.com/BriianPowell/win98-theme */
 /*
  * Colours and the font stack for the Windows 98 look. No fonts or images ship in this package;
  * the app supplies its own @font-face for 'Windows 95' (or whatever it wants first in the stack).
@@ -45,6 +45,10 @@
        sits above the taskbar stops: bottom: var(--taskbar-height)) */
     --desktop-bg: #008080;
     --taskbar-height: 38px;
+    /* For an app that draws a wallpaper on the desktop: put the filter on the picture and the overlay
+       on a layer above it. Both are neutral by day and dim the wallpaper at night. */
+    --desktop-wallpaper-filter: none;
+    --desktop-wallpaper-overlay: transparent;
 
     /* Page content */
     --content-face: #c0c0c0;
@@ -91,12 +95,16 @@
     :root:not([data-theme='light']) {
       --content-panel: #bdbab2;
       --desktop-bg: #06191f;
+      --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
+      --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
     }
   }
 
   :root[data-theme='dark'] {
     --content-panel: #bdbab2;
     --desktop-bg: #06191f;
+    --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
+    --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
   }
 }
 
@@ -105,123 +113,123 @@
  * WebKit: arrow buttons + dithered track + 3D thumb. Firefox: closest fallback via scrollbar-color.
  */
 
-.win95Scrollbar {
-  scrollbar-width: auto;
-  scrollbar-color: var(--chrome-shadow) var(--chrome-face);
-  scrollbar-gutter: stable;
-}
+@layer win98 {
+  .win95Scrollbar {
+    scrollbar-gutter: stable;
+  }
 
-/* Up */
-.win95Scrollbar::-webkit-scrollbar-button:vertical:start:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M4 1 L7 6 H1 Z'/%3E%3C/svg%3E");
-}
+  /* Non-auto scrollbar-color overrides the WebKit pseudo-elements when both are supported. */
+  @supports not selector(::-webkit-scrollbar) {
+    .win95Scrollbar {
+      scrollbar-color: var(--chrome-shadow) var(--chrome-face);
+    }
+  }
 
-/* Down */
-.win95Scrollbar::-webkit-scrollbar-button:vertical:end:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 2 H7 L4 7 Z'/%3E%3C/svg%3E");
-}
+  /* Up */
+  .win95Scrollbar::-webkit-scrollbar-button:vertical:start:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M4 1 L7 6 H1 Z'/%3E%3C/svg%3E");
+  }
 
-/* Left */
-.win95Scrollbar::-webkit-scrollbar-button:horizontal:start:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 4 L6 1 V7 Z'/%3E%3C/svg%3E");
-}
+  /* Down */
+  .win95Scrollbar::-webkit-scrollbar-button:vertical:end:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 2 H7 L4 7 Z'/%3E%3C/svg%3E");
+  }
 
-/* Right */
-.win95Scrollbar::-webkit-scrollbar-button:horizontal:end:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M2 1 V7 L7 4 Z'/%3E%3C/svg%3E");
-}
+  /* Left */
+  .win95Scrollbar::-webkit-scrollbar-button:horizontal:start:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 4 L6 1 V7 Z'/%3E%3C/svg%3E");
+  }
 
-.win95Scrollbar::-webkit-scrollbar {
-  width: var(--scrollbar-size);
-  height: var(--scrollbar-size);
-  background: var(--chrome-face);
-}
+  /* Right */
+  .win95Scrollbar::-webkit-scrollbar-button:horizontal:end:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M2 1 V7 L7 4 Z'/%3E%3C/svg%3E");
+  }
 
-.win95Scrollbar::-webkit-scrollbar-corner {
-  background: var(--chrome-face);
-  border: 1px solid;
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
-}
+  .win95Scrollbar::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+    background: var(--chrome-face);
+  }
 
-.win95Scrollbar::-webkit-scrollbar-track {
-  background:
-    linear-gradient(
-      45deg,
-      var(--chrome-highlight) 25%,
-      transparent 25% 75%,
-      var(--chrome-highlight) 75%
-    ),
-    linear-gradient(
-      45deg,
-      var(--chrome-highlight) 25%,
-      transparent 25% 75%,
-      var(--chrome-highlight) 75%
-    ),
-    var(--chrome-face);
-  background-position:
-    0 0,
-    1px 1px;
-  background-size: 2px 2px;
-}
+  .win95Scrollbar::-webkit-scrollbar-corner {
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight)
+      var(--chrome-highlight) var(--chrome-shadow);
+  }
 
-.win95Scrollbar::-webkit-scrollbar-track:vertical {
-  border-left: 1px solid var(--chrome-shadow);
-  border-right: 1px solid var(--chrome-highlight);
-}
+  .win95Scrollbar::-webkit-scrollbar-track {
+    background:
+      linear-gradient(
+        45deg,
+        var(--chrome-highlight) 25%,
+        transparent 25% 75%,
+        var(--chrome-highlight) 75%
+      ),
+      linear-gradient(
+        45deg,
+        var(--chrome-highlight) 25%,
+        transparent 25% 75%,
+        var(--chrome-highlight) 75%
+      ),
+      var(--chrome-face);
+    background-position:
+      0 0,
+      1px 1px;
+    background-size: 2px 2px;
+  }
 
-.win95Scrollbar::-webkit-scrollbar-track:horizontal {
-  border-top: 1px solid var(--chrome-shadow);
-  border-bottom: 1px solid var(--chrome-highlight);
-}
+  .win95Scrollbar::-webkit-scrollbar-track:vertical {
+    border-left: 1px solid var(--chrome-shadow);
+    border-right: 1px solid var(--chrome-highlight);
+  }
 
-.win95Scrollbar::-webkit-scrollbar-thumb {
-  background: var(--chrome-face);
-  border: 2px solid;
-  border-color: var(--bevel-raised-border);
-  box-shadow:
-    inset -1px -1px 0 var(--chrome-shadow),
-    inset 1px 1px 0 #dfdfdf;
-}
+  .win95Scrollbar::-webkit-scrollbar-track:horizontal {
+    border-top: 1px solid var(--chrome-shadow);
+    border-bottom: 1px solid var(--chrome-highlight);
+  }
 
-.win95Scrollbar::-webkit-scrollbar-thumb:vertical {
-  min-height: 32px;
-}
+  .win95Scrollbar::-webkit-scrollbar-thumb {
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--bevel-raised-border);
+    box-shadow: var(--bevel-raised-shadow);
+  }
 
-.win95Scrollbar::-webkit-scrollbar-thumb:horizontal {
-  min-width: 32px;
-}
+  .win95Scrollbar::-webkit-scrollbar-thumb:vertical {
+    min-height: 32px;
+  }
 
-.win95Scrollbar::-webkit-scrollbar-button {
-  display: block;
-  width: var(--scrollbar-size);
-  height: var(--scrollbar-size);
-  appearance: none;
-  background-color: var(--chrome-face);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 9px 9px;
-  border: 2px solid;
-  border-color: var(--bevel-raised-border);
-  box-shadow:
-    inset -1px -1px 0 var(--chrome-shadow),
-    inset 1px 1px 0 #dfdfdf;
-}
+  .win95Scrollbar::-webkit-scrollbar-thumb:horizontal {
+    min-width: 32px;
+  }
 
-.win95Scrollbar::-webkit-scrollbar-button:vertical:start:increment,
-.win95Scrollbar::-webkit-scrollbar-button:vertical:end:decrement,
-.win95Scrollbar::-webkit-scrollbar-button:horizontal:start:increment,
-.win95Scrollbar::-webkit-scrollbar-button:horizontal:end:decrement {
-  display: none;
-}
+  .win95Scrollbar::-webkit-scrollbar-button {
+    display: block;
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+    appearance: none;
+    background-color: var(--chrome-face);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 9px 9px;
+    border: 2px solid;
+    border-color: var(--bevel-raised-border);
+    box-shadow: var(--bevel-raised-shadow);
+  }
 
-.win95Scrollbar::-webkit-scrollbar-button:active {
-  border-color: var(--chrome-shadow) var(--chrome-highlight)
-    var(--chrome-highlight) var(--chrome-shadow);
-  box-shadow:
-    inset 1px 1px 0 var(--chrome-dark),
-    inset -1px -1px 0 #dfdfdf;
-  background-position: 5px 5px;
+  .win95Scrollbar::-webkit-scrollbar-button:vertical:start:increment,
+  .win95Scrollbar::-webkit-scrollbar-button:vertical:end:decrement,
+  .win95Scrollbar::-webkit-scrollbar-button:horizontal:start:increment,
+  .win95Scrollbar::-webkit-scrollbar-button:horizontal:end:decrement {
+    display: none;
+  }
+
+  .win95Scrollbar::-webkit-scrollbar-button:active {
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-pressed-shadow);
+    background-position: 5px 5px;
+  }
 }
 
 /*
@@ -250,7 +258,7 @@
     border: 2px solid;
     border-color: var(--bevel-raised-border);
     background: var(--chrome-face);
-    box-shadow: var(--bevel-raised-shadow);
+    box-shadow: var(--bevel-raised-shadow), var(--win98-default-button-ring, 0 0 transparent);
     color: var(--content-text);
     cursor: default;
     outline: none;
@@ -264,7 +272,7 @@
   .win98-button-pressed,
   .win98-button[aria-pressed='true'] {
     border-color: var(--bevel-sunken-border);
-    box-shadow: var(--bevel-pressed-shadow);
+    box-shadow: var(--bevel-pressed-shadow), var(--win98-default-button-ring, 0 0 transparent);
   }
 
   .win98-button:focus-visible {
@@ -598,6 +606,96 @@
     background: var(--chrome-face);
   }
 
+  /* ---- Property sheet ------------------------------------------------------------------ */
+  /* Add .win98-property-sheet to a .win98-window. Use button.win98-tab-link in each .win98-tab
+     wrapper, with role="tab" and aria-selected. The app supplies tab navigation and panel state. */
+
+  .win98-property-sheet {
+    box-sizing: border-box;
+    color: var(--content-text);
+    font: var(--font-size-small) / 1.2 var(--font-win95);
+  }
+
+  .win98-property-sheet > .win98-titlebar {
+    padding: 1px 2px;
+    min-height: 18px;
+    box-sizing: border-box;
+    font-size: inherit;
+  }
+
+  .win98-property-body {
+    padding: 8px 6px 6px;
+  }
+
+  .win98-property-body > .win98-tabs {
+    padding-inline: 2px;
+  }
+
+  .win98-property-body > .win98-tabs::after,
+  .win98-property-body .win98-tab::before,
+  .win98-property-body .win98-tab::after {
+    content: none;
+  }
+
+  .win98-property-body .win98-tab {
+    margin-inline-end: 0;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .win98-property-body .win98-tab:has(> [aria-selected='true']) {
+    padding-top: 2px;
+    background: var(--chrome-face);
+    border-bottom-color: var(--chrome-face);
+  }
+
+  .win98-property-body button.win98-tab-link,
+  .win98-property-body button.win98-tab-link:active {
+    min-width: 0;
+    min-height: 0;
+    padding: 2px 6px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    font: inherit;
+    cursor: default;
+  }
+
+  .win98-property-body .win98-tab-link:focus-visible {
+    outline: 1px dotted var(--chrome-dark);
+    outline-offset: -2px;
+  }
+
+  .win98-property-panel {
+    padding: 0.75rem;
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--bevel-raised-border);
+    box-shadow: inset -1px -1px 0 var(--chrome-shadow);
+  }
+
+  .win98-property-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 6px 1px 0;
+  }
+
+  .win98-property-actions > .win98-button {
+    min-width: 4.6875rem;
+    min-height: 1.4375rem;
+    padding: 2px 8px;
+    font: inherit;
+  }
+
+  .win98-property-actions > .win98-button:active:not(:disabled) {
+    padding: 3px 7px 1px 9px;
+  }
+
+  .win98-property-actions > .win98-button[type='submit']:not(:disabled, [aria-disabled='true']) {
+    --win98-default-button-ring: 0 0 0 1px var(--chrome-dark);
+  }
+
   /* ---- Status bar ----------------------------------------------------------------------- */
 
   .win98-statusbar {
@@ -729,8 +827,18 @@
       color: InactiveCaptionText;
     }
 
-    .win98-tab-active {
+    .win98-tab-active,
+    .win98-property-body .win98-tab:has(> [aria-selected='true']) {
       border-bottom-color: Canvas;
+    }
+
+    .win98-property-body .win98-tab-link:focus-visible {
+      outline-color: CanvasText;
+    }
+
+    .win98-property-actions > .win98-button[type='submit']:not(:disabled, [aria-disabled='true'], :focus-visible) {
+      outline: 1px solid ButtonText;
+      outline-offset: 0;
     }
   }
 }

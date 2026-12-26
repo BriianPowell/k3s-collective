@@ -80,6 +80,13 @@ spec:
     podDisruptionBudget:
       enabled: true
       minAvailable: 1
+    # hostPort means two Traefik pods cannot overlap on one node, so replace them one at a time
+    # (the chart's default surges a second pod onto the same node, which would stay Pending).
+    updateStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxUnavailable: 1
+        maxSurge: 0
     deployment:
       revisionHistoryLimit: 3
       # k3s klipper-lb + externalTrafficPolicy: Local requires a pod on every node
@@ -103,15 +110,25 @@ spec:
       - key: node-role.kubernetes.io/master
         operator: Exists
         effect: NoSchedule
+    # The entrypoints below bind the node's own ports (hostPort), so there is no LoadBalancer
+    # Service and k3s's klipper-lb (svclb) does not front Traefik. svclb DNATs and MASQUERADEs
+    # (`iptables -t nat -A POSTROUTING -j MASQUERADE` in its pods), so every client reached Traefik
+    # as the svclb pod's IP, and Plex, Tautulli, CrowdSec and the access log never saw the real
+    # address. externalTrafficPolicy: Local did not help: the masquerade happens inside svclb.
+    # With hostPort the packet keeps its source address. The Service stays (ClusterIP) because
+    # CoreDNS rewrites *.powell.place to traefik.kube-system.svc for in-cluster clients
+    # (infrastructure/configs/coredns-custom.yaml).
+    # Rollback: remove the hostPort lines, set type back to LoadBalancer and externalTrafficPolicy
+    # Local; k3s recreates the svclb pods.
     service:
       labels:
         app.kubernetes.io/component: service
       spec:
+        type: ClusterIP
         ipFamilyPolicy: PreferDualStack
-        # Preserve client source IP to the Traefik pod (default Cluster SNATs to node IP)
-        externalTrafficPolicy: Local
     ports:
       web:
+        hostPort: 80
         http:
           redirections:
             entryPoint:
@@ -127,6 +144,7 @@ spec:
       plex:
         # Plex Media Server LAN (IngressRouteTCP → media/plex-media-server). Do not forward :32400 on WAN.
         port: 32400
+        hostPort: 32400
         expose:
           default: true
         exposedPort: 32400
@@ -134,6 +152,7 @@ spec:
       mqtt:
         # Plain MQTT for LAN (ESP8266, etc.) via IngressRouteTCP → Mosquitto. Do not forward :1883 on WAN.
         port: 1883
+        hostPort: 1883
         expose:
           default: true
         exposedPort: 1883
@@ -141,11 +160,13 @@ spec:
       mqtts:
         # Public MQTT over TLS (IngressRouteTCP → Mosquitto). Forward WAN 8883 to Traefik LB.
         port: 8883
+        hostPort: 8883
         expose:
           default: true
         exposedPort: 8883
         protocol: TCP
       websecure:
+        hostPort: 443
         http:
           middlewares:
             - kube-system-crowdsec-bouncer@kubernetescrd

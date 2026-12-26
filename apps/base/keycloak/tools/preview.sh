@@ -23,7 +23,7 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-image="${KC_IMAGE:-quay.io/keycloak/keycloak:26.7.5}"
+image="${KC_IMAGE:-quay.io/keycloak/keycloak:26.8.4}"
 runtime="$(command -v podman || command -v docker)" || { echo 'need podman or docker' >&2; exit 1; }
 
 # Stage the themes exactly as the Deployment mounts them: render the manifests, then for every

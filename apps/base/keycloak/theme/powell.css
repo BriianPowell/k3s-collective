@@ -27,23 +27,6 @@
   font-display: block;
 }
 
-/*
- * The package switches its palette with prefers-color-scheme, so the login page follows the
- * visitor's setting exactly as powell.place does. theme.properties keeps darkMode=false so the
- * parent's dark tokens never fight with these. The wallpaper is dimmed at night.
- */
-:root {
-  --desktop-wallpaper-filter: none;
-  --desktop-wallpaper-overlay: transparent;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
-    --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
-  }
-}
-
 /* ===== 2. PatternFly components ===== */
 
 .pf-v5-c-login,
@@ -319,7 +302,8 @@ label.pf-v5-c-check {
   --pf-v5-global--FontSize--xs: 0.75rem;
 }
 
-/* Desktop: wallpaper behind everything, dimmed in dark mode like the site */
+/* The package supplies the desktop palette and wallpaper dimming. theme.properties keeps the
+   parent theme's dark palette from competing with them. */
 html,
 body {
   min-height: 100%;

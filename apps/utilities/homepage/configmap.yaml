@@ -315,18 +315,6 @@ data:
       font-display: block;
     }
 
-    /* The wallpaper is dimmed at night; the desktop colour under it is the package's. */
-    :root {
-      --wall-filter: none;
-      --wall-overlay: transparent;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --wall-filter: brightness(0.48) saturate(0.78);
-        --wall-overlay: rgba(0, 0, 32, 0.34);
-      }
-    }
-
     * {
       font-family: var(--font-win95) !important;
       -webkit-font-smoothing: none;
@@ -349,14 +337,14 @@ data:
       z-index: -2;
       /* --wallpaper is set by custom.js; the fallback is the first of them. */
       background: var(--wallpaper, url('/images/wallpaper-1.webp')) center / cover no-repeat;
-      filter: var(--wall-filter);
+      filter: var(--desktop-wallpaper-filter);
     }
     body::after {
       content: '';
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: var(--wall-overlay);
+      background: var(--desktop-wallpaper-overlay);
       pointer-events: none;
     }
     #__next, #__next > div, #page_wrapper, #page_container, #inner_wrapper, #inner_wrapper_tabs,
