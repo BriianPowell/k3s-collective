@@ -43,13 +43,13 @@ spec:
     email: brian@powell.place
     privateKeySecretRef:
       name: zerossl-account-key
-    # Registers the ACME account once with ZeroSSL's EAB credentials. The key id is substituted by
-    # Flux from Secret/zerossl-eab in flux-system (see zerossl-onepassword-item.yaml).
+    # Registers the ACME account once with ZeroSSL's EAB credentials; the HMAC key comes from
+    # Secret/zerossl-eab (zerossl-onepassword-item.yaml).
     externalAccountBinding:
-      keyID: ${ZEROSSL_EAB_KID:=unset}
+      keyID: ZEROSSL_EAB_KID_TODO
       keySecretRef:
         name: zerossl-eab
-        key: eab_hmac_key
+        key: EAB-HMAC-Key
       keyAlgorithm: HS256
     solvers:
       - dns01:

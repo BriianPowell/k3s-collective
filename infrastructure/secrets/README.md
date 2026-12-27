@@ -20,7 +20,7 @@ The operator is deployed by Flux (`infrastructure/controllers/onepassword.yaml`)
 | -------- | ---------- | ----------- | ------------------- |
 | Cloudflare API token | `infrastructure/configs/onepassword-item.yaml` | `cert-manager` | `infra-configs` |
 | Flux GitHub App | `infrastructure/configs/flux-github-app-item.yaml` | `flux-system` | `infra-configs` |
-| ZeroSSL ACME EAB (Plex cert) | `infrastructure/configs/zerossl-onepassword-item.yaml` | `cert-manager`, `flux-system` | `infra-configs` |
+| ZeroSSL ACME EAB (Plex cert) | `infrastructure/configs/zerossl-onepassword-item.yaml` | `cert-manager` | `infra-configs` |
 | CrowdSec enroll key | `infrastructure/controllers/crowdsec-onepassword-item.yaml` | `crowdsec` | `infra-controllers` |
 | AdGuard exporter | `apps/base/adguard/onepassword-item.yaml` | `adguard` | `base` |
 | OAuth2 Proxy (OIDC) | apps/base/oauth2-proxy/onepassword-item.yaml | kube-system | base |
@@ -53,13 +53,8 @@ Item **Cloudflare**, field `api-token` → `Secret/cloudflare-api-token` (key `a
 
 ### ZeroSSL (cert-manager)
 
-Item **ZeroSSL**; one item feeds two Secrets named `zerossl-eab` (`cert-manager` and `flux-system`).
-
-| Label | Used by |
-|-------|---------|
-| `ZEROSSL_EAB_KID` | Flux substitutes it into `ClusterIssuer/zerossl` (`keyID`); must be a valid variable name |
-| `eab_hmac_key` | `ClusterIssuer/zerossl` `keySecretRef` |
-
+Item **ZeroSSL** (field `EAB-HMAC-Key`) → `Secret/zerossl-eab` in `cert-manager`, read by `ClusterIssuer/zerossl`.
+The operator copies every field into the Secret, so keep login details (password, one-time password) out of this item.
 ZeroSSL dashboard, Developer, ACME EAB credentials, Generate.
 
 ### CrowdSec

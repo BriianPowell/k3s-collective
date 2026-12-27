@@ -68,13 +68,6 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./infrastructure/configs
-  # ClusterIssuer/zerossl takes its EAB key id from here (infrastructure/configs/zerossl-onepassword-item.yaml).
-  # optional: the Kustomization still applies before 1Password has synced the Secret.
-  postBuild:
-    substituteFrom:
-      - kind: Secret
-        name: zerossl-eab
-        optional: true
   patches:
     - patch: |
         - op: replace
