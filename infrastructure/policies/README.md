@@ -8,6 +8,7 @@ Ingress-focused policies aligned with the [K3s CIS hardening guide](https://docs
 | -------- | ------------ |
 | `standard-ingress` | `media`, `monitoring`, `crowdsec`, `cert-manager`, `reflector`, `reloader` — Traefik pods, Prometheus pods and the namespace itself (cert-manager, reflector, reloader: no Traefik) |
 | `standard-egress` | `cert-manager`, `reflector`, `reloader` — LAN + cluster CIDRs + kube-system + monitoring + DNS + WAN :80/:443 |
+| `cert-manager-dns01-egress` | `cert-manager` controller pod only — DNS (53 UDP/TCP) to 1.1.1.1 and 8.8.8.8 for the DNS-01 self-check (`manifests/cert-manager-dns01-egress.yaml`) |
 | `allow-all-egress` | `media`: catch-all for a new, unlisted pod only. Every media pod, Deluge included, has its own egress policy in `manifests/media-egress.yaml` and is excluded here (`manifests/permissive-egress.yaml`) |
 | `deluge-egress` | `media` Deluge: DNS and the public internet only (RFC1918 and link-local blocked); torrent traffic leaves through the WireGuard tunnel, which the cluster sees as UDP to the VPN endpoint (`manifests/media-egress.yaml`) |
 | `monitoring-base-egress` + per-component | `monitoring` — DNS + same namespace for all; Prometheus pod CIDR and node metric ports, API-server access for Prometheus/Alloy/kube-state-metrics/operator, Alertmanager SMTP :587, Grafana WAN :80/:443 (`manifests/monitoring-egress.yaml`) |

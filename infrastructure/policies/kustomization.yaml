@@ -8,6 +8,7 @@ resources:
   - manifests/adguard-egress.yaml
   - manifests/adguard-ingress.yaml
   - manifests/atuin-egress.yaml
+  - manifests/cert-manager-dns01-egress.yaml
   - manifests/cnpg-egress.yaml
   - manifests/cnpg-ingress.yaml
   - manifests/cnpg-system-network.yaml

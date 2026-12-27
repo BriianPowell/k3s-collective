@@ -1,0 +1,38 @@
+# References:
+# https://kubernetes.io/docs/concepts/services-networking/network-policies/
+# https://cert-manager.io/docs/configuration/acme/dns01/#setting-nameservers-for-dns01-self-check
+#
+# Why: the cert-manager controller checks DNS-01 records against public resolvers
+# (--dns01-recursive-nameservers in infrastructure/controllers/cert-manager.yaml), because the
+# cluster resolver cached a stale "not found" for the challenge record and the challenge never
+# completed. standard-egress allows WAN only on TCP 80/443, so those lookups were rejected
+# ("read udp ...->8.8.8.8:53: connection refused"). Policies are additive, so this only opens
+# DNS to the two resolvers, for the controller pod only.
+#
+# Selects on app.kubernetes.io/name only (see standard-egress.yaml for why not part-of).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cert-manager-dns01-egress
+  namespace: cert-manager
+  labels:
+    app.kubernetes.io/component: network-policy
+    app.kubernetes.io/name: cert-manager
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cert-manager
+      app.kubernetes.io/component: controller
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 1.1.1.1/32
+        - ipBlock:
+            cidr: 8.8.8.8/32
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
