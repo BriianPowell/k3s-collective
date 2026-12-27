@@ -43,10 +43,11 @@ spec:
     email: brian@powell.place
     privateKeySecretRef:
       name: zerossl-account-key
+    # The key id is an identifier, not the secret (the HMAC key is); the pragma below tells ripsecrets so.
     # Registers the ACME account once with ZeroSSL's EAB credentials; the HMAC key comes from
     # Secret/zerossl-eab (zerossl-onepassword-item.yaml).
     externalAccountBinding:
-      keyID: ZEROSSL_EAB_KID_TODO
+      keyID: Ssf9XuEZqJWcNsO-eYCufA # pragma: allowlist secret
       keySecretRef:
         name: zerossl-eab
         key: EAB-HMAC-Key
