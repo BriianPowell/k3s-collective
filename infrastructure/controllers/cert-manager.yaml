@@ -43,7 +43,13 @@ spec:
         namespace: 'cert-manager'
     installCRDs: true
     extraArgs:
+      # Check DNS-01 records against public resolvers, not the cluster's. CoreDNS forwards to the
+      # node's resolver, which kept a stale "not found" answer for _acme-challenge.watch.powell.place
+      # (queried before the record existed), so the challenge sat at "not yet propagated" even though
+      # 1.1.1.1 and 8.8.8.8 returned the record (checked from a pod, 2026-12-26).
+      # https://cert-manager.io/docs/configuration/acme/dns01/#setting-nameservers-for-dns01-self-check
       - --dns01-recursive-nameservers-only
+      - --dns01-recursive-nameservers=1.1.1.1:53,8.8.8.8:53
     resources:
       requests:
         cpu: 10m
