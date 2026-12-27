@@ -68,6 +68,13 @@ metadata:
 spec:
   entryPoints:
     - websecure
+  # ZeroSSL certificate for this host only (apps/media/plex/certificate.yaml); every other host keeps
+  # the Let's Encrypt wildcard. Older LG webOS TVs (3.x/4.x) do not trust Let's Encrypt's root and
+  # report the server offline; ZeroSSL's chain ends in the older USERTrust root they trust.
+  # If this Secret is missing Traefik drops the whole router, so keep the Certificate in the same
+  # kustomization.
+  tls:
+    secretName: plex-watch-tls
   routes:
     - kind: Rule
       priority: 300
