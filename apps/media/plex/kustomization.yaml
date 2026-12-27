@@ -8,6 +8,7 @@ labels:
     includeTemplates: true
 
 resources:
+  - certificate.yaml
   - exporter.yaml
   - helm-release.yaml
   - ingress.yaml

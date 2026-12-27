@@ -21,3 +21,39 @@ spec:
             apiTokenSecretRef:
               name: cloudflare-api-token
               key: api_token
+---
+# ZeroSSL, for hosts that older TVs must trust. Let's Encrypt chains end in ISRG Root X1, which
+# LG webOS 3.x/4.x (2016-2019, e.g. the OLED B8) often lacks, so their Plex app reports the server
+# offline. ZeroSSL's chain ends in the older USERTrust root, which those TVs trust (forum reports,
+# not yet verified on this TV). Only the certificate that needs it uses this issuer.
+# https://cert-manager.io/docs/configuration/acme/#external-account-bindings
+# https://forums.plex.tv/t/lg-plex-player-suddenly-not-connecting-to-working-servers/747454
+# https://webostv.developer.lge.com/develop/specifications/tls
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: zerossl
+  labels:
+    app.kubernetes.io/component: cluster-issuer
+    app.kubernetes.io/name: zerossl
+    app.kubernetes.io/part-of: cert-manager
+spec:
+  acme:
+    server: https://acme.zerossl.com/v2/DV90
+    email: brian@powell.place
+    privateKeySecretRef:
+      name: zerossl-account-key
+    # Registers the ACME account once with ZeroSSL's EAB credentials. The key id is substituted by
+    # Flux from Secret/zerossl-eab in flux-system (see zerossl-onepassword-item.yaml).
+    externalAccountBinding:
+      keyID: ${ZEROSSL_EAB_KID:=unset}
+      keySecretRef:
+        name: zerossl-eab
+        key: eab_hmac_key
+      keyAlgorithm: HS256
+    solvers:
+      - dns01:
+          cloudflare:
+            apiTokenSecretRef:
+              name: cloudflare-api-token
+              key: api_token

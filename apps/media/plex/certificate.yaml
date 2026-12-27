@@ -1,0 +1,33 @@
+#
+# Certificate for watch.powell.place from ZeroSSL, for Plex clients that do not trust Let's Encrypt
+# (LG webOS 3.x/4.x: they report the server offline). Only this host uses it; everything else keeps
+# the Let's Encrypt wildcard. The issuer is in infrastructure/configs/cluster-issuer.yaml.
+#
+# The IngressRoute only references this Secret once the Certificate is Ready (see ingress.yaml):
+# Traefik drops a router whose tls.secretName does not exist yet, which would take Plex down.
+# https://cert-manager.io/docs/usage/certificate/
+#
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: plex-watch
+  namespace: media
+  labels:
+    app.kubernetes.io/component: certificate
+    app.kubernetes.io/name: plex-watch
+spec:
+  secretName: plex-watch-tls
+  duration: 2160h # 90d, ZeroSSL's lifetime
+  renewBefore: 360h # 15d
+  isCA: false
+  issuerRef:
+    name: zerossl
+    kind: ClusterIssuer
+  commonName: watch.powell.place
+  dnsNames:
+    - watch.powell.place
+  privateKey:
+    algorithm: RSA
+    encoding: PKCS1
+    size: 2048
+    rotationPolicy: Always

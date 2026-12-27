@@ -20,6 +20,7 @@ The operator is deployed by Flux (`infrastructure/controllers/onepassword.yaml`)
 | -------- | ---------- | ----------- | ------------------- |
 | Cloudflare API token | `infrastructure/configs/onepassword-item.yaml` | `cert-manager` | `infra-configs` |
 | Flux GitHub App | `infrastructure/configs/flux-github-app-item.yaml` | `flux-system` | `infra-configs` |
+| ZeroSSL ACME EAB (Plex cert) | `infrastructure/configs/zerossl-onepassword-item.yaml` | `cert-manager`, `flux-system` | `infra-configs` |
 | CrowdSec enroll key | `infrastructure/controllers/crowdsec-onepassword-item.yaml` | `crowdsec` | `infra-controllers` |
 | AdGuard exporter | `apps/base/adguard/onepassword-item.yaml` | `adguard` | `base` |
 | OAuth2 Proxy (OIDC) | apps/base/oauth2-proxy/onepassword-item.yaml | kube-system | base |
@@ -49,6 +50,17 @@ kubectl -n <namespace> get secret <name> -o json | jq -r '.data | keys[]'
 ### Cloudflare (cert-manager)
 
 Item **Cloudflare**, field `api-token` → `Secret/cloudflare-api-token` (key `api-token`). See [configs README](../configs/README.md).
+
+### ZeroSSL (cert-manager)
+
+Item **ZeroSSL**; one item feeds two Secrets named `zerossl-eab` (`cert-manager` and `flux-system`).
+
+| Label | Used by |
+|-------|---------|
+| `ZEROSSL_EAB_KID` | Flux substitutes it into `ClusterIssuer/zerossl` (`keyID`); must be a valid variable name |
+| `eab_hmac_key` | `ClusterIssuer/zerossl` `keySecretRef` |
+
+ZeroSSL dashboard, Developer, ACME EAB credentials, Generate.
 
 ### CrowdSec
 
