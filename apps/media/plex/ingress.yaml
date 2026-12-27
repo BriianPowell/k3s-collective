@@ -1,7 +1,8 @@
 # Plex at watch.powell.place (public, 443). Routes, highest priority first:
 #
-# 0. Two tokenless GET paths that clients cannot send a token on go straight to Plex: exactly
-#    /identity, and the playlist/segment URLs of a transcode session; see below.
+# 0. Tokenless requests that clients cannot add a token to go straight to Plex: GET exactly
+#    /identity, the playlist/segment URLs of a transcode session, and CORS preflight OPTIONS
+#    (not /player); see below.
 #
 # 1. Plex apps / API: requests that carry an X-Plex-Token (header or query) go straight to Plex,
 #    EXCEPT anything under /player. Apps cannot do an SSO redirect, so they need this route.
@@ -76,6 +77,24 @@ spec:
   tls:
     secretName: plex-watch-tls
   routes:
+    # Route 0, part 3: CORS preflights. The LG webOS app is a web app (origin
+    # https://app.plex.tv/tv-rn-webos); its API calls carry an X-Plex-Token header, so the browser
+    # first sends OPTIONS /media/providers, and a preflight can never carry that header. Behind the
+    # SSO redirect it got a 302, the browser fails a redirected preflight, and the TV showed the
+    # server offline even though /identity returned 200 (found 2026-12-27; the TLS certificate was
+    # not the cause). Plex answers a preflight itself in ~0 ms with the CORS headers, running no
+    # handler, so OPTIONS goes straight to it, with the same path exclusions as route 1.
+    - kind: Rule
+      priority: 300
+      match: >-
+        Host(`watch.powell.place`) && Method(`OPTIONS`)
+        && !PathRegexp(`(?i)player|\.\.|%|;|//|\\`)
+      middlewares:
+        - name: security
+          namespace: kube-system
+      services:
+        - name: plex-media-server
+          port: pms
     - kind: Rule
       priority: 300
       match: >-
