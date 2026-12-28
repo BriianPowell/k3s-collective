@@ -25,6 +25,7 @@ Ingress-focused policies aligned with the [K3s CIS hardening guide](https://docs
 | `media-container-limits` | `media` — per-container/pod/PVC min/max and defaults |
 | `standard-ingress` + CNPG | `homeassistant`, `nextcloud`, `keycloak`, `atuin` — as above plus the CloudNativePG operator pod |
 | `standard-egress` + CNPG | `homeassistant`, `nextcloud`, `keycloak` — adds `cnpg-system` to egress |
+| `nextcloud-smtp-egress` | `nextcloud` web and cron pods — adds public TCP :587 (outgoing mail) on top of `standard-egress` (`manifests/nextcloud-egress.yaml`) |
 | `obsidian-sync-ingress`, `obsidian-sync-egress` | `obsidian-sync` — CouchDB :5984 from Traefik pods, metrics :17986 from Prometheus; egress to DNS only (`manifests/obsidian-sync-network.yaml`) |
 | `onepassword-*` (default-deny ingress, `connect-ingress`, `base-egress`, `connect-egress`, `operator-egress`) | `onepassword` — only the operator reaches Connect :8080; Connect egress to public :443 only; operator egress to Connect and the API server (`manifests/onepassword-network.yaml`) |
 | `cnpg-operator-ingress`, `cnpg-operator-egress` | `cnpg-system` operator — webhooks :9443 from the API server (node and flannel addresses), metrics :8080 from Prometheus; egress to DNS, the API server and instance pods :8000/:5432 (`manifests/cnpg-system-network.yaml`) |
