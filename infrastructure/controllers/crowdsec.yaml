@@ -57,6 +57,12 @@ spec:
                 - "10.0.0.0/8"
                 - "172.16.0.0/12"
         db_config:
+          # The LAPI warned every 2 hours that SQLite was not in WAL mode and "might become
+          # unresponsive when inserting the community blocklist" (about 30k decisions). The chart's
+          # config.yaml sets use_wal: false. The database is on a local volume (not a network
+          # filesystem), which WAL needs. Only the LAPI opens it.
+          # https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#use_wal
+          use_wal: true
           flush:
             bouncers_autodelete:
               cert: 60m
