@@ -500,7 +500,8 @@ spec:
         - port: 80
           protocol: TCP
 ---
-# Kavita: standalone. Public web only (metadata providers, the Keycloak OIDC authority).
+# Kavita: standalone. Public web only (metadata providers, the Keycloak OIDC authority) and SMTP
+# submission :587 (Send To an e-reader).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -556,6 +557,8 @@ spec:
         - port: 443
           protocol: TCP
         - port: 80
+          protocol: TCP
+        - port: 587
           protocol: TCP
 ---
 # Metrics exporters: only the app they scrape, which is another pod in this namespace (any port,
