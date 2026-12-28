@@ -1,4 +1,4 @@
-/*! @briianpowell/win98-theme 0.10.0 - https://github.com/BriianPowell/win98-theme */
+/*! @briianpowell/win98-theme 0.13.1 - https://github.com/BriianPowell/win98-theme */
 /*
  * Colours and the font stack for the Windows 98 look. No fonts or images ship in this package;
  * the app supplies its own @font-face for 'Windows 95' (or whatever it wants first in the stack).
@@ -22,6 +22,7 @@
     --chrome-title-end: #1084d0;
     --chrome-title-text: #ffffff;
     --chrome-title-inactive: #b5b5b5;
+    --chrome-start-banner-end: #0000ff;
     --chrome-face-pressed: #b8b8b8;
 
     /* The bevels as values, for CSS that cannot use the .win98-* classes (a framework's own markup):
@@ -84,6 +85,12 @@
     --bold-shadow: 1px 0 0 currentColor;
 
     --scrollbar-size: 17px;
+    /* A complete background for native scrollbars and app-drawn tracks. */
+    --scrollbar-track-background:
+      linear-gradient(45deg, var(--chrome-highlight) 25%, transparent 25% 75%, var(--chrome-highlight) 75%)
+        0 0 / 2px 2px,
+      linear-gradient(45deg, var(--chrome-highlight) 25%, transparent 25% 75%, var(--chrome-highlight) 75%)
+        1px 1px / 2px 2px var(--chrome-face);
 
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
@@ -159,24 +166,7 @@
   }
 
   .win95Scrollbar::-webkit-scrollbar-track {
-    background:
-      linear-gradient(
-        45deg,
-        var(--chrome-highlight) 25%,
-        transparent 25% 75%,
-        var(--chrome-highlight) 75%
-      ),
-      linear-gradient(
-        45deg,
-        var(--chrome-highlight) 25%,
-        transparent 25% 75%,
-        var(--chrome-highlight) 75%
-      ),
-      var(--chrome-face);
-    background-position:
-      0 0,
-      1px 1px;
-    background-size: 2px 2px;
+    background: var(--scrollbar-track-background);
   }
 
   .win95Scrollbar::-webkit-scrollbar-track:vertical {
@@ -331,8 +321,8 @@
  *
  * Like classes.css, nothing changes until an element has one of these classes. They draw the look
  * only: colours, borders, bevels and the type. Position and size the window, and add behaviour
- * (dragging, resizing, focus), in the app. Pictures (window icons, the caption button glyphs, the
- * resize grip) are the app's too; the package ships no images.
+ * (dragging, resizing, focus), in the app. Caption glyphs and the resize grip are optional CSS
+ * shapes; supply your own window and toolbar icons.
  *
  * Like the rest of the package this is in @layer win98, so the app's own unlayered CSS wins.
  *
@@ -401,17 +391,76 @@
     padding-right: 1px;
   }
 
-  /* A caption button (minimize, maximize, close). Use it with .win98-button, and put the glyph
-     inside. */
+  /* Use with .win98-button. Supply a glyph or choose a data-win98-glyph below. */
   .win98-titlebar-button {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 25px;
     height: 23px;
+    min-width: 0;
+    min-height: 0;
     padding: 0;
     color: var(--chrome-dark);
     text-shadow: none;
+  }
+
+  .win98-titlebar-button[data-win98-glyph]::before {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    mask: var(--caption-glyph, linear-gradient(transparent, transparent)) center / contain no-repeat;
+  }
+
+  .win98-titlebar-button[data-win98-glyph='minimize']::before {
+    height: 3px;
+    mask: none;
+    translate: 0 5px;
+  }
+
+  .win98-titlebar-button[data-win98-glyph='maximize']::before {
+    /* A 2px title edge and 1px sides and bottom, like the Win98 glyph. */
+    box-sizing: border-box;
+    background: none;
+    border: solid currentColor;
+    border-width: 2px 1px 1px;
+    mask: none;
+  }
+
+  /* Whole-pixel outlines in the same 12px canvas. The masks use the button's ink color. */
+  .win98-titlebar-button[data-win98-glyph='restore'] {
+    --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path fill-rule='evenodd' d='M4 0H12V8H8V12H0V4H4Z M5 2H11V7H8V4H5Z M1 6H7V11H1Z'/></svg>");
+  }
+
+  .win98-titlebar-button[data-win98-glyph='close'] {
+    --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path d='M0 1h2v1H0zM10 1h2v1h-2z M1 2h2v1H1zM9 2h2v1H9z M2 3h2v1H2zM8 3h2v1H8z M3 4h2v1H3zM7 4h2v1H7z M4 5h4v1H4z M5 6h2v1H5z M4 7h4v1H4z M3 8h2v1H3zM7 8h2v1H7z M2 9h2v1H2zM8 9h2v1H8z M1 10h2v1H1zM9 10h2v1H9z M0 11h2v1H0zM10 11h2v1h-2z'/></svg>");
+  }
+
+  .win98-titlebar-button[data-win98-glyph='help'] {
+    --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path d='M4 1H8V2H9V4H8V5H7V7H5V5H6V4H7V2H5V4H3V2H4Z M5 8H7V10H5Z'/></svg>");
+  }
+
+  .win98-titlebar-button[data-win98-glyph]:active:not(:disabled, [aria-disabled='true'])::before {
+    transform: translate(1px, 1px);
+  }
+
+  /* Decorative only: the app supplies the hit area, positioning and resize behavior. */
+  .win98-resize-grip {
+    display: inline-block;
+    flex: none;
+    width: var(--win98-resize-grip-size, 13px);
+    height: var(--win98-resize-grip-size, 13px);
+    pointer-events: none;
+    /* Scale the three ridges with the square instead of adding more at larger sizes. */
+    background: repeating-linear-gradient(
+      to top left,
+      transparent 0 5.5%,
+      var(--_grip-highlight, var(--win98-resize-grip-highlight, var(--chrome-highlight))) 5.5% 11%,
+      var(--_grip-shadow, var(--win98-resize-grip-shadow, var(--chrome-shadow))) 11% 16.5%
+    );
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
   }
 
   /* ---- Toolbar and address bar ----------------------------------------------------------- */
@@ -827,6 +876,21 @@
       color: InactiveCaptionText;
     }
 
+    .win98-titlebar-button[data-win98-glyph]::before {
+      forced-color-adjust: none;
+      color: ButtonText;
+    }
+
+    .win98-titlebar-button[data-win98-glyph]:is(:disabled, [aria-disabled='true'])::before {
+      color: GrayText;
+    }
+
+    .win98-resize-grip {
+      forced-color-adjust: none;
+      --_grip-highlight: ButtonFace;
+      --_grip-shadow: ButtonText;
+    }
+
     .win98-tab-active,
     .win98-property-body .win98-tab:has(> [aria-selected='true']) {
       border-bottom-color: Canvas;
@@ -860,6 +924,7 @@
  *               aria-disabled, aria-haspopup="menu" (draws the submenu arrow),
  *               data-active for the item your script has focused; .win98-menu-shortcut for the
  *               right-aligned key hint
+ *   Start menu  .win98-start-menu-banner > span, beside the menu items
  *   Tree view   .win98-tree (role="tree") with li[role="treeitem"] > .win98-tree-label and nested
  *               ul[role="group"]; aria-expanded draws the +/- box, aria-selected the highlight
  *   List view   .win98-listview around a <table>: raised column headers, aria-selected rows
@@ -925,6 +990,26 @@
   }
 
   /* ---- Menu ------------------------------------------------------------------------------ */
+
+  .win98-start-menu-banner {
+    display: flex;
+    flex: none;
+    align-self: stretch;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: 1.375rem;
+    padding-block: 4px;
+    background: linear-gradient(180deg, var(--chrome-title-start) 78%, var(--chrome-start-banner-end));
+    color: var(--chrome-title-text);
+    font: 1rem / 1 var(--font-win95);
+  }
+
+  .win98-start-menu-banner > span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
 
   .win98-menu {
     box-sizing: border-box;
@@ -1194,6 +1279,12 @@
   /* ---- Windows High Contrast / forced colors ----------------------------------------------- */
 
   @media (forced-colors: active) {
+    .win98-start-menu-banner {
+      background: Canvas;
+      color: CanvasText;
+      border-inline-end: 1px solid CanvasText;
+    }
+
     .win98-menu,
     .win98-tooltip {
       border-color: CanvasText;
