@@ -64,10 +64,15 @@ body::before {
   max-width: 26rem;
 }
 
-/* The title text is an <h1>: take the title bar's size and weight instead of the heading's. */
+.window > .win98-titlebar {
+  gap: 0.375rem;
+  padding: 0.3125rem 0.5rem;
+}
+
+/* Size the welcome heading independently of the shared title bar. */
 .title-text {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.2;
 }
 
@@ -78,7 +83,7 @@ body::before {
 }
 
 .window-body {
-  padding: 1.5rem 1rem 1.25rem;
+  padding: 0.75rem 1rem 1.25rem;
 }
 
 .window-body p {

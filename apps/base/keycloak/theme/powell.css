@@ -51,14 +51,14 @@
   color: var(--content-text);
 }
 
-/* The page title is the title bar */
+/* Match the standalone welcome window's title bar sizing. */
 .pf-v5-c-login__main-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 0.375rem;
   margin: 0;
-  padding: 3px 4px;
+  padding: 0.3125rem 0.5rem;
   border-top: 0;
   background: linear-gradient(90deg, var(--chrome-title-start) 0%, var(--chrome-title-mid) 12%, var(--chrome-title-end) 100%);
   color: var(--chrome-title-text);
@@ -68,7 +68,7 @@
 #kc-page-title {
   margin: 0;
   color: var(--chrome-title-text);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
   user-select: none;
