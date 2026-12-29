@@ -15,6 +15,7 @@ resources:
   - manifests/crowdsec-egress.yaml
   - manifests/flaresolverr-egress.yaml
   - manifests/homepage-network.yaml
+  - manifests/keycloak-egress.yaml
   - manifests/kube-system.yaml
   - manifests/media-egress.yaml
   - manifests/media-ingress.yaml
